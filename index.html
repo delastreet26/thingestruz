@@ -1,12 +1,18 @@
 <meta charset="utf-8">
+<script>
+/* language: ?lang=xx, else the saved choice, else the phone's language, else English. The pack (lang/xx.js) loads before the game starts. */
+(function(){var S=['es','en'],L='';try{var q=new URLSearchParams(location.search).get('lang');if(S.indexOf(q)>=0){L=q;localStorage.setItem('thingestruz-lang',q);}else{L=localStorage.getItem('thingestruz-lang')||'';}}catch(e){}
+if(S.indexOf(L)<0){L='en';var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];for(var i=0;i<ls.length;i++){var p=String(ls[i]).slice(0,2).toLowerCase();if(S.indexOf(p)>=0){L=p;break;}}}
+window.TZ_LANG=L;window.TZ_LANGS=S;if(L!=='es')document.write('<script src="lang/'+L+'.js"><\/script>');})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Thingestruz!</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#0b0f1a">
-<meta name="description" content="Puzle pixel-art: pisa todas las baldosas y baja por la torre. Más de 190 plantas, cada zona con una mecánica nueva.">
+<meta name="description" content="Pixel-art puzzle game: step on every tile and go down the tower. 190+ floors, a new mechanic in every zone.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thingestruz!">
-<meta property="og:description" content="Pisa todas las baldosas y baja por la torre. Puzles pixel-art con hielo, rayos, viento, balsas y más.">
+<meta property="og:description" content="Step on every tile and go down the tower. Pixel-art puzzles with ice, beams, wind, rafts and more.">
 <meta property="og:image" content="https://delastreet26.github.io/thingestruz/og.png">
 <meta property="og:url" content="https://delastreet26.github.io/thingestruz/">
 <meta name="twitter:card" content="summary_large_image">
@@ -250,6 +256,7 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
         <div class="chip" title="Días seguidos superando una planta">🔥 <b id="cStreak">0</b> días</div>
         <div class="chip">⭐ <b id="cStars">0</b></div>
         <div class="chip">💎 <b id="cGems">0</b></div>
+        <button class="chip" id="bLang" type="button" aria-label="Idioma">🌐 <span id="langCode" data-notr></span></button>
         <button class="chip" id="bSave" type="button" aria-label="Copia de tu partida">💾 Partida</button>
         <button class="chip installChip" id="bInstall" type="button" aria-label="Añadir a la pantalla de inicio">📲 Icono</button>
         <button class="chip" id="bEdit" type="button" aria-label="Crear niveles">✏️ Crear</button>
@@ -320,6 +327,41 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
 <div class="toast" id="toast" hidden></div>
 
 <script>
+/* =====================================================================
+   Languages. The game is written in Spanish; every other language is a pack (lang/xx.js) that maps the Spanish text to its own
+   (exact sentences in `d`, patterns for texts with numbers in `r`). Texts that reach the screen are translated as they appear.
+   ===================================================================== */
+const LANG=window.TZ_LANG||'es', PACK=window.TZ_PACK||null;
+const LANG_NAMES={es:'Español',en:'English'};
+document.documentElement.lang=LANG;
+function trStr(s){
+  if(!PACK||typeof s!=='string') return s;
+  const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/), core=m[2]; if(!core) return s;
+  let r=PACK.d[core];
+  if(r==null&&PACK.r){ for(const [re,rep] of PACK.r){ const mm=core.match(re); if(mm){ r=typeof rep==='function'?rep(...mm):core.replace(re,rep); break; } } }
+  return r==null?s:m[1]+r+m[3];
+}
+function tx(s,...a){ let r=trStr(s); a.forEach((v,k)=>{ r=r.split('{'+k+'}').join(v); }); return r; }
+(function(){
+  const ATTRS=['aria-label','title','placeholder','alt'];
+  const skip=n=>{ const e=n.nodeType===1?n:n.parentElement; return !e||(e.closest&&e.closest('script,style,textarea,#editScreen,[data-notr]')); };
+  function walk(n){
+    if(n.nodeType===3){ if(skip(n)) return; const v=n.nodeValue; if(!/[A-Za-zÀ-ÿ]/.test(v)) return; const t=trStr(v); if(t!==v) n.nodeValue=t; return; }
+    if(n.nodeType!==1||skip(n)) return;
+    for(const a of ATTRS){ if(n.hasAttribute(a)){ const v=n.getAttribute(a), t=trStr(v); if(t!==v) n.setAttribute(a,t); } }
+    for(let c=n.firstChild;c;c=c.nextSibling) walk(c);
+  }
+  window.trTree=walk;
+  if(!PACK) return;
+  walk(document.body); if(PACK.d&&PACK.d['Thingestruz!']) document.title=PACK.d['Thingestruz!'];
+  new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='characterData') walk(m.target); else if(m.type==='attributes') walk(m.target); else m.addedNodes.forEach(walk); } })
+    .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+})();
+function openLang(){
+  const rows=window.TZ_LANGS.map(c=>`<button type="button" class="${c===LANG?'gold':''}" data-a="${c}" data-notr style="width:100%;margin:5px 0;font-size:17px">${LANG_NAMES[c]||c}</button>`).join('');
+  modal(`<h2 data-notr>🌐 Idioma / Language</h2>${rows}<div class="btnrow"><button type="button" data-a="close">${tx('Cerrar')}</button></div>`,
+    Object.assign({close:()=>{}},Object.fromEntries(window.TZ_LANGS.map(c=>[c,()=>{ try{ localStorage.setItem('thingestruz-lang',c); }catch(e){} location.reload(); }]))));
+}
 // LOGIC START
 const LEVELS = [
   {"name": "Primer paso", "tip": "Desliza el dedo por cualquier parte de la pantalla: el muñeco irá hacia allí. Pisa todas las baldosas y baja.", "map": ["S..", "##.", "E.."], "par": 30},
@@ -1665,7 +1707,7 @@ const SCREAM={
   fall:['Thingestruuuuuuuu… ¡plof!','Thingestruuuzz… uuuzz… uzz…','¡THINGESTRUUUU-UUUH!','Thinges… truuu… ¡pum!','¡Thingestruuuz! (eco)'],
   cart:['¡THINGESTRUZ-CATACLONC!','¡CLANC-CLANC… THINGESTRUUUZ!','¡THINGESTRUUUUM… CRASH!','¡CATAPLAN-THINGESTRUZ!']};
 const SCREAM_OF={zap:'elec',beam:'elec',windbeam:'elec',slidebeam:'elec',cartbeam:'elec',burn:'fire',slideburn:'fire',fall:'fall',portal:'fall',cart:'cart'};
-function screamHTML(kind){ const a=SCREAM[kind]||SCREAM.fall, txt=a[Math.random()*a.length|0];
+function screamHTML(kind){ const a=SCREAM[kind]||SCREAM.fall, txt=tx(a[Math.random()*a.length|0]);
   return `<h2 class="scream s-${kind}" aria-label="${txt}">${(()=>{ let i=0; return txt.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(ch=>`<span style="animation-delay:${(i++*0.045).toFixed(3)}s">${ch}</span>`).join('')}</span>`).join(' '); })()}</h2>`; }
 function screamSfx(kind){
   if(kind==='elec'){ for(let k=0;k<6;k++) tone(k%2?140:95,.07,'sawtooth',.045,null,.12+k*.07); }
@@ -1735,7 +1777,7 @@ function shareText(stars){
     row+= i===L.exit?'🚪': ty===T.SECRET?(S.r[i]===0?'💎':'⬛'): ty===T.VOID?'⬛': ty===T.PILLAR?'⬜': ty===T.LEVER?'🕹':ty===T.BUTTON?'🔴':ty===T.MIRROR?'🪞': ty===T.WATER?'🟦': ty===T.FIRE?'🔥': ty===T.EMIT?'⚡': ty===T.FAN?'🌀': ty===T.TRAP?'🕳️':ty===T.LIFT||ty===T.SHAFT?'🛗':ty===T.CART||ty===T.DOCK?'🛒':ty===T.RAIL||ty===T.JUNC?'🛤️':ty===T.PORTAL?'🌌': ty===T.RAFT?'🛶': ty===T.ICEFLOOR?'🧊': ty===T.ARROW?['⬆️','➡️','⬇️','⬅️'][L.adir[i]]:'🟧';}
     g.push(row);}
   const st=streakNow();
-  return `Thingestruz! · Planta ${floorLabel(cur)}\n${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}  👣 ${moves}${L.gemsTotal?'  💎 '+S.gems+'/'+L.gemsTotal:''}\n${g.join('\n')}\n🔥 Racha: ${st} ${st===1?'día':'días'}\n${gameUrl()}`;
+  return `${tx('Thingestruz! · Planta {0}',floorLabel(cur))}\n${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}  👣 ${moves}${L.gemsTotal?'  💎 '+S.gems+'/'+L.gemsTotal:''}\n${g.join('\n')}\n${tx('🔥 Racha: {0} {1}',st,tx(st===1?'día':'días'))}\n${gameUrl()}`;
 }
 // public address of the game: where it is hosted when played from the web, this one when played anywhere else
 const PUBLIC_URL='https://delastreet26.github.io/thingestruz/';
@@ -1749,7 +1791,7 @@ async function storyCard(stars){
   for(let k=0;k<90;k++){ g.globalAlpha=.15+rnd()*.5; g.fillStyle=rnd()<.3?(B.top||'#fff'):'#ffffff'; const q=4+((rnd()*3)|0)*4; g.fillRect((rnd()*W)|0,(rnd()*H)|0,q,q); } g.globalAlpha=1;
   const ctr=(txt,y,font,col,sh)=>{ g.font=font; g.textAlign='center'; g.textBaseline='alphabetic'; if(sh){ g.fillStyle=sh; g.fillText(txt,W/2+6,y+6); } g.fillStyle=col; g.fillText(txt,W/2,y); };
   g.drawImage(LOGO_IMG,(W-968)/2,112,968,128);
-  ctr('PLANTA',330,'34px "Press Start 2P"','#a69fc8');
+  ctr(tx('PLANTA'),330,'34px "Press Start 2P"','#a69fc8');
   const lab=floorLabel(cur); g.font='120px "Press Start 2P"'; const bw=Math.min(900,g.measureText(lab).width+120);
   g.fillStyle='#0b0817'; g.fillRect(W/2-bw/2-8,360,bw+16,196); g.fillStyle='#e8764f'; g.fillRect(W/2-bw/2,368,bw,180);
   ctr(lab,500,'120px "Press Start 2P"','#2a1208');
@@ -1761,11 +1803,11 @@ async function storyCard(stars){
   // stars
   const star=(cx,cy,u,on)=>{ const m=['..X..','.XXX.','XXXXX','.XXX.','.X.X.']; m.forEach((row,yy)=>[...row].forEach((ch,xx)=>{ if(ch==='X'){ g.fillStyle=on?'#ffd75e':'#3a3258'; g.fillRect(cx+(xx-2.5)*u,cy+yy*u,u,u); } })); };
   for(let k=0;k<3;k++) star(W/2+(k-1)*200,1395,36,k<stars);
-  const st=streakNow(); ctr(`${moves} pasos   ·   racha de ${st} ${st===1?'día':'días'}`,1640,'700 44px Rubik','#f8f0e3');
-  if(L.gemsTotal) ctr(`gemas ${S.gems}/${L.gemsTotal}`,1695,'700 40px Rubik','#5ef2c5');
+  const st=streakNow(); ctr(tx('{0} pasos   ·   racha de {1} {2}',moves,st,tx(st===1?'día':'días')),1640,'700 44px Rubik','#f8f0e3');
+  if(L.gemsTotal) ctr(tx('gemas {0}/{1}',S.gems,L.gemsTotal),1695,'700 40px Rubik','#5ef2c5');
   // call to action
   g.fillStyle='#0b0817'; g.fillRect(70,1730,W-140,150); g.fillStyle='#231b40'; g.fillRect(78,1738,W-156,134);
-  ctr('¿Puedes superarlo?',1790,'700 44px Rubik','#ffd75e');
+  ctr(tx('¿Puedes superarlo?'),1790,'700 44px Rubik','#ffd75e');
   let url=gameUrl().replace(/^https?:\/\//,'').replace(/\/$/,''), fs=40; g.font='700 '+fs+'px Rubik'; while(g.measureText(url).width>W-200&&fs>20){ fs-=2; g.font='700 '+fs+'px Rubik'; }
   ctr(url,1850,'700 '+fs+'px Rubik','#f8f0e3');
   return new Promise(res=>c.toBlob(res,'image/png'));
@@ -2790,6 +2832,7 @@ setInterval(()=>{ const b=$('bHint'); if(!b||$('gameScreen').hidden||!L) return;
    ===================================================================== */
 const COUNTRIES=('ES España|MX México|AR Argentina|CO Colombia|CL Chile|PE Perú|VE Venezuela|EC Ecuador|UY Uruguay|PY Paraguay|BO Bolivia|CR Costa Rica|PA Panamá|DO Rep. Dominicana|CU Cuba|GT Guatemala|HN Honduras|SV El Salvador|NI Nicaragua|PR Puerto Rico|GQ Guinea Ecuatorial|AD Andorra|US Estados Unidos|CA Canadá|BR Brasil|PT Portugal|FR Francia|IT Italia|DE Alemania|GB Reino Unido|IE Irlanda|NL Países Bajos|BE Bélgica|CH Suiza|AT Austria|PL Polonia|CZ Chequia|SE Suecia|NO Noruega|DK Dinamarca|FI Finlandia|GR Grecia|TR Turquía|RU Rusia|UA Ucrania|RO Rumanía|BG Bulgaria|HU Hungría|MA Marruecos|DZ Argelia|TN Túnez|EG Egipto|NG Nigeria|SN Senegal|ZA Sudáfrica|IN India|PK Pakistán|CN China|JP Japón|KR Corea del Sur|PH Filipinas|ID Indonesia|TH Tailandia|VN Vietnam|MY Malasia|SA Arabia Saudí|AE Emiratos Árabes|IL Israel|AU Australia|NZ Nueva Zelanda')
   .split('|').map(x=>[x.slice(0,2),x.slice(3)]);
+if(LANG!=='es'){ try{ const dn=new Intl.DisplayNames([LANG],{type:'region'}); COUNTRIES.forEach(c=>{ const n=dn.of(c[0]); if(n&&n!==c[0]) c[1]=n; }); }catch(e){} }
 const CC_OK=new Set(COUNTRIES.map(c=>c[0]));
 const flagOf=cc=>CC_OK.has(cc)?String.fromCodePoint(...[...cc].map(ch=>0x1F1E6+ch.charCodeAt(0)-65)):'🏳️';
 const cleanNick=v=>String(v||'').replace(/[^\p{L}\p{N} _.\-]/gu,'').replace(/\s+/g,' ').trim().slice(0,14);
@@ -2986,6 +3029,7 @@ const BG_FX=[
 ];
 const BG={cv:null,cx:null,w:0,h:0,z:0,prevZ:-1,fade:1,parts:{},running:false,lastT:0,still:matchMedia('(prefers-reduced-motion: reduce)').matches};
 applyTheme(THEME_KEY);
+$('bLang').onclick=openLang; $('langCode').textContent=LANG.toUpperCase();
 $('bTheme').onclick=()=>{ const ks=Object.keys(THEMES), n=ks[(ks.indexOf(THEME_KEY)+1)%ks.length]; applyTheme(n); renderMap(); toast('Colores: '+THEMES[n].name); };
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function bgSpawn(fx,init){ const W=BG.w,H=BG.h, c=fx.c[Math.random()*fx.c.length|0];

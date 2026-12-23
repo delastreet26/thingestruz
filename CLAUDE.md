@@ -73,6 +73,12 @@ El alojamiento público (GitHub Pages + backend de ranking en Cloudflare Worker)
 - Hay arte en TODAS las zonas excepto ninguna: `bg/z0…z19.webp` (ver `brand/fondos/` para las hojas originales; las hojas 3 y 4 son pintadas, no píxel). Zonas 16-18 (Generador, Faro, Muelle) salen de recortes verticales de escenas cuadradas; La Linterna es un panel duplicado y reflejado; El Laberinto va centrado sobre fondo oscuro.
 - El menú superior (y todas las paneles/botones) toma el color de la zona: `applyZoneChrome(z)` re-tiñe las variables `--bg/--panel/--u1…` con el tono y la saturación de la zona (la zona 0 usa el tema). Se aplica en el mapa según la zona visible y en la partida según la planta. Desactivar: `CHROME_ON=false`.
 
+## Idiomas
+- El juego está escrito en español; cada idioma es un paquete `lang/xx.js` que traduce el texto español a su idioma (frases exactas en `d`, patrones con números en `r`). `trStr()` traduce texto suelto y `tx('frase {0}',valor)` se usa donde el texto se construye en código (imagen de historias, texto de compartir, gritos). Un observador traduce todo lo que llega al DOM (texto y aria-label/title/placeholder), salvo `#editScreen` (el taller solo está en español) y lo marcado `data-notr`.
+- Idioma: `?lang=xx` > elección guardada (`thingestruz-lang`) > idioma del móvil > inglés. El botón 🌐 del mapa lo cambia (recarga la página). Para añadir un idioma: añadir su código a `S` en la cabecera de index.html y a `LANG_NAMES`, y crear `lang/src/xx_ui.py`, `xx_levels.py` (199 pares nombre/consejo en orden) y `xx_fn.js`; luego `python3 lang/src/build.py xx`. Los nombres de las plantas NO se traducen en el guardado (se guarda por nombre español).
+- Comprobar que no queda español: `LANG_TEST=es node tools/crawl_i18n.js` y `LANG_TEST=xx node tools/crawl_i18n.js`, y comparar `/tmp/crawl_es.json` con `/tmp/crawl_xx.json` (textos iguales = sin traducir). Prueba de detección y cambio: `node tools/langtest.js`.
+- Los países del ranking se nombran con `Intl.DisplayNames`.
+
 ## Temas de color
 - `THEMES` en index.html: `marca` (azul noche + amarillo + cian, por defecto), `violeta` (el aspecto original) y `mar`. Cada tema retiñe los colores violeta de la interfaz (variables `--bg`, `--panel`, `--u1…--u9`…) y el fondo de la primera zona. Cambiar de tema: botón «🎨 Colores» del mapa (solo en modo creador), o la dirección `?tema=violeta` (se recuerda en el navegador). Para añadir un tema nuevo: una línea en `THEMES`. Probar: `node tools/temas.js`.
 
