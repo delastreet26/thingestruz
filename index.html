@@ -50,14 +50,14 @@
 }
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidden;touch-action:none;
+body{transition:background-color .8s;margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidden;touch-action:none;
   user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
 .screen{height:100%;box-sizing:border-box;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:560px;margin:0 auto;height:100%;display:flex;flex-direction:column;gap:10px;padding-block:10px;box-sizing:border-box}
 
 /* pixel buttons */
 button{font:inherit;color:var(--fg);background:var(--panel);border:3px solid var(--line);border-radius:8px;padding:12px 10px;
-  font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .05s}
+  font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .05s,background-color .8s,border-color .8s,box-shadow .8s}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button.primary{background:var(--coral);color:#1b0d06}
@@ -68,6 +68,7 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 #mapScreen .wrap{gap:0;padding-block:0}
 .maphead{display:flex;flex-direction:column;gap:10px;padding-block:14px 10px;border-bottom:3px solid var(--line)}
 .logo{display:flex;align-items:center;gap:10px}
+.chip,.skinBtn,.rankBtn,.card,.maphead,.lvbadge,.stats .chip{transition:background-color .8s,border-color .8s,box-shadow .8s}
 .logo canvas{width:56px;height:56px;image-rendering:pixelated;flex:none}
 .logo h1{flex:1;min-width:0;display:flex;justify-content:center;align-items:center;margin:0}
 #logoCv{display:block;image-rendering:pixelated}
@@ -1307,6 +1308,17 @@ function applyTheme(key){
   try{ localStorage.setItem('thingestruz-tema',THEME_KEY); }catch(e){}
   if(typeof BG_FX!=='undefined'&&BG_FX[0]){ BG_FX[0].g=T.hue?['#1d1636','#2e2250'].map(c=>retint(c,T.hue,T.sat)):['#1d1636','#2e2250']; if(typeof BG!=='undefined') BG.parts={}; }
   if(typeof BIOMES!=='undefined') BIOMES[0].stage=T.hue?retint('#1d1636',T.hue,T.sat):'#1d1636';
+  const z0=CHROME_Z; CHROME_Z=-1; applyZoneChrome(z0<0?0:z0);
+}
+// the top menu takes the colours of the zone you are in (hue and saturation of the zone's own backdrop colour)
+let CHROME_Z=-1, CHROME_ON=true;
+function hslOf(hex){ const n=parseInt(hex.slice(1),16), r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255, mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2; let h=0,sat=0;
+  if(mx!==mn){ const d=mx-mn; sat=l>.5?d/(2-mx-mn):d/(mx+mn); h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4); h*=60; } return [h,sat,l]; }
+function applyZoneChrome(z){
+  if(z===CHROME_Z) return; CHROME_Z=z; const T=THEMES[THEME_KEY]||THEMES.marca, st=document.documentElement.style;
+  let hue=T.hue, sm=T.sat||1;
+  if(CHROME_ON&&z>0&&typeof BIOMES!=='undefined'&&BIOMES[z]){ const [h,sa]=hslOf(BIOMES[z].stageBase||BIOMES[z].stage); hue=h; sm=Math.min(1.6,Math.max(.3,sa/hslOf('#1d1636')[1])); }
+  for(const v of THEME_VARS){ if(v==='--stage') continue; st.setProperty(v, hue!=null?retint(BASE_VARS[v],hue,sm):BASE_VARS[v]); }
 }
 // the wordmark, 121x16 pixels: drawn at the largest whole-pixel size that fits, so it is always crisp
 const LOGO_IMG=new Image(); LOGO_IMG.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAAAQCAYAAAAyAdDbAAABxklEQVR4nMVYS7KEIAzsvPJQLjm6y7kVb+GoiIR8DEOvLGg6IYEAEoAMHYjhttq1bUc7HH0WzmhNLaS5amPGaTd1FwDIm0Ih7QIll9L1XbW3uN3xnb7HuIqTcQTvI8RjPWL8DQbHX0mvWer2uDunrXv5Vbf3/bzrP7lf3T95tIi3q703nk1w1W7xQQ7c3he7iy97nG501Th1I5Lst75dnwqOq78Jzc4YgUl2lylWC+TtWbY5lDwxuWUJ1PIikxCp25qLQXMBumfrT2BJ9FC0gsmfl+P9CcIC2w3uBlepDAIlgVCvdC4pWt5c3G/lRp+Pci09GUY9KU5YFkzNpWQ0thJf7j65DFoZPVts4s9fV4KBmNu1G5TmmAXQD458E/bBXyU0CWbFX128KBVebG+UBqAf0P2Iqjkjb79vjwFtght2pu5kwLebPWMKZAw8dk5ELiC5RB9zaq6k6U8oYE+aphKYqkUrqJo/U5Goz/77eX9vt4CfW268AGj6TpZAabIDb8GVaal8x93y5/7xKkHph+N+F2CfnWD7tdqsJ1Tvre5+xwfA/4TSaUtjQuZe72RpCXH9EUuvp6Hxy+KDhltzRsTG44eVT//E1LF9EUrXyQAAAABJRU5ErkJggg==';
@@ -1446,7 +1458,7 @@ function startLevel(i){
   cur=i; L=parseLevel(def); B=i<0?BIOMES[TEST_BIOME]:biomeOf(i);
   // on icy floors the normal tiles turn warm, so they don't blend in with the ice
   if(L.init.type.includes(T.ICEFLOOR)) B=Object.assign({},B,WARM_TILES,{base:B}); MUS.start(BIOMES.indexOf(B.base||B),i<0?0:cur%10);
-  document.documentElement.style.setProperty('--stage',B.stage);
+  document.documentElement.style.setProperty('--stage',B.stage); applyZoneChrome(i<0?0:Math.min(BIOMES.length-1,Math.floor(i/10)));
   S=cloneState(L.init); hist=[]; moves=0; undos=0; hintsUsed=0; hintShow=null; lvT0=performance.now();
   started=false; elapsed=0; over=false; anim=null; ghosts=[]; iceAnim={}; fanAnim={}; crumbles=[]; parts=[]; flashes=[]; queue=[]; falling=null; facing=2;
   revealed=new Set(); reveal();
@@ -3010,7 +3022,7 @@ function bgStep(z,dt,t){ const fx=BG_FX[z], W=BG.w, H=BG.h, a=bgParts(z);
     if(q.y>H+10||q.y<-12||q.x<-30||q.x>W+30) a[k]=bgSpawn(fx,false);
   } }
 // illustrated map backdrops (bg/zN.webp), one per zone where there is art; the little lights flicker, the picture drifts with the scroll
-const BG_LIGHTS={"0":[[0.9,0.306,"#f2b456"],[0.18,0.148,"#fecb70"],[0.94,0.405,"#eeb665"],[0.18,0.701,"#f0ac67"],[0.3,0.148,"#dfa257"],[0.3,0.484,"#fbc373"],[0.14,0.247,"#ffd57b"]],"1":[[0.22,0.523,"#ed9470"],[0.7,0.938,"#819adc"],[0.18,0.878,"#8da5e1"]],"2":[[0.14,0.819,"#f2ad61"],[0.18,0.72,"#f6b868"],[0.02,0.562,"#e29958"],[0.82,0.227,"#f7be70"],[0.3,0.938,"#f0b46f"],[0.62,0.918,"#e4a867"],[0.18,0.78,"#eaaf6e"]],"3":[[0.3,0.799,"#cb5df7"],[0.82,0.799,"#9e47e1"],[0.22,0.918,"#cc53e9"],[0.74,0.78,"#ac4ce1"],[0.58,0.523,"#b266fb"],[0.58,0.622,"#a559ed"],[0.54,0.661,"#ae5def"]],"4":[[0.82,0.543,"#ef631e"],[0.94,0.444,"#fbb04c"]],"5":[[0.14,0.681,"#f0a861"],[0.26,0.72,"#ffd875"],[0.86,0.562,"#f9c37c"],[0.26,0.977,"#e9b570"],[0.06,0.602,"#ecaa76"],[0.86,0.622,"#f0be8d"],[0.7,0.799,"#f8cb98"]],"8":[[0.94,0.376,"#71ccec"],[0.9,0.764,"#71ccec"],[0.9,0.445,"#71ccec"],[0.86,0.399,"#71ccec"],[0.78,0.81,"#71ccec"],[0.7,0.833,"#71ccec"]],"11":[],"6":[[0.29,0.24,"#ffcf7a"],[0.73,0.37,"#ffb84d"],[0.3,0.41,"#ffb84d"]],"7":[]};
+const BG_LIGHTS={"0":[[0.9,0.306,"#f2b456"],[0.18,0.148,"#fecb70"],[0.94,0.405,"#eeb665"],[0.18,0.701,"#f0ac67"],[0.3,0.148,"#dfa257"],[0.3,0.484,"#fbc373"],[0.14,0.247,"#ffd57b"]],"1":[[0.22,0.523,"#ed9470"],[0.7,0.938,"#819adc"],[0.18,0.878,"#8da5e1"]],"2":[[0.14,0.819,"#f2ad61"],[0.18,0.72,"#f6b868"],[0.02,0.562,"#e29958"],[0.82,0.227,"#f7be70"],[0.3,0.938,"#f0b46f"],[0.62,0.918,"#e4a867"],[0.18,0.78,"#eaaf6e"]],"3":[[0.3,0.799,"#cb5df7"],[0.82,0.799,"#9e47e1"],[0.22,0.918,"#cc53e9"],[0.74,0.78,"#ac4ce1"],[0.58,0.523,"#b266fb"],[0.58,0.622,"#a559ed"],[0.54,0.661,"#ae5def"]],"4":[[0.82,0.543,"#ef631e"],[0.94,0.444,"#fbb04c"]],"5":[[0.14,0.681,"#f0a861"],[0.26,0.72,"#ffd875"],[0.86,0.562,"#f9c37c"],[0.26,0.977,"#e9b570"],[0.06,0.602,"#ecaa76"],[0.86,0.622,"#f0be8d"],[0.7,0.799,"#f8cb98"]],"8":[[0.94,0.833,"#2ecded"],[0.78,0.873,"#42cef3"],[0.9,0.873,"#3cd1ea"],[0.14,0.559,"#44d8eb"],[0.1,0.598,"#58eafa"],[0.18,0.676,"#53daed"],[0.94,0.618,"#55d5e8"]],"11":[[0.35,0.62,"#c46bff"],[0.7,0.6,"#c46bff"]],"6":[[0.14,0.363,"#fe961a"],[0.22,0.343,"#f99219"],[0.14,0.304,"#f4a63c"],[0.14,0.049,"#e37f43"],[0.06,0.382,"#ea914b"],[0.06,0.108,"#e58b4a"],[0.06,0.539,"#ee9b56"]],"7":[[0.18,0.713,"#54f8f4"],[0.86,0.713,"#50e9e6"],[0.02,0.733,"#4cd5d9"],[0.9,0.401,"#73ffff"],[0.1,0.205,"#72ecf6"],[0.86,0.147,"#84ffff"],[0.18,0.147,"#86fdff"]],"9":[[0.18,0.267,"#ff7f0d"],[0.1,0.248,"#f87210"],[0.82,0.743,"#e0731c"],[0.02,0.109,"#da8c50"],[0.74,0.05,"#eebd91"]],"10":[[0.22,0.279,"#ffe316"],[0.1,0.375,"#ffe717"],[0.86,0.356,"#ffee19"],[0.94,0.337,"#ffe41d"],[0.18,0.337,"#ffda1d"],[0.1,0.317,"#fff61e"],[0.26,0.375,"#fff425"]],"12":[[0.82,0.347,"#ff6101"],[0.22,0.248,"#fd3d01"],[0.14,0.663,"#fd6b03"],[0.26,0.624,"#ff8606"],[0.9,0.802,"#fc7304"],[0.78,0.723,"#ff8208"],[0.18,0.327,"#f96103"]],"13":[[0.18,0.266,"#ff8f0d"],[0.1,0.878,"#f9840a"],[0.26,0.286,"#ff9611"],[0.78,0.72,"#f7890c"],[0.14,0.306,"#ff9816"],[0.86,0.306,"#ffae23"],[0.18,0.562,"#ffac27"]],"14":[[0.86,0.279,"#ff9110"],[0.74,0.26,"#fa8c0e"],[0.02,0.125,"#e5852f"],[0.02,0.183,"#da7a30"],[0.82,0.317,"#f49f4b"],[0.7,0.663,"#dc823f"],[0.26,0.913,"#f8b66a"]],"15":[[0.26,0.799,"#f9a022"],[0.14,0.839,"#f49c23"],[0.06,0.918,"#f8a128"],[0.86,0.78,"#faa22c"],[0.1,0.878,"#f9a42d"],[0.94,0.799,"#f7a32c"],[0.02,0.977,"#f8a02d"]],"16":[],"17":[[0.82,0.31,"#f4cf94"],[0.54,0.31,"#f6da99"],[0.54,0.23,"#fee0a3"],[0.66,0.29,"#fee6a4"],[0.58,0.11,"#f7d89d"],[0.94,0.27,"#debf86"],[0.7,0.19,"#f3d79c"]],"18":[[0.74,0.95,"#dab085"]],"19":[[0.86,0.746,"#e2bd79"],[0.86,0.254,"#e2bd79"],[0.18,0.658,"#dab974"],[0.18,0.342,"#dab974"],[0.18,0.851,"#e9ca85"],[0.18,0.149,"#e9ca85"],[0.82,0.658,"#d9b980"]]};
 const BG_PIC={}; for(const z in BG_LIGHTS){ const im=new Image(); im.src='bg/z'+z+'.webp'; BG_PIC[z]=im; }
 function bgArt(o2,z,alpha,t,W,H){
   const im=BG_PIC[z]; if(!im||!im.naturalWidth) return;
@@ -3067,6 +3079,7 @@ function bgFrame(t){
   if(!BG.cx){ BG.cv=$('bgCv'); BG.cx=BG.cv.getContext('2d'); }
   bgSize(); const dt=Math.min(.05,(t-(BG.lastT||t))/1000); BG.lastT=t;
   const z=bgZone(); if(z!==BG.z){ BG.prevZ=BG.z; BG.z=z; BG.fade=0; }
+  applyZoneChrome(BG.z);
   BG.fade=Math.min(1,BG.fade+dt*1.6);
   if(!BG.still){ bgStep(BG.z,dt,t); if(BG.fade<1&&BG.prevZ>=0) bgStep(BG.prevZ,dt,t); }
   if(BG.fade<1&&BG.prevZ>=0) bgPaint(BG.prevZ,1,t);
