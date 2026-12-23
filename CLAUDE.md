@@ -67,6 +67,9 @@ El alojamiento público (GitHub Pages + backend de ranking en Cloudflare Worker)
 ## Controles (táctil)
 - Deslizar en CUALQUIER parte de la pantalla mueve al muñeco (sin empezar encima de él); si el gesto es diagonal, gana el eje más largo al soltar. Un toque corto en una baldosa pegada al muñeco también lo mueve (`tapMove`). Botón ❓ en la partida: vuelve a mostrar «Cómo se juega» con una demo animada (`startMoveDemo`). Prueba: `node tools/movetest.js`.
 
+## Temas de color
+- `THEMES` en index.html: `marca` (azul noche + amarillo + cian, por defecto), `violeta` (el aspecto original) y `mar`. Cada tema retiñe los colores violeta de la interfaz (variables `--bg`, `--panel`, `--u1…--u9`…) y el fondo de la primera zona. Cambiar de tema: botón «🎨 Colores» del mapa (solo en modo creador), o la dirección `?tema=violeta` (se recuerda en el navegador). Para añadir un tema nuevo: una línea en `THEMES`. Probar: `node tools/temas.js`.
+
 ## Lanzamiento (preparado)
 - El texto de «Compartir» lleva el enlace del juego (`gameUrl()`: la dirección donde esté alojado; si no, `PUBLIC_URL` en index.html).
 - Botón «📸 Imagen para tu historia» en el modal de victoria: `storyCard()` dibuja un PNG 1080×1920 (planta, estrellas, pasos, tablero sin resolver, enlace) y lo comparte con la hoja nativa del móvil (si no, lo descarga). Prueba: `N=5 node tools/storytest.js`.

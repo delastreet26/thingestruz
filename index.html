@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Thingestruz!</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#140f26">
+<meta name="theme-color" content="#0b0f1a">
 <meta name="description" content="Puzle pixel-art: pisa todas las baldosas y baja por la torre. Más de 190 plantas, cada zona con una mecánica nueva.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thingestruz!">
@@ -35,6 +35,15 @@
   --mint:#5ef2c5;      /* gems */
   --danger:#ff5a6a;
   --stage:#1d1636;
+  --u1:#120d24;
+  --u2:#3a2f63;
+  --u3:#463a78;
+  --u4:#2a2150;
+  --u5:#1a1433;
+  --u6:#5d5683;
+  --u7:#191430;
+  --u8:#3d3466;
+  --u9:#2a2148;
   --pix:"Press Start 2P",ui-monospace,"Courier New",monospace;
   --body:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:dark;
@@ -62,11 +71,11 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 .logo canvas{width:56px;height:56px;image-rendering:pixelated;flex:none}
 .logo h1{flex:1;min-width:0;display:flex;justify-content:center;align-items:center;margin:0}
 #logoCv{display:block;image-rendering:pixelated}
-.skinBtn{position:relative;flex:none;width:68px;height:76px;padding:4px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:linear-gradient(180deg,#463a78,#2a2150)}
+.skinBtn{position:relative;flex:none;width:68px;height:76px;padding:4px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:linear-gradient(180deg,var(--u3),var(--u4))}
 .logo .skinBtn canvas{width:46px;height:46px;animation:idle 1.4s ease-in-out infinite}
 .skinTag{font-family:var(--pix);font-size:7px;font-weight:400;color:#2a1a00;background:var(--gold);border-radius:4px;padding:3px 5px;letter-spacing:.04em}
 .newDot{position:absolute;top:-9px;right:-12px;font-family:var(--pix);font-size:7px;font-weight:400;background:var(--danger);color:#fff;border:2px solid var(--line);border-radius:6px;padding:3px 4px;animation:pulse 1s ease-in-out infinite}
-.rankBtn{flex:none;width:60px;height:76px;padding:4px 0;font-size:26px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#463a78,#2a2150)}
+.rankBtn{flex:none;width:60px;height:76px;padding:4px 0;font-size:26px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,var(--u3),var(--u4))}
 .rankBtn small{font-family:var(--pix);font-size:7px;color:var(--gold);font-weight:400}
 @keyframes idle{50%{transform:translateY(-3px)}}
 button.cta{position:relative;overflow:hidden;width:100%;font-family:var(--pix);font-weight:400;font-size:14px;letter-spacing:.04em;padding:17px 10px;color:#2a1a00;
@@ -84,7 +93,7 @@ button.cta:active{animation:none;transform:translateY(3px);box-shadow:0 2px 0 va
 .btn3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.btn3 button{padding:12px 4px;font-size:14px}
 .s-elec{color:#7df9ff;text-shadow:2px 2px 0 #2a6cff}.s-elec span{animation:zzt .12s steps(2) infinite}
 .s-fire{color:#ffb03b;text-shadow:2px 2px 0 #c2261b}.s-fire span{animation:flick .5s ease-in-out infinite alternate}
-.s-fall{color:var(--fg);text-shadow:2px 2px 0 #3a2f63}.s-fall span{animation:drop 1.4s ease-in forwards}
+.s-fall{color:var(--fg);text-shadow:2px 2px 0 var(--u2)}.s-fall span{animation:drop 1.4s ease-in forwards}
 .s-cart{color:var(--gold);text-shadow:2px 2px 0 #7d4f25}.s-cart span{animation:clonk .35s ease-in-out 3 alternate}
 @keyframes zzt{0%{transform:translate(-1px,1px)}100%{transform:translate(1px,-1px)}}
 @keyframes flick{0%{transform:translateY(0)}100%{transform:translateY(-4px);color:#ff6a2a}}
@@ -92,14 +101,14 @@ button.cta:active{animation:none;transform:translateY(3px);box-shadow:0 2px 0 va
 @keyframes clonk{0%{transform:rotate(-8deg)}100%{transform:rotate(8deg)}}
 .dkind{font-size:13px;color:var(--muted);font-weight:700;margin-top:-6px}
 .rkList{display:flex;flex-direction:column;gap:4px;max-height:46vh;overflow-y:auto;touch-action:pan-y;text-align:left}
-.rkRow{display:grid;grid-template-columns:30px 22px 26px 1fr auto;gap:6px;align-items:center;background:#1a1433;border:2px solid var(--line);border-radius:8px;padding:5px 8px;font-size:14px}
-.rkRow.me{background:#3a2f63;border-color:var(--gold)}
+.rkRow{display:grid;grid-template-columns:30px 22px 26px 1fr auto;gap:6px;align-items:center;background:var(--u5);border:2px solid var(--line);border-radius:8px;padding:5px 8px;font-size:14px}
+.rkRow.me{background:var(--u2);border-color:var(--gold)}
 .rkRow .pos{font-family:var(--pix);font-size:9px;color:var(--muted)}
 .rkRow .nk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 .rkRow .sc{font-family:var(--pix);font-size:9px;color:var(--gold);text-align:right;line-height:1.5}
 .rkRow canvas{width:22px;height:22px;image-rendering:pixelated}
 .rkForm{display:flex;flex-direction:column;gap:8px;text-align:left}
-.rkForm input,.rkForm select{font:inherit;font-size:15px;color:var(--fg);background:#120d24;border:3px solid var(--line);border-radius:8px;padding:9px 10px;user-select:text;-webkit-user-select:text;width:100%;box-sizing:border-box}
+.rkForm input,.rkForm select{font:inherit;font-size:15px;color:var(--fg);background:var(--u1);border:3px solid var(--line);border-radius:8px;padding:9px 10px;user-select:text;-webkit-user-select:text;width:100%;box-sizing:border-box}
 .rkForm label{font-size:12px;color:var(--muted);font-weight:700}
 .logo h1 span{color:var(--coral)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -107,7 +116,7 @@ button.cta:active{animation:none;transform:translateY(3px);box-shadow:0 2px 0 va
 .chip b{font-weight:400;color:var(--gold)}
 button.chip.installChip{background:var(--mint);color:#06221a;cursor:pointer}
 .instSteps{display:flex;flex-direction:column;gap:10px;text-align:left;font-size:15px;line-height:1.4}
-.instSteps div{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;background:#1a1433;border:2px solid var(--line);border-radius:8px;padding:8px 10px}
+.instSteps div{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;background:var(--u5);border:2px solid var(--line);border-radius:8px;padding:8px 10px}
 .instSteps b.n{font-family:var(--pix);font-size:12px;font-weight:400;color:#2a1a00;background:var(--gold);border-radius:6px;width:30px;height:30px;display:flex;align-items:center;justify-content:center}
 .instIcon{width:84px;height:84px;margin:0 auto;border-radius:20px;border:3px solid var(--line);image-rendering:pixelated;box-shadow:0 4px 0 var(--line)}
 .iosShare{display:inline-block;width:16px;height:18px;vertical-align:-3px;border:2px solid currentColor;border-top:none;border-radius:0 0 3px 3px;position:relative;margin:0 2px}
@@ -129,9 +138,9 @@ button.chip.snd.off::after{content:'';position:absolute;left:8px;right:8px;top:5
 .node{position:absolute;top:8px;width:66px;height:66px;margin-left:-33px;padding:0;border-radius:12px;font-family:var(--pix);font-size:14px;font-weight:400;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .node .st{font-size:9px;letter-spacing:1px;color:var(--gold)}
-.node.done{background:#3a2f63}
+.node.done{background:var(--u2)}
 .node.cur{background:var(--coral);color:#1b0d06;animation:pulse 1.2s ease-in-out infinite}
-.node.locked{background:#191430;color:#5d5683;opacity:1}
+.node.locked{background:var(--u7);color:var(--u6);opacity:1}
 .node .when{position:absolute;top:72px;white-space:nowrap;font-family:var(--body);font-size:11px;color:var(--muted);font-weight:500}
 .node canvas.me{position:absolute;width:40px;height:40px;top:-34px;image-rendering:pixelated;pointer-events:none}
 @keyframes pulse{50%{transform:scale(1.07)}}
@@ -157,7 +166,7 @@ button.chip.snd.off::after{content:'';position:absolute;left:8px;right:8px;top:5
 .tip.warn{color:var(--gold)}
 .ctrls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .ctrls button{padding:12px 2px;font-size:13.5px;white-space:nowrap}
-button.hintBtn{background:#3d3466;color:var(--gold)}
+button.hintBtn{background:var(--u8);color:var(--gold)}
 button.nudge{animation:nudge 1.1s ease-in-out infinite;background:var(--gold);color:#2a1a00}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px);box-shadow:0 8px 0 var(--line)}}
 
@@ -175,10 +184,10 @@ button.nudge{animation:nudge 1.1s ease-in-out infinite;background:var(--gold);co
 .stars span.on{filter:none;transform:scale(1)}
 .starlist{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;text-align:left;font-size:14px}
 .starlist .ok{color:var(--gold)}
-.starlist .no{color:#5d5683}
+.starlist .no{color:var(--u6)}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap}
 .btnrow button{flex:1 1 120px}
-textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-monospace,monospace;background:#120d24;color:var(--fg);border:3px solid var(--line);border-radius:8px;padding:8px;resize:none}
+textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-monospace,monospace;background:var(--u1);color:var(--fg);border:3px solid var(--line);border-radius:8px;padding:8px;resize:none}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);background:var(--gold);color:#2a1a00;font-weight:700;
   border:3px solid var(--line);border-radius:8px;padding:10px 14px;z-index:40;box-shadow:0 4px 0 var(--line);max-width:calc(100% - 40px);text-align:center}
 @media (prefers-reduced-motion:reduce){button.nudge,.node.cur,.timer.low,button.cta,button.cta::after,button.cta .arr,.newDot,.logo .skinBtn canvas,.scream span{animation:none}}
@@ -207,18 +216,18 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
 .edOpts button{padding:6px 9px;font-size:12px;box-shadow:0 2px 0 var(--line)}
 .edOpts button.on{background:var(--gold);color:#2a1a00}
 .edFields{display:flex;flex-direction:column;gap:6px}
-.edFields input{font:inherit;font-size:15px;color:var(--fg);background:#120d24;border:3px solid var(--line);border-radius:8px;padding:9px 10px;user-select:text;-webkit-user-select:text}
+.edFields input{font:inherit;font-size:15px;color:var(--fg);background:var(--u1);border:3px solid var(--line);border-radius:8px;padding:9px 10px;user-select:text;-webkit-user-select:text}
 .edActs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .edActs button{padding:10px 6px;font-size:14px}
 .edMsg{font-size:13px;color:var(--muted);text-align:center;min-height:18px;line-height:1.4}
 .edCats{display:flex;gap:6px;overflow-x:auto;touch-action:pan-x;padding:2px 2px 4px;scrollbar-width:none}
 .edCats button{flex:none;padding:6px 10px;font-size:12px;box-shadow:0 2px 0 var(--line);border-radius:999px}
 .edCats button.on{background:var(--coral);color:#1b0d06}
-.edFields select{font:inherit;font-size:15px;color:var(--fg);background:#120d24;border:3px solid var(--line);border-radius:8px;padding:9px 10px}
-.edReport{background:#120d24;border:3px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}
+.edFields select{font:inherit;font-size:15px;color:var(--fg);background:var(--u1);border:3px solid var(--line);border-radius:8px;padding:9px 10px}
+.edReport{background:var(--u1);border:3px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}
 .edReport h3{margin:0;font-family:var(--pix);font-weight:400;font-size:11px;color:var(--gold)}
 .edReport .ok{color:var(--mint)} .edReport .bad{color:var(--danger)} .edReport .warn{color:var(--gold)}
-.edReport .meter{height:10px;border-radius:5px;background:#2a2148;overflow:hidden;border:2px solid var(--line)}
+.edReport .meter{height:10px;border-radius:5px;background:var(--u9);overflow:hidden;border:2px solid var(--line)}
 .edReport .meter i{display:block;height:100%;background:linear-gradient(90deg,#5ef2c5,#ffd75e,#ff5a6a)}
 .edMsg.ok{color:var(--mint)} .edMsg.bad{color:var(--danger)}
 
@@ -243,6 +252,7 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
         <button class="chip" id="bSave" type="button" aria-label="Copia de tu partida">💾 Partida</button>
         <button class="chip installChip" id="bInstall" type="button" aria-label="Añadir a la pantalla de inicio">📲 Icono</button>
         <button class="chip" id="bEdit" type="button" aria-label="Crear niveles">✏️ Crear</button>
+        <button class="chip" id="bTheme" type="button" aria-label="Cambiar colores" hidden>🎨 Colores</button>
       </div>
     </div>
     <div class="towerBox"><canvas id="bgCv" aria-hidden="true"></canvas>
@@ -1277,6 +1287,27 @@ const biomeOf=i=>BIOMES[Math.min(BIOMES.length-1,Math.floor(i/10))];
    Screens
    ===================================================================== */
 const $=id=>document.getElementById(id);
+// colour themes: the violet look is the base; the others re-tint every violet-family colour (and the first zone's map backdrop)
+const THEMES={
+  marca:{name:'Marca',hue:222,sat:.95,gold:'#ffc000',mint:'#00c8ff',bar:'#0b0f1a'},
+  violeta:{name:'Violeta',bar:'#140f26'},
+  mar:{name:'Mar',hue:196,sat:.8,gold:'#ffd166',mint:'#7ee0c3',bar:'#0b2a33'}
+};
+const THEME_VARS=['--bg','--panel','--line','--muted','--stage','--u1','--u2','--u3','--u4','--u5','--u6','--u7','--u8','--u9'];
+const BASE_VARS={'--bg':'#140f26','--panel':'#231b40','--line':'#0b0817','--muted':'#a69fc8','--stage':'#1d1636','--u1':'#120d24','--u2':'#3a2f63','--u3':'#463a78','--u4':'#2a2150','--u5':'#1a1433','--u6':'#5d5683','--u7':'#191430','--u8':'#3d3466','--u9':'#2a2148'};
+function retint(hex,h,sm){ const n=parseInt(hex.slice(1),16); let r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255; const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2; let sat=0; if(mx!==mn){ sat=l>.5?(mx-mn)/(2-mx-mn):(mx-mn)/(mx+mn); }
+  sat=Math.min(1,sat*sm); const q=l<.5?l*(1+sat):l+sat-l*sat, pp=2*l-q, f=t=>{ t=(t+1)%1; return t<1/6?pp+(q-pp)*6*t:t<.5?q:t<2/3?pp+(q-pp)*(2/3-t)*6:pp; }, H=h/360;
+  const c=[f(H+1/3),f(H),f(H-1/3)].map(v=>Math.round(v*255).toString(16).padStart(2,'0')); return '#'+c.join(''); }
+let THEME_KEY='marca'; try{ const q=new URLSearchParams(location.search).get('tema'); const sv=localStorage.getItem('thingestruz-tema'); THEME_KEY=THEMES[q]?q:THEMES[sv]?sv:'marca'; }catch(e){}
+function applyTheme(key){
+  const T=THEMES[key]||THEMES.marca; THEME_KEY=THEMES[key]?key:'marca'; const st=document.documentElement.style;
+  for(const v of THEME_VARS) st.setProperty(v, T.hue?retint(BASE_VARS[v],T.hue,T.sat):BASE_VARS[v]);
+  st.setProperty('--gold',T.gold||'#ffd75e'); st.setProperty('--mint',T.mint||'#5ef2c5');
+  const tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content=T.bar;
+  try{ localStorage.setItem('thingestruz-tema',THEME_KEY); }catch(e){}
+  if(typeof BG_FX!=='undefined'&&BG_FX[0]){ BG_FX[0].g=T.hue?['#1d1636','#2e2250'].map(c=>retint(c,T.hue,T.sat)):['#1d1636','#2e2250']; if(typeof BG!=='undefined') BG.parts={}; }
+  if(typeof BIOMES!=='undefined') BIOMES[0].stage=T.hue?retint('#1d1636',T.hue,T.sat):'#1d1636';
+}
 // the wordmark, 121x16 pixels: drawn at the largest whole-pixel size that fits, so it is always crisp
 const LOGO_IMG=new Image(); LOGO_IMG.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAAAQCAYAAAAyAdDbAAABxklEQVR4nMVYS7KEIAzsvPJQLjm6y7kVb+GoiIR8DEOvLGg6IYEAEoAMHYjhttq1bUc7HH0WzmhNLaS5amPGaTd1FwDIm0Ih7QIll9L1XbW3uN3xnb7HuIqTcQTvI8RjPWL8DQbHX0mvWer2uDunrXv5Vbf3/bzrP7lf3T95tIi3q703nk1w1W7xQQ7c3he7iy97nG501Th1I5Lst75dnwqOq78Jzc4YgUl2lylWC+TtWbY5lDwxuWUJ1PIikxCp25qLQXMBumfrT2BJ9FC0gsmfl+P9CcIC2w3uBlepDAIlgVCvdC4pWt5c3G/lRp+Pci09GUY9KU5YFkzNpWQ0thJf7j65DFoZPVts4s9fV4KBmNu1G5TmmAXQD458E/bBXyU0CWbFX128KBVebG+UBqAf0P2Iqjkjb79vjwFtght2pu5kwLebPWMKZAw8dk5ELiC5RB9zaq6k6U8oYE+aphKYqkUrqJo/U5Goz/77eX9vt4CfW268AGj6TpZAabIDb8GVaal8x93y5/7xKkHph+N+F2CfnWD7tdqsJ1Tvre5+xwfA/4TSaUtjQuZe72RpCXH9EUuvp6Hxy+KDhltzRsTG44eVT//E1LF9EUrXyQAAAABJRU5ErkJggg==';
 function drawLogo(){
@@ -1336,7 +1367,7 @@ $('logoTitle').addEventListener('click',()=>{ if(++creatorTaps>=5){creatorTaps=0
 
 function renderMap(){
   drawLogo();
-  $('bEdit').hidden=!save.creator;
+  $('bEdit').hidden=!save.creator; $('bTheme').hidden=!save.creator;
   let stars=0,gems=0; LEVELS.forEach((_,i)=>{const d=doneOf(i); if(d){stars+=d.stars||0;gems+=d.gems||0;}});
   $('cStars').textContent=stars; $('cGems').textContent=gemWallet(); $('cStreak').textContent=streakNow();
   const tin=$('towerIn'); [...tin.querySelectorAll('.band')].forEach(n=>n.remove());
@@ -2942,6 +2973,8 @@ const BG_FX=[
   {g:['#100c20','#241a46'],p:'beam',c:['#fff4d2','#ffd23b'],n:30},
 ];
 const BG={cv:null,cx:null,w:0,h:0,z:0,prevZ:-1,fade:1,parts:{},running:false,lastT:0,still:matchMedia('(prefers-reduced-motion: reduce)').matches};
+applyTheme(THEME_KEY);
+$('bTheme').onclick=()=>{ const ks=Object.keys(THEMES), n=ks[(ks.indexOf(THEME_KEY)+1)%ks.length]; applyTheme(n); renderMap(); toast('Colores: '+THEMES[n].name); };
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function bgSpawn(fx,init){ const W=BG.w,H=BG.h, c=fx.c[Math.random()*fx.c.length|0];
   const q={x:rnd(0,W),y:init?rnd(0,H):0,c,a:1,s:1,ph:rnd(0,6.28),life:rnd(0,1),vx:0,vy:0};
