@@ -172,6 +172,7 @@ D = {
 "PLANTA":"FLOOR","¿Puedes superarlo?":"Can you beat it?","{0} pasos   ·   racha de {1} {2}":"{0} steps   ·   streak of {1} {2}","gemas {0}/{1}":"gems {0}/{1}",
 "Thingestruz! · Planta {0}":"Thingestruz! · Floor {0}","🔥 Racha: {0} {1}":"🔥 Streak: {0} {1}",
 "arriba":"up","abajo":"down","izquierda":"left","derecha":"right",
+"Marca":"Brand","Violeta":"Violet","Mar":"Sea",
 # ---- misc ----
 "Cargando…":"Loading…",
 }
@@ -189,6 +190,7 @@ RULES = [
  (r"^(\d+) pasos · 🔥 racha de (\d+) días?(?: · mejor: (\d+) pasos)?$", "FN:win_line"),
  (r"^Todas las gemas \((\d+)/(\d+)\)$", "All gems ($1/$2)"),
  (r"^🔒 (.+)$", "FN:locked"),
+ (r"^Colores: (.+)$", "FN:colors"),
  (r"^Planta (-?\d+) \(cerrada\)$", "Floor $1 (locked)"),
  (r"^Tu marca: planta (-?\d+|—) · ⭐ (\d+)\. Solo se guarda tu apodo, tu bandera, tu marca y tu personaje\.$", "Your best: floor $1 · ⭐ $2. Only your nickname, flag, best floor and character are saved."),
  (r"^💡 Siguiente paso: (⬆️|➡️|⬇️|⬅️) (arriba|derecha|abajo|izquierda)$", "FN:next_step"),

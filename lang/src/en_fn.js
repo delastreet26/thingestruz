@@ -11,6 +11,7 @@ const FN={
  need_gems:(m,n,name)=>'You need '+n+' more 💎 for «'+trStr(name)+'»',
  buy:(m,name,n)=>'Buy «'+trStr(name)+'» for 💎 '+n,
  bought:(m,name)=>'Yours! «'+trStr(name)+'»',
+ colors:(m,n)=>'Colors: '+trStr(n),
  locked:(m,n)=>'🔒 '+trStr(n),
  next_step:(m,a,w)=>'💡 Next step: '+a+' '+trStr(w),
  share_streak:(m,n)=>'🔥 Streak: '+n+(+n===1?' day':' days')
