@@ -60,7 +60,8 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 .maphead{display:flex;flex-direction:column;gap:10px;padding-block:14px 10px;border-bottom:3px solid var(--line)}
 .logo{display:flex;align-items:center;gap:10px}
 .logo canvas{width:56px;height:56px;image-rendering:pixelated;flex:none}
-.logo h1{flex:1;min-width:0;text-align:center;font-family:var(--pix);font-weight:400;font-size:clamp(10px,3.6vw,20px);line-height:1.35;margin:0;color:var(--fg);text-shadow:3px 3px 0 var(--coral-d);white-space:nowrap}
+.logo h1{flex:1;min-width:0;display:flex;justify-content:center;align-items:center;margin:0}
+#logoCv{display:block;image-rendering:pixelated}
 .skinBtn{position:relative;flex:none;width:68px;height:76px;padding:4px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:linear-gradient(180deg,#463a78,#2a2150)}
 .logo .skinBtn canvas{width:46px;height:46px;animation:idle 1.4s ease-in-out infinite}
 .skinTag{font-family:var(--pix);font-size:7px;font-weight:400;color:#2a1a00;background:var(--gold);border-radius:4px;padding:3px 5px;letter-spacing:.04em}
@@ -232,7 +233,7 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
           <canvas id="logoSprite" width="16" height="16" aria-hidden="true"></canvas>
           <span class="skinTag">🎨 LOOK</span><span class="newDot" id="skinNew" hidden>¡NUEVO!</span>
         </button>
-        <h1 id="logoTitle">THINGES<span>TRUZ!</span></h1>
+        <h1 id="logoTitle" aria-label="Thingestruz!"><canvas id="logoCv" aria-hidden="true"></canvas></h1>
         <button type="button" class="rankBtn" id="bRank" aria-label="Ranking mundial">🏆<small>RANKING</small></button>
       </div>
       <div class="chips">
@@ -1276,6 +1277,16 @@ const biomeOf=i=>BIOMES[Math.min(BIOMES.length-1,Math.floor(i/10))];
    Screens
    ===================================================================== */
 const $=id=>document.getElementById(id);
+// the wordmark, 121x16 pixels: drawn at the largest whole-pixel size that fits, so it is always crisp
+const LOGO_IMG=new Image(); LOGO_IMG.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAAAQCAYAAAAyAdDbAAABxklEQVR4nMVYS7KEIAzsvPJQLjm6y7kVb+GoiIR8DEOvLGg6IYEAEoAMHYjhttq1bUc7HH0WzmhNLaS5amPGaTd1FwDIm0Ih7QIll9L1XbW3uN3xnb7HuIqTcQTvI8RjPWL8DQbHX0mvWer2uDunrXv5Vbf3/bzrP7lf3T95tIi3q703nk1w1W7xQQ7c3he7iy97nG501Th1I5Lst75dnwqOq78Jzc4YgUl2lylWC+TtWbY5lDwxuWUJ1PIikxCp25qLQXMBumfrT2BJ9FC0gsmfl+P9CcIC2w3uBlepDAIlgVCvdC4pWt5c3G/lRp+Pci09GUY9KU5YFkzNpWQ0thJf7j65DFoZPVts4s9fV4KBmNu1G5TmmAXQD458E/bBXyU0CWbFX128KBVebG+UBqAf0P2Iqjkjb79vjwFtght2pu5kwLebPWMKZAw8dk5ELiC5RB9zaq6k6U8oYE+aphKYqkUrqJo/U5Goz/77eX9vt4CfW268AGj6TpZAabIDb8GVaal8x93y5/7xKkHph+N+F2CfnWD7tdqsJ1Tvre5+xwfA/4TSaUtjQuZe72RpCXH9EUuvp6Hxy+KDhltzRsTG44eVT//E1LF9EUrXyQAAAABJRU5ErkJggg==';
+function drawLogo(){
+  const cv=document.getElementById('logoCv'), box=document.getElementById('logoTitle'); if(!cv||!box||!LOGO_IMG.naturalWidth) return;
+  const d=window.devicePixelRatio||1, avail=box.clientWidth; if(avail<60) return;
+  const k=Math.max(1,Math.min(10,Math.floor(avail*d/121+0.15)));
+  cv.width=121*k; cv.height=16*k; cv.style.width=(121*k/d)+'px'; cv.style.height=(16*k/d)+'px';
+  const g=cv.getContext('2d'); g.imageSmoothingEnabled=false; g.clearRect(0,0,cv.width,cv.height); g.drawImage(LOGO_IMG,0,0,cv.width,cv.height);
+}
+LOGO_IMG.onload=drawLogo; addEventListener('resize',drawLogo);
 function show(id){$('mapScreen').hidden=id!=='map';$('gameScreen').hidden=id!=='game';$('editScreen').hidden=id!=='edit'; if(id==='map'||id==='edit') MUS.start(-1); else if(id!=='game') MUS.stop(true);}
 
 // the player with a colour wash over just the sprite (burnt, electrified)
@@ -1324,6 +1335,7 @@ let creatorTaps=0;
 $('logoTitle').addEventListener('click',()=>{ if(++creatorTaps>=5){creatorTaps=0;save.creator=!save.creator;persist();renderMap();toast(save.creator?'Modo creador: todas las plantas abiertas':'Modo creador desactivado');}});
 
 function renderMap(){
+  drawLogo();
   $('bEdit').hidden=!save.creator;
   let stars=0,gems=0; LEVELS.forEach((_,i)=>{const d=doneOf(i); if(d){stars+=d.stars||0;gems+=d.gems||0;}});
   $('cStars').textContent=stars; $('cGems').textContent=gemWallet(); $('cStreak').textContent=streakNow();
@@ -1693,7 +1705,7 @@ async function storyCard(stars){
   let sd=7+cur*13; const rnd=()=>{ sd=(sd*1664525+1013904223)>>>0; return sd/4294967296; };
   for(let k=0;k<90;k++){ g.globalAlpha=.15+rnd()*.5; g.fillStyle=rnd()<.3?(B.top||'#fff'):'#ffffff'; const q=4+((rnd()*3)|0)*4; g.fillRect((rnd()*W)|0,(rnd()*H)|0,q,q); } g.globalAlpha=1;
   const ctr=(txt,y,font,col,sh)=>{ g.font=font; g.textAlign='center'; g.textBaseline='alphabetic'; if(sh){ g.fillStyle=sh; g.fillText(txt,W/2+6,y+6); } g.fillStyle=col; g.fillText(txt,W/2,y); };
-  ctr('THINGESTRUZ!',200,'64px "Press Start 2P"','#f8f0e3','#a84a2e');
+  g.drawImage(LOGO_IMG,(W-968)/2,112,968,128);
   ctr('PLANTA',330,'34px "Press Start 2P"','#a69fc8');
   const lab=floorLabel(cur); g.font='120px "Press Start 2P"'; const bw=Math.min(900,g.measureText(lab).width+120);
   g.fillStyle='#0b0817'; g.fillRect(W/2-bw/2-8,360,bw+16,196); g.fillStyle='#e8764f'; g.fillRect(W/2-bw/2,368,bw,180);
