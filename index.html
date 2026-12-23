@@ -3009,9 +3009,25 @@ function bgStep(z,dt,t){ const fx=BG_FX[z], W=BG.w, H=BG.h, a=bgParts(z);
     if(fx.p==='spark'||fx.p==='arc'){ q.life-=dt*(fx.p==='arc'?1:1.6); if(q.life<0) a[k]=Object.assign(bgSpawn(fx,true),{life:fx.p==='arc'?rnd(1.5,4):1}); }
     if(q.y>H+10||q.y<-12||q.x<-30||q.x>W+30) a[k]=bgSpawn(fx,false);
   } }
+// illustrated map backdrops (bg/zN.webp), one per zone where there is art; the little lights flicker, the picture drifts with the scroll
+const BG_LIGHTS={"0":[[0.9,0.306,"#f2b456"],[0.18,0.148,"#fecb70"],[0.94,0.405,"#eeb665"],[0.18,0.701,"#f0ac67"],[0.3,0.148,"#dfa257"],[0.3,0.484,"#fbc373"],[0.14,0.247,"#ffd57b"]],"1":[[0.22,0.523,"#ed9470"],[0.7,0.938,"#819adc"],[0.18,0.878,"#8da5e1"]],"2":[[0.14,0.819,"#f2ad61"],[0.18,0.72,"#f6b868"],[0.02,0.562,"#e29958"],[0.82,0.227,"#f7be70"],[0.3,0.938,"#f0b46f"],[0.62,0.918,"#e4a867"],[0.18,0.78,"#eaaf6e"]],"3":[[0.3,0.799,"#cb5df7"],[0.82,0.799,"#9e47e1"],[0.22,0.918,"#cc53e9"],[0.74,0.78,"#ac4ce1"],[0.58,0.523,"#b266fb"],[0.58,0.622,"#a559ed"],[0.54,0.661,"#ae5def"]],"4":[[0.82,0.543,"#ef631e"],[0.94,0.444,"#fbb04c"]],"5":[[0.14,0.681,"#f0a861"],[0.26,0.72,"#ffd875"],[0.86,0.562,"#f9c37c"],[0.26,0.977,"#e9b570"],[0.06,0.602,"#ecaa76"],[0.86,0.622,"#f0be8d"],[0.7,0.799,"#f8cb98"]],"8":[[0.74,0.602,"#fbba2a"],[0.58,0.622,"#feaa2f"],[0.7,0.523,"#ffd333"],[0.78,0.72,"#df8126"],[0.94,0.76,"#e59947"]],"11":[]};
+const BG_PIC={}; for(const z in BG_LIGHTS){ const im=new Image(); im.src='bg/z'+z+'.webp'; BG_PIC[z]=im; }
+function bgArt(o2,z,alpha,t,W,H){
+  const im=BG_PIC[z]; if(!im||!im.naturalWidth) return;
+  const tw=$('tower'), span=tw.scrollHeight-tw.clientHeight, prog=span>0?tw.scrollTop/span:0;
+  const sc=Math.max(W/im.naturalWidth,H/im.naturalHeight)*1.12, dw=im.naturalWidth*sc, dh=im.naturalHeight*sc, dx=(W-dw)/2, dy=(H-dh)*(.2+.6*prog);
+  o2.imageSmoothingEnabled=false; o2.globalAlpha=alpha; o2.drawImage(im,dx,dy,dw,dh);
+  o2.globalAlpha=alpha*.3; o2.fillStyle='#03050b'; o2.fillRect(0,0,W,H);          // a little darker so the floors read well on top
+  const L=BG_LIGHTS[z]||[];
+  for(let k=0;k<L.length;k++){ const [nx,ny,c]=L[k], x=dx+nx*dw, y=dy+ny*dh; if(x<-4||x>W+4||y<-4||y>H+4) continue;
+    const pu=.4+.6*Math.max(0,Math.sin(t/(420+k*110)+k*1.9)); o2.fillStyle=c;
+    o2.globalAlpha=alpha*pu*.16; o2.beginPath(); o2.arc(x,y,7,0,6.283); o2.fill(); o2.globalAlpha=alpha*pu*.6; o2.fillRect((x-1)|0,(y-1)|0,3,3); }
+  o2.globalAlpha=1;
+}
 function bgPaint(z,alpha,t){ const o2=BG.cx, fx=BG_FX[z], W=BG.w, H=BG.h, a=bgParts(z);
   o2.globalAlpha=alpha;
   const gr=o2.createLinearGradient(0,0,0,H); gr.addColorStop(0,fx.g[0]); gr.addColorStop(1,fx.g[1]); o2.fillStyle=gr; o2.fillRect(0,0,W,H);
+  bgArt(o2,z,alpha,t,W,H);
   const R=(x,y,w,h,c,al)=>{ o2.globalAlpha=alpha*(al==null?1:al); o2.fillStyle=c; o2.fillRect(x|0,y|0,w,h); };
   if(fx.p==='aurora'){ for(let band=0;band<3;band++) for(let x=0;x<W;x+=2){ const y=H*.18+band*6+Math.sin(x/14+t/1600+band)*7+Math.sin(x/5+t/900)*2; R(x,y,2,5+band*2,fx.c[band%2],.12); } }
   if(fx.p==='beam'){ const cx=W/2, cy=-4, ang=t/2600; o2.globalAlpha=alpha*.10; o2.fillStyle='#fff4d2';
