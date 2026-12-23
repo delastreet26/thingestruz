@@ -9,7 +9,7 @@ function solve(map){const L=parseLevel(Array.isArray(map)?{map}:map);let fr=[[L.
 const sols=LEVELS.map((l,i)=>i>=(+process.env.FROM||1)-1?solve(l):null);
 const {chromium,devices}=require('playwright');
 (async()=>{
-  fs.writeFileSync('test.html','<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>'+html+'</body></html>');
+  fs.writeFileSync('test.html','<!doctype html><html><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>'+html+'</body></html>');
   const b=await chromium.launch(); const ctx=await b.newContext({...devices['Pixel 7']}); const pg=await ctx.newPage();
   const errs=[]; pg.on('pageerror',e=>errs.push(e.message)); pg.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
   await pg.goto('file://'+process.cwd()+'/test.html#creador'); await pg.waitForTimeout(700);
