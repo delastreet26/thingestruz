@@ -64,6 +64,9 @@ El alojamiento público (GitHub Pages + backend de ranking en Cloudflare Worker)
 2. `node zapstart.js`, `node edrt.js`, `node hinttest.js` si se tocó motor, rayos, editor o pistas.
 3. Si se toca un nivel o el motor: comparar huellas con `fp.js` antes/después (solo deben cambiar los niveles tocados).
 
+## Controles (táctil)
+- Deslizar en CUALQUIER parte de la pantalla mueve al muñeco (sin empezar encima de él); si el gesto es diagonal, gana el eje más largo al soltar. Un toque corto en una baldosa pegada al muñeco también lo mueve (`tapMove`). Botón ❓ en la partida: vuelve a mostrar «Cómo se juega» con una demo animada (`startMoveDemo`). Prueba: `node tools/movetest.js`.
+
 ## Lanzamiento (preparado)
 - El texto de «Compartir» lleva el enlace del juego (`gameUrl()`: la dirección donde esté alojado; si no, `PUBLIC_URL` en index.html).
 - Botón «📸 Imagen para tu historia» en el modal de victoria: `storyCard()` dibuja un PNG 1080×1920 (planta, estrellas, pasos, tablero sin resolver, enlace) y lo comparte con la hoja nativa del móvil (si no, lo descarga). Prueba: `N=5 node tools/storytest.js`.

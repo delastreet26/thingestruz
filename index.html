@@ -264,6 +264,7 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
       <div class="chip" id="keyChip">🗝 <b id="keys">0</b></div>
       <button class="chip snd" id="bMusic" type="button" aria-label="Música" aria-pressed="true">🎵</button>
       <button class="chip snd" id="bSfx" type="button" aria-label="Efectos de sonido" aria-pressed="true">🔊</button>
+      <button class="chip snd" id="bHelp" type="button" aria-label="Cómo se juega">❓</button>
     </div>
     <div id="stage"><canvas id="cv"></canvas></div>
     <div class="tip" id="tip"></div>
@@ -309,7 +310,7 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
 <script>
 // LOGIC START
 const LEVELS = [
-  {"name": "Primer paso", "tip": "Desliza para moverte. Pisa todas las baldosas y baja.", "map": ["S..", "##.", "E.."], "par": 30},
+  {"name": "Primer paso", "tip": "Desliza el dedo por cualquier parte de la pantalla: el muñeco irá hacia allí. Pisa todas las baldosas y baja.", "map": ["S..", "##.", "E.."], "par": 30},
   {"name": "Rodeo", "tip": "Las baldosas se hunden al salir de ellas. No te encierres.", "map": ["S...", "....", ".E.."], "par": 30},
   {"name": "Dos pisadas", "tip": "La baldosa con dos marcas aguanta dos pisadas.", "map": ["ES.##", ".X.##", "..2..", "##.X.", "##..."], "par": 30},
   {"name": "La encrucijada", "tip": "Cuatro caminos y un solo cruce.", "map": [".S...", ".X.X.", ".#2..", ".X.X.", "...E."], "par": 30},
@@ -1282,7 +1283,7 @@ const tintC=document.createElement('canvas'); tintC.width=tintC.height=40;
 function tintPlayer(x,y,face,t,blink,col,a){ const old=o; o=tintC.getContext('2d'); o.clearRect(0,0,40,40);
   drawPlayer(12,12,face,t,blink); o.globalCompositeOperation='source-atop'; o.globalAlpha=a; P(0,0,40,40,col); o.globalAlpha=1; o.globalCompositeOperation='source-over';
   o=old; o.drawImage(tintC,x-12,y-12); }
-function miniSprite(c,fn){const old=o;o=c.getContext('2d');o.clearRect(0,0,c.width,c.height);fn();o=old;}
+function miniSprite(c,fn){const old=o;o=c.getContext('2d');try{o.clearRect(0,0,c.width,c.height);fn();}finally{o=old;}}
 miniSprite($('logoSprite'),()=>drawPlayer(0,0,2,0,false));
 
 // character editor: three rows, arrows or a swipe change each piece
@@ -1465,20 +1466,30 @@ window.addEventListener('pointerdown',e=>{
   audioInit();
   if($('gameScreen').hidden||!$('modal').hidden) return;
   if(e.target.closest&&e.target.closest('button')) return;
-  p0={x:e.clientX,y:e.clientY,id:e.pointerId,used:false};
+  p0={x:e.clientX,y:e.clientY,id:e.pointerId,used:false,t:performance.now()};
 });
 // one swipe = one step. The step fires once the finger has travelled far enough;
 // the rest of that gesture is ignored until the finger is lifted.
 function swipe(e,final){
   if(!p0||p0.id!==e.pointerId||p0.used) return;
   const dx=e.clientX-p0.x, dy=e.clientY-p0.y, adx=Math.abs(dx), ady=Math.abs(dy), ad=Math.max(adx,ady);
-  if(ad<(final?22:30)) return;
-  if(Math.min(adx,ady)>ad*0.8) return; // too diagonal to tell
+  if(ad<(final?20:26)) return;
+  if(!final&&Math.min(adx,ady)>ad*0.8) return; // too diagonal to tell yet: wait for the finger to commit (when lifted, the longer axis wins)
   p0.used=true;
   act(adx>ady?(dx>0?1:3):(dy>0?2:0));
 }
 window.addEventListener('pointermove',e=>swipe(e,false));
-window.addEventListener('pointerup',e=>{swipe(e,true);p0=null;});
+// a short tap on a tile next to the character walks there too
+function tapMove(e){
+  if(!p0||p0.used||!L||!S||over||falling) return false;
+  const dx=e.clientX-p0.x, dy=e.clientY-p0.y; if(Math.hypot(dx,dy)>12||performance.now()-p0.t>600) return false;
+  const r=cv.getBoundingClientRect(); const px=(e.clientX-r.left)*dpr, py=(e.clientY-r.top)*dpr;
+  const gx=Math.floor(((px-bx)/scale-PADX)/CELL), gy=Math.floor(((py-by)/scale-PADT)/CELL);
+  if(gx<0||gy<0||gx>=L.W||gy>=L.H) return false;
+  const [qx,qy]=cxy(S.p), ddx=gx-qx, ddy=gy-qy; if(Math.abs(ddx)+Math.abs(ddy)!==1) return false;
+  p0.used=true; act(ddx===1?1:ddx===-1?3:ddy===1?2:0); return true;
+}
+window.addEventListener('pointerup',e=>{ if(!tapMove(e)) swipe(e,true); p0=null; });
 window.addEventListener('pointercancel',()=>{p0=null;});
 window.addEventListener('keydown',e=>{
   if($('gameScreen').hidden||!$('modal').hidden) return;
@@ -2082,8 +2093,34 @@ $('edLoad').onclick=()=>{
 };
 
 /* mechanic intros: shown the first time a level contains something new */
+const MOVE_TEXT='<b>Desliza el dedo por cualquier parte de la pantalla</b> y el muñeco irá en esa dirección, una baldosa cada vez. No hace falta empezar encima de él. También puedes tocar una baldosa pegada a él. <br><br>Cada baldosa se hunde cuando sales de ella. Cuando las hayas pisado todas, se abre la trampilla.';
+// a small looping demo of the swipe: the finger can be anywhere, the character follows the direction
+function startMoveDemo(){
+  const c=$('demoCv'); if(!c) return;
+  const HAND=['....OO....','...OXXO...','...OXXO...','...OXXO...','.OOOXXOOO.','OXXOXXXXXO','OXXXXXXXXO','.OXXXXXXXO','..OXXXXXO.','..OOOOOOO.'];
+  const cells=[[0,0],[1,0],[1,1],[2,1],[2,2]], dirs=[[1,0],[0,1],[1,0],[0,1]], starts=[[10,50],[52,12],[10,50],[52,12]], T0=performance.now(), DUR=2200;
+  const loop=()=>{
+    if(!document.body.contains(c)||$('modal').hidden) return;
+    const t=performance.now(), el=(t-T0)%(DUR*dirs.length), k=Math.floor(el/DUR), u=(el%DUR)/DUR;
+    miniSprite(c,()=>{
+      const X0=8,Y0=8;
+      for(let j=0;j<cells.length;j++){ if(j<k) continue; if(j===k&&u>.55) continue; const [cx,cy]=cells[j]; if(j<=k+0) { /* current tile */ } slab(X0+cx*16,Y0+cy*16,B.top,B.hi,B.side,B.sideD); }
+      for(let j=k+1;j<cells.length;j++){} // (tiles ahead are drawn by the loop above)
+      const [ax,ay]=cells[k], [bx2,by2]=cells[k+1]; const m=u<.55?0:Math.min(1,(u-.55)/.15); const px=X0+(ax+(bx2-ax)*m)*16, py=Y0+(ay+(by2-ay)*m)*16-2-Math.round(Math.sin(m*Math.PI)*3);
+      drawPlayer(px,py,dirs[k][0]?1:2,t,false);
+      // the finger: appears, presses, slides in the direction, lifts
+      const [sx,sy]=starts[k], [dx,dy]=dirs[k]; const f=u<.1?u/.1:u<.55?1:Math.max(0,1-(u-.55)/.2); const mv=u<.15?0:u>.5?1:(u-.15)/.35; const fx=sx+dx*mv*18, fy=sy+dy*mv*18;
+      o.globalAlpha=f;
+      if(u>.12&&u<.55){ for(let q=0;q<4;q++){ const tt=mv*4; if(q<tt) P(sx+dx*q*5+4,sy+dy*q*5+3,2,2,'#ffd75e'); } }
+      HAND.forEach((row,yy)=>[...row].forEach((ch,xx)=>{ if(ch==='.') return; P(fx-5+xx,fy-1+yy+(u>.1&&u<.55?1:0),1,1,ch==='O'?'#2a1a00':'#ffd9b0'); }));
+      o.globalAlpha=1;
+    });
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
 const MECH=[
-  {k:'move',test:()=>true,title:'Pisa todas las baldosas',text:'Desliza el dedo para moverte. Cada baldosa se hunde cuando sales de ella. Cuando las hayas pisado todas, se abre la trampilla.',icon:()=>{slab(0,0,B.top,B.hi,B.side,B.sideD);drawPlayer(0,-2,2,0,false);}},
+  {k:'move',demo:true,test:()=>true,title:'Cómo se juega',text:MOVE_TEXT,icon:()=>{slab(0,0,B.top,B.hi,B.side,B.sideD);drawPlayer(0,-2,2,0,false);}},
   {k:'g',test:m=>/[ghR]/.test(m),title:'Gemas flotantes',text:'Esta gema flota sobre la pista de hielo. No hace falta para pasar la planta: para cogerla tienes que pasar por encima resbalando, y eso suele obligar a dar un rodeo. Con las gemas compras ropa para tu Thingestruz.',icon:()=>{drawGem(0,0,0);}},
   {k:'$',test:m=>m.includes('$'),title:'Gemas escondidas',text:'Algunos huecos oscuros esconden una gema: fíjate en los destellos. No es obligatorio cogerlas, pero dan la tercera estrella.',icon:()=>{drawSecret(0,0,0,0,true);drawGem(0,0,0);}},
   {k:'2',test:m=>m.includes('2'),title:'Baldosa doble',text:'Aguanta dos pisadas. Tienes que pasar por ella dos veces.',icon:()=>{slab(0,0,B.dbl,B.hi,B.side,B.sideD);P(5,6,2,2,B.sideD);P(9,6,2,2,B.sideD);}},
@@ -2118,10 +2155,13 @@ function newMechanic(i){
 function showIntro(mc){
   save.seen.push(mc.k); persist();
   playing=false;
-  modal(`<canvas class="icon" id="introIcon" width="16" height="16"></canvas><h2>${mc.title}</h2><p>${mc.text}</p>
+  const pic=mc.demo?`<canvas id="demoCv" width="64" height="64" style="width:176px;height:176px;image-rendering:pixelated;display:block;margin:0 auto 6px;background:var(--stage);border:3px solid var(--line);border-radius:10px"></canvas>`:`<canvas class="icon" id="introIcon" width="16" height="16"></canvas>`;
+  modal(`${pic}<h2>${mc.title}</h2><p>${mc.text}</p>
     <button type="button" class="primary" data-a="ok">¡Entendido!</button>`,{ok:()=>{playing=true;const nx=newMechanic(cur);if(nx)showIntro(nx);}});
-  miniSprite($('introIcon'),mc.icon);
+  if(mc.demo) startMoveDemo(); else miniSprite($('introIcon'),mc.icon);
 }
+
+$('bHelp').onclick=()=>{ if(over) return; const was=playing; playing=false; modal(`<canvas id="demoCv" width="64" height="64" style="width:176px;height:176px;image-rendering:pixelated;display:block;margin:0 auto 6px;background:var(--stage);border:3px solid var(--line);border-radius:10px"></canvas><h2>Cómo se juega</h2><p>${MOVE_TEXT}</p><button type="button" class="primary" data-a="ok">¡Entendido!</button>`,{ok:()=>{playing=was;}}); startMoveDemo(); };
 
 /* =====================================================================
    Render loop
