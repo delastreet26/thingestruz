@@ -119,6 +119,7 @@ button.cta:active{animation:none;transform:translateY(3px);box-shadow:0 2px 0 va
 .rkForm label{font-size:12px;color:var(--muted);font-weight:700}
 .logo h1 span{color:var(--coral)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+.ic{display:inline-block;width:1.2em;height:1.2em;background-size:contain;background-repeat:no-repeat;background-position:center;image-rendering:pixelated;vertical-align:-.2em;flex:none}
 .chip{font-family:var(--pix);font-size:10px;background:var(--panel);border:3px solid var(--line);border-radius:6px;padding:7px 9px;display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
 .chip b{font-weight:400;color:var(--gold)}
 button.chip.installChip{background:var(--mint);color:#06221a;cursor:pointer}
@@ -328,6 +329,57 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
 
 <script>
 /* =====================================================================
+   Pixel-art icons. Buttons and texts use emoji in the source; each one is swapped for a 12x12 sprite drawn here,
+   so every phone shows the same icons. ★ and ☆ use the star as a mask, so they keep the text colour.
+   ===================================================================== */
+const ICON_PAL={Y:'#FFC000',y:'#C98A00',W:'#FFFFFF',C:'#00C8FF',c:'#0077B6',L:'#A8F0FF',R:'#FF5A3C',r:'#B83220',O:'#FF9A1F',G:'#9AA6C8',g:'#5A6490',S:'#D2DAF5',K:'#0B1030',B:'#8A5A2B'};
+const ICON_GRID={
+ gem:['............','...WCCCCc...','..WCCCCCCc..','.LCCCCCCCCc.','LLCCCCCCCCcc','.LCCCCCCCCc.','..LCCCCCCc..','...LCCCCc...','....LCCc....','.....Lc.....','............','............'],
+ star:['.....YY.....','.....YY.....','....YYYY....','YYYYYYYYYYYY','.YYYYYYYYYY.','..YYYYYYYY..','...YYYYYY...','..YYYYYYYY..','..YYYyyYYY..','.YYYy..yYYY.','.YYy....yYY.','............'],
+ bulb:['....YYYY....','...YYWWYY...','..YYWYYYYY..','..YYYYYYYY..','..YYYYYYYY..','..YYYYYYYY..','...YYYYYY...','....YYYY....','....GGGG....','....gGGg....','....GGGG....','.....gg.....'],
+ flame:['......R.....','.....RR.....','.....RRR....','....RRRO....','...RRROOR...','..RRROOORR..','..RROOOOORR.','.RRROOYOORR.','.RROOYYYOOR.','.RROOYYYOOR.','..RROYYYORR.','...RROOORR..'],
+ cart:['............', 'GG..........', '.GG.........', '..GCCCCCCCG.', '..GCCCCCCCG.', '...GCCCCCG..', '...GCCCCCG..', '....GGGGG...', '....G...G...', '...WW...WW..', '...WW...WW..', '............'],
+ lock:['....GGGG....','...GG..GG...','...G....G...','...G....G...','..YYYYYYYY..','..YYYYYYYY..','..YYYKKYYY..','..YYYKKYYY..','..YYYKKYYY..','..YYYYYYYY..','..yyyyyyyy..','............'],
+ disk:['CCCCCCCCCCC.','CGGGGGGGGGCC','CGGGKGGGGGCC','CGGGGGGGGGCC','CCCCCCCCCCCC','CCWWWWWWWWCC','CCWWWWWWWWCC','CCWWWWWWWWCC','CCWWWWWWWWCC','CCWWWWWWWWCC','CCCCCCCCCCCC','............'],
+ phone:['...GGGGGG...','...GCCCCG...','...GCCCCG...','...GCCCCG...','...GCCCCG...','...GCCCCG...','...GCCCCG...','...GCCCCG...','...GGGGGG...','...GGWWGG...','...GGGGGG...','............'],
+ feet:['..WWWW......', '..SSSS......', '..SSSS......', '..SSSS......', '..SSSSSSS...', '..SSSSSSSSS.', '.SSSSSSSSSSS', '.SSSSSSSSSSS', '.gggggggggg.', '............', '............', '............'],
+ trophy:['..YYYYYYYY..','YYYYYYYYYYYY','Y.YYWYYYYY.Y','Y.YYWYYYYY.Y','.Y.YYYYYY.Y.','..YYYYYYYY..','...YYYYYY...','....YYYY....','.....YY.....','.....YY.....','....yyyy....','...yyyyyy...'],
+ globe:['....cccc....','..cccCCccc..','.ccCCLCCCcc.','.cCCCLCCCCc.','cCCCCLCCCCCc','cLLLLLLLLLLc','cCCCCLCCCCCc','cCCCCLCCCCCc','.cCCCLCCCCc.','.ccCCLCCCcc.','..cccCCccc..','....cccc....'],
+ spk:['............','.....W......','....WW...C..','GGGWWW....C.','GGGWWW..C..C','GGGWWW..C..C','GGGWWW..C..C','GGGWWW....C.','....WW...C..','.....W......','............','............'],
+ mute:['............','.....W......','....WW......','GGGWWW......','GGGWWW......','GGGWWW......','GGGWWW......','GGGWWW......','....WW......','.....W......','............','............'],
+ note:['...CCCCCCCC.','...CCCCCCCC.','...C......C.','...C......C.','...C......C.','...C......C.','.CCC....CCC.','CCCCC..CCCCC','CCCCC..CCCCC','.CCC....CCC.','............','............'],
+ ask:['...RRRRRR...','..RRRRRRRR..','..RR....RR..','.......RRR..','......RRR...','.....RRR....','....RRR.....','....RR......','............','....RR......','....RR......','............'],
+ pencil:['.........RR.','........RRRR','.......YYRR.','......YYYY..','.....YYYY...','....YYYY....','...YYYY.....','..YYYY......','.WYYY.......','.WWW........','KW..........','KK..........'],
+ palette:['....OOOOOO..','..OOOOOOOOO.','.OORROOYYOOO','.OORROOYYOOO','OOOOOOOOOOOO','OOCCOOOOOOOO','OOCCOOOOOOOO','.OOOOOOOOOOO','.OOOOKKOOOO.','..OOOKKOOO..','....OOOOO...','............'],
+ camera:['............','....GGGG....','GGGGGGGGGGGG','GGGGGGGGGGYG','GGGWWWWWWGGG','GGWCCCCCCWGG','GGWCCLCCCWGG','GGWCCCCCCWGG','GGGWWWWWWGGG','GGGGGGGGGGGG','gggggggggggg','............'],
+ clip:['....GGGG....','.SSSGWWGSSS.','.SSSSGGSSSS.','.SSSSSSSSSS.','.SggggggggS.','.SSSSSSSSSS.','.SggggggggS.','.SSSSSSSSSS.','.SgggggggSS.','.SSSSSSSSSS.','.SSSSSSSSSS.','............']
+};
+const ICON_OF={'💎':'gem','⭐':'star','★':'starm','☆':'starm','💡':'bulb','🔥':'flame','🛒':'cart','🔒':'lock','💾':'disk','📲':'phone','👣':'feet','🏆':'trophy','🌐':'globe','🔊':'spk','🔇':'mute','🎵':'note','❓':'ask','✏':'pencil','🎨':'palette','📸':'camera','📋':'clip'};
+const ICON_RE=new RegExp('('+Object.keys(ICON_OF).join('|')+')\\ufe0f?','g');
+(function(){
+  const url={}; let css='';
+  for(const k in ICON_GRID){
+    const g=ICON_GRID[k], cv=document.createElement('canvas'); cv.width=12; cv.height=12; const x=cv.getContext('2d');
+    g.forEach((row,j)=>{ for(let i=0;i<12;i++){ const ch=row[i]; if(ch&&ch!=='.'&&ICON_PAL[ch]){ x.fillStyle=ICON_PAL[ch]; x.fillRect(i,j,1,1); } } });
+    url[k]=cv.toDataURL('image/png');
+    css+=`.ic.i-${k}{background-image:url(${url[k]})}`;
+  }
+  css+=`.ic.i-starm{background:currentColor;-webkit-mask:url(${url.star}) center/contain no-repeat;mask:url(${url.star}) center/contain no-repeat}`;
+  const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+})();
+function iconize(n){ // swap the emoji of a text node for sprites
+  const v=n.nodeValue; ICON_RE.lastIndex=0; if(!ICON_RE.test(v)) return;
+  const e=n.parentElement; if(!e||e.closest('option,select,textarea,script,style,#editScreen,[data-notr-ic]')) return;
+  const f=document.createDocumentFragment(); let last=0; ICON_RE.lastIndex=0; let m;
+  while((m=ICON_RE.exec(v))){
+    if(m.index>last) f.appendChild(document.createTextNode(v.slice(last,m.index)));
+    const s=document.createElement('span'); s.className='ic i-'+ICON_OF[m[1]]; s.setAttribute('role','img'); s.dataset.e=m[1]; f.appendChild(s); last=m.index+m[0].length;
+  }
+  if(last<v.length) f.appendChild(document.createTextNode(v.slice(last)));
+  n.parentNode.replaceChild(f,n);
+}
+
+/* =====================================================================
    Languages. The game is written in Spanish; every other language is a pack (lang/xx.js) that maps the Spanish text to its own
    (exact sentences in `d`, patterns for texts with numbers in `r`). Texts that reach the screen are translated as they appear.
    ===================================================================== */
@@ -346,15 +398,14 @@ function tx(s,...a){ let r=trStr(s); a.forEach((v,k)=>{ r=r.split('{'+k+'}').joi
   const ATTRS=['aria-label','title','placeholder','alt'];
   const skip=n=>{ const e=n.nodeType===1?n:n.parentElement; return !e||(e.closest&&e.closest('script,style,textarea,#editScreen,[data-notr]')); };
   function walk(n){
-    if(n.nodeType===3){ if(skip(n)) return; const v=n.nodeValue; if(!/[A-Za-zÀ-ÿ]/.test(v)) return; const t=trStr(v); if(t!==v) n.nodeValue=t; return; }
+    if(n.nodeType===3){ if(skip(n)) return; let v=n.nodeValue; if(PACK&&/[A-Za-zÀ-ÿ]/.test(v)){ const t=trStr(v); if(t!==v){ n.nodeValue=t; v=t; } } iconize(n); return; }
     if(n.nodeType!==1||skip(n)) return;
-    for(const a of ATTRS){ if(n.hasAttribute(a)){ const v=n.getAttribute(a), t=trStr(v); if(t!==v) n.setAttribute(a,t); } }
-    for(let c=n.firstChild;c;c=c.nextSibling) walk(c);
+    if(PACK) for(const a of ATTRS){ if(n.hasAttribute(a)){ const v=n.getAttribute(a), t=trStr(v); if(t!==v) n.setAttribute(a,t); } }
+    for(let c=n.firstChild,nx;c;c=nx){ nx=c.nextSibling; walk(c); }
   }
   window.trTree=walk;
-  if(!PACK) return;
-  walk(document.body); if(PACK.d&&PACK.d['Thingestruz!']) document.title=PACK.d['Thingestruz!'];
-  new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='characterData') walk(m.target); else if(m.type==='attributes') walk(m.target); else m.addedNodes.forEach(walk); } })
+  walk(document.body); if(PACK&&PACK.d&&PACK.d['Thingestruz!']) document.title=PACK.d['Thingestruz!'];
+  new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='characterData') walk(m.target); else if(m.type==='attributes'){ if(PACK) walk(m.target); } else m.addedNodes.forEach(walk); } })
     .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
 })();
 function openLang(){

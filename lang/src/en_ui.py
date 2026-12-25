@@ -173,6 +173,8 @@ D = {
 "Thingestruz! · Planta {0}":"Thingestruz! · Floor {0}","🔥 Racha: {0} {1}":"🔥 Streak: {0} {1}",
 "arriba":"up","abajo":"down","izquierda":"left","derecha":"right",
 "Marca":"Brand","Violeta":"Violet","Mar":"Sea",
+"Rodea los pilares sin dejarte ninguna baldosa.":"Go around the pillars without missing a single tile.",
+"Una baldosa doble, una flecha y un solo orden que funciona. Todo lo aprendido, en una planta.":"A double tile, an arrow and only one order that works. Everything you've learned, on one floor.",
 # ---- misc ----
 "Cargando…":"Loading…",
 }
