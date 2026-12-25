@@ -27,3 +27,8 @@ Rayos (Z): 31, 33, 36, 37, 43, 54, 59, 65, 80, 87, 98, 105, 136, 137, 142, 143, 
 Fuego/ventiladores (F, V): 44, 48, 49, 53, 58, 63, 91, 96, 97, 99, 103, 107, 108, 144, 164, 170, 173, 191, 192, 199.
 Compuertas/candados (G, L): 38, 39, 66, 78, 80, 83, 85, 90, 122, 123, 126, 128, 135, 141, 193.
 Pilares (X): 40, 83, 97, 98, 117, 118, 142, 143.
+
+## Hecho (25-dic-2026)
+- Copia previa en `backup/niveles_2026-12-25_antes_de_arreglar_3-8-10-13-21.json` (volver atrás: `git checkout b6adb65 -- index.html`).
+- Descubierto: un pilar (X) solo se distingue de un hueco (#) cuando hay hielo, bloques, viento o rayos. En plantas sin eso era decorativo. Plantas 3, 8, 10 y 13: pilares cambiados por huecos (misma solución); la 3 pasa a llamarse «Huecos». El primer pilar real sale ahora en la planta 11 (con hielo).
+- Planta 21 (La llave olvidada) rehecha: 19 pasos, 0,13 % de acierto al azar, solución única.

@@ -349,6 +349,8 @@ window.TZ_PACK={d:{
 "El hielo no perdona: mira dónde acabas antes de pisarlo.": "Ice is unforgiving: check where you'll end up before stepping on it.",
 "Dos pisadas y un patinazo: el orden lo es todo.": "Two steps and a slide: the order is everything.",
 "Mira dónde acabas antes de patinar.": "Check where you'll end up before you skate.",
+"Huecos": "Gaps",
+"Rodea los huecos sin dejarte ninguna baldosa.": "Go around the gaps without missing a single tile.",
 "Cargando…": "Loading…",
 "Primer paso": "First Step",
 "Desliza el dedo por cualquier parte de la pantalla: el muñeco irá hacia allí. Pisa todas las baldosas y baja.": "Swipe anywhere on the screen and your character goes that way. Step on every tile and go down.",

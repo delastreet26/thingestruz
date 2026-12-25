@@ -20,7 +20,7 @@ function nshort(def,cap=60000){const L=parseLevel(def);const dist=new Map([[key(
     fr=nx; if(dist.size>cap)return null;}
   return best===null?null:{len:best,count:total};}
 function rnd(def,n=1500){const L=parseLevel(def);let w=0;for(let t=0;t<n;t++){let s=L.init;for(let k=0;k<300;k++){const o=[];for(let d=0;d<4;d++){const r=tryMove(L,s,d);if(r&&!r.s.dead)o.push(r.s);}if(!o.length)break;s=o[Math.random()*o.length|0];if(s.win){w++;break;}}}return w/n;}
-const NEUT={'2':'.',V:'#','~':'#','=':'.',b:'#',K:'.',C:'.',L:'.',o:'.',G:'.',F:'.',I:'.',U:'u',B:'.',Z:'#',M:'.',N:'.',P:'.',Q:'.',T:'.',W:'#','^':'.','>':'.','v':'.','<':'.'};
+const NEUT={X:'.','2':'.',V:'#','~':'#','=':'.',b:'#',K:'.',C:'.',L:'.',o:'.',G:'.',F:'.',I:'.',U:'u',B:'.',Z:'#',M:'.',N:'.',P:'.',Q:'.',T:'.',W:'#','^':'.','>':'.','v':'.','<':'.'};
 function essentialOK(def,len){ const used=new Set(def.map.join('')); for(const ch of used){ if(!NEUT[ch]) continue;
     const d=JSON.parse(JSON.stringify(def)); d.map=d.map.map(r=>r.split(ch).join(NEUT[ch])); let L; try{L=parseLevel(d);}catch(e){continue;} if(L.start<0||L.exit<0) continue;
     const ns=nshort(d,40000); if(ns&&ns.len>=len) return ch; } return null; }
