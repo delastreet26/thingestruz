@@ -177,6 +177,7 @@ D = {
 "Una baldosa doble, una flecha y un solo orden que funciona. Todo lo aprendido, en una planta.":"A double tile, an arrow and only one order that works. Everything you've learned, on one floor.",
 "El hielo no perdona: mira dónde acabas antes de pisarlo.":"Ice is unforgiving: check where you'll end up before stepping on it.",
 "Dos pisadas y un patinazo: el orden lo es todo.":"Two steps and a slide: the order is everything.",
+"Mira dónde acabas antes de patinar.":"Check where you'll end up before you skate.",
 # ---- misc ----
 "Cargando…":"Loading…",
 }
