@@ -175,6 +175,7 @@ D = {
 "Marca":"Brand","Violeta":"Violet","Mar":"Sea",
 "Rodea los pilares sin dejarte ninguna baldosa.":"Go around the pillars without missing a single tile.",
 "Una baldosa doble, una flecha y un solo orden que funciona. Todo lo aprendido, en una planta.":"A double tile, an arrow and only one order that works. Everything you've learned, on one floor.",
+"El hielo no perdona: mira dónde acabas antes de pisarlo.":"Ice is unforgiving: check where you'll end up before stepping on it.",
 # ---- misc ----
 "Cargando…":"Loading…",
 }
