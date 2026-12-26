@@ -33,6 +33,11 @@ Cada nivel: `{"name","tip","map":[...],"par":N}` en `const LEVELS` (un JSON por 
 - Las plantillas muy ajustadas con `essential:true` no encuentran nada: relájalas y filtra con `stats.js`.
 - El editor del móvil guarda en el dispositivo, no en el juego público. Los niveles llegan pegando su JSON.
 
+## Qué es «decorativo» y qué no (criterio del dueño, 26-dic-2026)
+- **Arreglar:** piezas con mecánica que prometen una función y no la cumplen (candado, compuerta, interruptor, cofre, espejo, ventilador, fuego, rayo). Hacen perder tiempo y parecen un fallo del puzle.
+- **Dejar:** pilares y huecos que solo dan forma al tablero (escenario con personalidad) y los engaños puestos a propósito (un único señuelo en niveles difíciles, decidido y apuntado, nunca accidental).
+- Si quitar el adorno no aporta nada y el nivel luce más con él, se queda.
+
 ## Flujo de trabajo
 1. **Copia de seguridad** antes de tocar nada: `backup/*.json` + commit (o `git tag`). Anota cómo volver atrás.
 2. **Idea → plantilla.** Escribe un JSON de plantilla con `?` como comodín: `{"name","map":["S??E?","?==??",...],"alpha":"..XX2#","minShort":22,"maxShort":40,"maxSols":1,"essential":false}` y ejecuta `cd tools && node genr.js plantilla.json 12000 6` (N intentos, semilla). Lanza varias plantillas en paralelo con `timeout` y `setsid nohup`; solo imprime al terminar.

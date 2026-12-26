@@ -37,6 +37,8 @@ Pilares (X): 40, 83, 97, 98, 117, 118, 142, 143.
 - Con `tools/essential2.js` (quitar la pieza y comparar la solución) las únicas decorativas eran: 24 (candado), 25 (compuerta y candado), 26 (pilar), 27 (candado) y 30 (compuerta). Arregladas con `tools/repair.js` (26: el pilar pasó a hueco). El resto de «NO imprescindible» de `stats.js` eran falsos positivos.
 - `gemgen.js` no encuentra gemas a la vista con rodeo en 16–30: habrá que diseñarlas a mano (tiras de hielo con gema flotante).
 
+> Criterio: arreglar solo piezas con mecánica que no sirven (candado, compuerta, ventilador, fuego…). Los pilares/huecos de forma y los señuelos intencionados se pueden quedar.
+
 ## Piezas decorativas medidas con `tools/essential2.js` (plantas 31–199, 26-dic-2026)
 La misma solución sigue valiendo sin esa pieza. Arreglar con `repair.js N` (o cambiar la pieza por un hueco).
 - 36 Escudo de hielo: L
