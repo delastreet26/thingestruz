@@ -123,3 +123,4 @@ Fecha provisional de lanzamiento 18-ene-2027; el desbloqueo diario queda APAGADO
 ## Probador de variantes (27-dic-2026)
 - Solo dueño: botón «🧪 Variantes» en el mapa (con el modo creador activo). Carga `variantes/planta-NNN.json` (hay que abrir el juego desde http, no desde file:), reproduce las candidatas b/c/m una tras otra y permite votar ❤️ (quedármela) o ✖ (descartar). Los votos van a localStorage `thingestruz-var`; «Copiar mis votos» da un texto con los ids (p. ej. `5m2` = planta 5, tipo m, 2.ª mejor). `👀` muestra la solución. Prueba: `node tools/vartest.js` con `python3 -m http.server 8765 --bind 127.0.0.1`.
 - El campo `sol` de las variantes son dígitos (0=arriba,1=derecha,2=abajo,3=izquierda), no letras.
+- Acceso dentro de la app instalada (donde no se puede escribir un enlace): 5 toques al logo abren «🔑 Código de acceso»; con el secreto correcto se guarda y recarga. Sin el secreto no hace nada.

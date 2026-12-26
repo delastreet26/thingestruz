@@ -1493,7 +1493,15 @@ function openSkin(){
 $('bSkin').addEventListener('click',openSkin);
 
 let creatorTaps=0;
-$('logoTitle').addEventListener('click',()=>{ if(!OWNER) return; if(++creatorTaps>=5){creatorTaps=0;save.creator=!save.creator;persist();renderMap();toast(save.creator?'Modo creador: todas las plantas abiertas':'Modo creador desactivado');}});
+// not the owner yet: 5 taps on the logo ask for the secret code (useful in the installed app, where you cannot type a link)
+function ownerPrompt(){
+  modal('<h2 data-notr>🔑 Código de acceso</h2><input id="ownCode" autocomplete="off" autocapitalize="off" spellcheck="false" data-notr style="width:100%;font:inherit;font-size:15px;color:var(--fg);background:#120d24;border:3px solid var(--line);border-radius:8px;padding:10px;user-select:text;-webkit-user-select:text" placeholder="Código"><div class="btnrow"><button type="button" data-a="close" data-notr>Cerrar</button><button type="button" class="primary" data-a="ok" data-notr>Entrar</button></div>',
+    {close:()=>{},ok:()=>{ const v=(document.getElementById('ownCode').value||'').trim();
+      try{ if(v&&sha256(v)===OWNER_HASH){ localStorage.setItem('thingestruz-owner',v); location.reload(); return; } }catch(e){}
+      toast('Código incorrecto'); }});
+  setTimeout(()=>{ const i=document.getElementById('ownCode'); i&&i.focus(); },60); }
+
+$('logoTitle').addEventListener('click',()=>{ if(!OWNER){ if(++creatorTaps>=5){ creatorTaps=0; ownerPrompt(); } return; } if(++creatorTaps>=5){creatorTaps=0;save.creator=!save.creator;persist();renderMap();toast(save.creator?'Modo creador: todas las plantas abiertas':'Modo creador desactivado');}});
 
 function renderMap(){
   drawLogo();
