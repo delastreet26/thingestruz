@@ -30,7 +30,7 @@ El alojamiento público (GitHub Pages + backend de ranking en Cloudflare Worker)
 - Skins guardadas por ÍNDICE: las nuevas se añaden SIEMPRE al final de cada array (`SKIN.top/mid/bot`).
 - Tienda: piezas con `shop:N` se compran con gemas (`save.bought`, `save.spent`, `gemWallet()`).
 - Gemas: `$` escondida en hueco; `h` sobre hielo, `R` sobre vía (flotantes: se cogen al pasar por encima).
-  Son opcionales y dan la 3ª estrella. 37 gemas en total (plantas -5…-90).
+  Son opcionales y dan la 3ª estrella. 31 gemas en 21 plantas (eran 37: al rehacer las plantas 10 y 15 se quitaron 6, hay que recuperarlas). La tienda cuesta 36 en total: hacen falta más (objetivo 60–70).
 - Balsa (`b`, tipo `T.RAFT`): flota sobre agua. Se sube andando hacia ella desde la orilla; con ella debajo, andar hacia agua la
   mueve contigo, andar hacia tierra te baja y ella se queda. No cuenta como baldosa. Desde la balsa también se toca una palanca
   vecina y se empuja un bloque de hielo (empujar «desde el agua»). Dos balsas no se pueden subir una sobre otra.
@@ -98,3 +98,15 @@ El alojamiento público (GitHub Pages + backend de ranking en Cloudflare Worker)
 - Poner la 🕹️ Palanca también en la pestaña Vías del editor.
 - Jefes de zona: -90 (37 pasos) y -110 (30 pasos) ya reforzados con `tools/harden.js` (GROW=1 amplía el tablero). -70 ya es jefe (33 pasos, dos pisos, bloques mensajeros). Siguen flojos: -10 y los demás finales de zona de ~20 pasos. Falta un jefe para La Linterna (-200): los intentos con plantilla + genr.js (espejo+rayo+ventilador, 30+ pasos) no dieron nivel con solución única.
 - Probar con gente real, decidir ritmo de desbloqueo (todo abierto vs. diario), y al final alojamiento público + ranking.
+
+## Plan de pulido antes y después del lanzamiento (acordado 26-dic-2026)
+Fecha provisional de lanzamiento 18-ene-2027; el desbloqueo diario queda APAGADO (`NO_DAY_LIMIT=true`) hasta tener más seguidores.
+**Antes del lanzamiento**
+- Revisar a mano las plantas 16–30 y las de `FLOJOS.md` (piezas que no cambian nada, varias soluciones mínimas, acierto al azar alto).
+- Más gemas, sin que todas estén escondidas: (1) gema a la vista con rodeo (`tools/gemgen.js`), (2) gema de maestría en los jefes (mínimo de pasos), (3) gema por logro (3 estrellas de zona, racha de 7 días), (4) escondidas, solo en algunas plantas. Recuperar las 6 quitadas en las plantas 10 y 15. `gemgen.js` solo transforma huecos `#` existentes: en la 10 y la 15 no dio candidatas; habrá que añadir un hueco al tablero y buscar de nuevo.
+- Servidor del ranking (Cloudflare Worker, gratis) y analítica sin datos personales, política de privacidad, botón de apoyo, aviso «hay versión nueva».
+- Revisión del inglés por una persona nativa; probar con 10–20 personas en móviles reales.
+**Después del lanzamiento**
+- Plantas bonus (una por zona, «5b»…), que se ganan por logro (p. ej. 3 estrellas en la zona). Posible segunda gema de otro color como llave, nunca para comprar ropa. No mezclar monedas.
+- Calendario diario cuando haya audiencia (`NO_DAY_LIMIT=false`, `LAUNCH_DAY`).
+- Instagram/TikTok: `tools/reel.js` (clip de una planta) y `tools/trailer.js` (tráiler 41 s con música propia de `tools/trailer_music.py`). Los vídeos van a `reels/` (ignorado por git).
