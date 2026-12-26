@@ -36,3 +36,41 @@ Pilares (X): 40, 83, 97, 98, 117, 118, 142, 143.
 ## Revisión de las plantas 16–30 (26-dic-2026)
 - Con `tools/essential2.js` (quitar la pieza y comparar la solución) las únicas decorativas eran: 24 (candado), 25 (compuerta y candado), 26 (pilar), 27 (candado) y 30 (compuerta). Arregladas con `tools/repair.js` (26: el pilar pasó a hueco). El resto de «NO imprescindible» de `stats.js` eran falsos positivos.
 - `gemgen.js` no encuentra gemas a la vista con rodeo en 16–30: habrá que diseñarlas a mano (tiras de hielo con gema flotante).
+
+## Piezas decorativas medidas con `tools/essential2.js` (plantas 31–199, 26-dic-2026)
+La misma solución sigue valiendo sin esa pieza. Arreglar con `repair.js N` (o cambiar la pieza por un hueco).
+- 36 Escudo de hielo: L
+- 38 Compuerta viva: G
+- 40 Deshielo: X
+- 44 Compuerta de aire: F
+- 48 Remolino: F
+- 49 Vendaval: F
+- 58 Correo de aire: I
+- 59 Escudo por correo: =
+- 66 Golpe al botón: ~, G
+- 78 Llave al viento: L
+- 80 Ida y vuelta helada: L
+- 83 Dos bloques en la pista: X, G
+- 85 Pulsador helado: G
+- 90 Tres bloques: G
+- 96 Dos con ruedas: F
+- 97 Dos llamas en fila: X
+- 98 Muro con ruedas: X
+- 99 Uno gira, otro rueda: F
+- 107 Soplo por el portal: F
+- 108 Mudanza por portal: F
+- 117 Atajo entre pilares: X
+- 118 Rodeo entre pilares: X
+- 122 La llave baja: L
+- 135 Cambio de vía: G
+- 141 Llave en la pista: L
+- 142 Doble bajo el rayo: X
+- 143 Hielo contra el rayo: X
+- 153 Equipaje por delante: >
+- 163 Contradirección: G
+- 164 Enchufe con ruedas: F
+- 173 Doble efecto: F
+- 192 Rayo a pedido: F
+- 193 Viento tapado: G
+- 196 Soplo en la pista: ~
+- 199 Doble reflejo: F
