@@ -114,3 +114,8 @@ Fecha provisional de lanzamiento 18-ene-2027; el desbloqueo diario queda APAGADO
 ## Gemas de maestría (hecho 26-dic-2026)
 - Los jefes (`isBoss(i)`: plantas 10, 20, … 190 y la 15) dan 1 gema extra si se resuelven en el mínimo de pasos (`SOLS`) sin pistas. Se guarda como `mg` en `save.done[nombre]` y se incluye en el código de partida (4.º valor). `gemsTotal()` la suma.
 - Buscar gemas escondidas (`$`) en plantas de suelo normal es muy difícil: `$` es una casilla opcional que se hunde al salir, así que solo vale como puente entre dos casillas que hay que pisar. `tools/gemfind.js N` y el modo `gemsExact` de `genr.js` (con `GOUT=archivo`) lo intentan; en las plantas 10 y 15 no salió nada en 10 min. Mejor: gemas sobre hielo (`h`) o por maestría/logros.
+
+## Modo creador solo para el dueño (26-dic-2026)
+- La web pública ignora los 5 toques al logo y `#creador`. En `index.html` solo está el SHA-256 del secreto (`OWNER_HASH`); el secreto no se guarda en el repositorio. El dueño abre una vez `https://delastreet26.github.io/thingestruz/?creador=<secreto>` en cada dispositivo (se guarda en localStorage `thingestruz-owner`); a partir de ahí funcionan los 5 toques como siempre.
+- Archivos locales (`file:`) y `localhost` cuentan como dueño: así siguen funcionando las herramientas de `tools/`. Comprobar la web pública simulada: servir con `python3 -m http.server --bind 127.0.0.1` y `TOKEN=… node tools/ownertest.js`.
+- Es protección de cliente: quien edite su localStorage o el código puede saltársela; basta para un juego gratuito. Si se quisiera más, haría falta servidor.
