@@ -30,7 +30,7 @@ El alojamiento público (GitHub Pages + backend de ranking en Cloudflare Worker)
 - Skins guardadas por ÍNDICE: las nuevas se añaden SIEMPRE al final de cada array (`SKIN.top/mid/bot`).
 - Tienda: piezas con `shop:N` se compran con gemas (`save.bought`, `save.spent`, `gemWallet()`).
 - Gemas: `$` escondida en hueco; `h` sobre hielo, `R` sobre vía (flotantes: se cogen al pasar por encima).
-  Son opcionales y dan la 3ª estrella. 31 gemas en 21 plantas (eran 37: al rehacer las plantas 10 y 15 se quitaron 6, hay que recuperarlas). La tienda cuesta 36 en total: hacen falta más (objetivo 60–70).
+  Son opcionales y dan la 3ª estrella. 31 gemas en 21 plantas (+20 «gemas de maestría» en los jefes: plantas 10, 15, 20…190, 199 no; ver `isBoss()`) (eran 37: al rehacer las plantas 10 y 15 se quitaron 6, hay que recuperarlas). La tienda cuesta 36 en total: hacen falta más (objetivo 60–70).
 - Balsa (`b`, tipo `T.RAFT`): flota sobre agua. Se sube andando hacia ella desde la orilla; con ella debajo, andar hacia agua la
   mueve contigo, andar hacia tierra te baja y ella se queda. No cuenta como baldosa. Desde la balsa también se toca una palanca
   vecina y se empuja un bloque de hielo (empujar «desde el agua»). Dos balsas no se pueden subir una sobre otra.
@@ -110,3 +110,7 @@ Fecha provisional de lanzamiento 18-ene-2027; el desbloqueo diario queda APAGADO
 - Plantas bonus (una por zona, «5b»…), que se ganan por logro (p. ej. 3 estrellas en la zona). Posible segunda gema de otro color como llave, nunca para comprar ropa. No mezclar monedas.
 - Calendario diario cuando haya audiencia (`NO_DAY_LIMIT=false`, `LAUNCH_DAY`).
 - Instagram/TikTok: `tools/reel.js` (clip de una planta) y `tools/trailer.js` (tráiler 41 s con música propia de `tools/trailer_music.py`). Los vídeos van a `reels/` (ignorado por git).
+
+## Gemas de maestría (hecho 26-dic-2026)
+- Los jefes (`isBoss(i)`: plantas 10, 20, … 190 y la 15) dan 1 gema extra si se resuelven en el mínimo de pasos (`SOLS`) sin pistas. Se guarda como `mg` en `save.done[nombre]` y se incluye en el código de partida (4.º valor). `gemsTotal()` la suma.
+- Buscar gemas escondidas (`$`) en plantas de suelo normal es muy difícil: `$` es una casilla opcional que se hunde al salir, así que solo vale como puente entre dos casillas que hay que pisar. `tools/gemfind.js N` y el modo `gemsExact` de `genr.js` (con `GOUT=archivo`) lo intentan; en las plantas 10 y 15 no salió nada en 10 min. Mejor: gemas sobre hielo (`h`) o por maestría/logros.

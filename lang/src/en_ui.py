@@ -179,6 +179,8 @@ D = {
 "Dos pisadas y un patinazo: el orden lo es todo.":"Two steps and a slide: the order is everything.",
 "Mira dónde acabas antes de patinar.":"Check where you'll end up before you skate.",
 "Huecos":"Gaps","Rodea los huecos sin dejarte ninguna baldosa.":"Go around the gaps without missing a single tile.",
+"💎 ¡Gema de maestría conseguida!":"💎 Mastery gem earned!","💎 Gema de maestría conseguida":"💎 Mastery gem earned",
+"▼ ZONA NUEVA ▼":"▼ NEW ZONE ▼",
 # ---- misc ----
 "Cargando…":"Loading…",
 }
@@ -196,6 +198,7 @@ RULES = [
  (r"^(\d+) pasos · 🔥 racha de (\d+) días?(?: · mejor: (\d+) pasos)?$", "FN:win_line"),
  (r"^Todas las gemas \((\d+)/(\d+)\)$", "All gems ($1/$2)"),
  (r"^🔒 (.+)$", "FN:locked"),
+ (r"^💎 Gema de maestría: resuélvela en (\d+) pasos o menos, sin pistas$", "💎 Mastery gem: solve it in $1 steps or fewer, no hints"),
  (r"^Colores: (.+)$", "FN:colors"),
  (r"^Planta (-?\d+) \(cerrada\)$", "Floor $1 (locked)"),
  (r"^Tu marca: planta (-?\d+|—) · ⭐ (\d+)\. Solo se guarda tu apodo, tu bandera, tu marca y tu personaje\.$", "Your best: floor $1 · ⭐ $2. Only your nickname, flag, best floor and character are saved."),

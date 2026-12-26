@@ -119,6 +119,7 @@ button.cta:active{animation:none;transform:translateY(3px);box-shadow:0 2px 0 va
 .rkForm label{font-size:12px;color:var(--muted);font-weight:700}
 .logo h1 span{color:var(--coral)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+.mgLine{color:var(--gold);font-size:13px}.mgLine.got{color:#7be9ff}
 .ic{display:inline-block;width:1.2em;height:1.2em;background-size:contain;background-repeat:no-repeat;background-position:center;image-rendering:pixelated;vertical-align:-.2em;flex:none}
 .chip{font-family:var(--pix);font-size:10px;background:var(--panel);border:3px solid var(--line);border-radius:6px;padding:7px 9px;display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
 .chip b{font-weight:400;color:var(--gold)}
@@ -1100,7 +1101,10 @@ const SKIN={
   ],
 };
 function stars3(){ return LEVELS.filter((_,i)=>(doneOf(i)||{}).stars===3).length; }
-function gemsTotal(){ let g=0; LEVELS.forEach((_,i)=>{const d=doneOf(i); if(d) g+=d.gems||0;}); return g; }
+function gemsTotal(){ let g=0; LEVELS.forEach((_,i)=>{const d=doneOf(i); if(d) g+=(d.gems||0)+(d.mg?1:0);}); return g; }
+// mastery gem: boss floors (every 10th, plus the first-day boss) give one more gem for solving them in the minimum number of steps, without hints
+const isBoss=i=>(i+1)%10===0||i===14;
+const masteryMax=i=>isBoss(i)&&typeof SOLS!=='undefined'&&SOLS[LEVELS[i].name]?SOLS[LEVELS[i].name].length:0;
 const skinOK=(part,k)=>{ const p=SKIN[part][k]; if(!p) return false; if(p.shop) return (save.bought||[]).includes(part+':'+p.name); return !p.lock||p.lock.ok(); };
 function gemWallet(){ return Math.max(0,gemsTotal()-(save.spent|0)); }
 function skinUnlockedNew(){ const seen=new Set(save.skinSeen||[]), out=[];
@@ -1785,7 +1789,8 @@ function winLevel(){
   const s2=undos===0, s3=L.gemsTotal?S.gems===L.gemsTotal:attempts===1;
   const stars=Math.min(hintsUsed?2:3,1+(s2?1:0)+(s3?1:0));
   const prev=doneOf(cur), first=!prev;
-  save.done[lvKey(cur)]={stars:Math.max(prev?prev.stars:0,stars),best:prev&&prev.best!=null?Math.min(prev.best,moves):moves,gems:Math.max(prev?prev.gems||0:0,S.gems)};
+  const mgMax=masteryMax(cur), mgNow=!!(mgMax&&!hintsUsed&&moves<=mgMax), mgNew=mgNow&&!(prev&&prev.mg);
+  save.done[lvKey(cur)]={stars:Math.max(prev?prev.stars:0,stars),best:prev&&prev.best!=null?Math.min(prev.best,moves):moves,gems:Math.max(prev?prev.gems||0:0,S.gems),mg:(prev&&prev.mg)||mgNow?1:0};
   const d=today();
   if(save.lastWinDay!==d){save.streak=(save.lastWinDay===d-1?save.streak:0)+1;save.lastWinDay=d;}
   save.best=Math.max(save.best|0,save.streak|0);
@@ -1807,11 +1812,13 @@ function winLevel(){
     <div class="stars" id="starRow"><span>⭐</span><span>⭐</span><span>⭐</span></div>
     <div class="starlist">${rows.map(r=>`<span class="${r[1]?'ok':'no'}">${r[1]?'★':'☆'}</span><span>${r[0]}</span>`).join('')}</div>
     <p class="sub">${moves} pasos · 🔥 racha de ${st} ${st===1?'día':'días'}${first?'':' · mejor: '+doneOf(cur).best+' pasos'}</p>
+    ${mgMax?`<p class="sub mgLine${doneOf(cur).mg?' got':''}">${doneOf(cur).mg?(mgNew?'💎 ¡Gema de maestría conseguida!':'💎 Gema de maestría conseguida'):'💎 Gema de maestría: resuélvela en '+mgMax+' pasos o menos, sin pistas'}</p>`:''}
     ${nextBtn}
     <div class="btn3"><button type="button" class="gold" data-a="share">Compartir</button><button type="button" data-a="retry">Repetir</button><button type="button" data-a="map">Mapa</button></div>
     <button type="button" data-a="story" style="width:100%;margin-top:8px">📸 Imagen para tu historia</button>
     ${!hasNext?'<p class="sub">Has llegado al fondo de la torre. Vuelve pronto: habrá más plantas.</p>':''}`,
     {share:()=>doShare(share),story:()=>shareStory(stars,share),next:()=>startLevel(next),retry:()=>startLevel(cur),map:()=>{show('map');renderMap();}});
+  if(mgNew) setTimeout(()=>{ sfx('star2'); toast(tx('💎 ¡Gema de maestría conseguida!')); },1100);
   NET.submit();
   if(cur===2&&first&&!INST.standalone()&&!save.instAsked){ save.instAsked=true; persist(); setTimeout(()=>{ const c=$('card'); if(!c||$('modal').hidden) return; const d=document.createElement('button'); d.type='button'; d.className='installChip'; d.style.cssText='background:var(--mint);color:#06221a'; d.textContent='📲 Pon Thingestruz en tu pantalla de inicio'; d.onclick=()=>{ closeModal(); openInstall(); }; c.appendChild(d); },900); }
   [...document.querySelectorAll('#starRow span')].forEach((el,k)=>{ if(k<stars) setTimeout(()=>{el.classList.add('on');sfx('star'+k);},250+k*280); });
@@ -2976,7 +2983,7 @@ const b64u={ enc:u8=>{ let s=''; for(let i=0;i<u8.length;i+=0x8000) s+=String.fr
 async function zip(u8,inflate){ if(typeof CompressionStream==='undefined') return null;
   const st=new Blob([u8]).stream().pipeThrough(inflate?new DecompressionStream('deflate-raw'):new CompressionStream('deflate-raw')); return new Uint8Array(await new Response(st).arrayBuffer()); }
 async function exportSave(){
-  const d={}; LEVELS.forEach((l,i)=>{ const x=doneOf(i); if(x) d[nameHash(l.name)]=[x.stars|0,x.gems|0,x.best==null?-1:x.best|0]; });
+  const d={}; LEVELS.forEach((l,i)=>{ const x=doneOf(i); if(x) d[nameHash(l.name)]=[x.stars|0,x.gems|0,x.best==null?-1:x.best|0,x.mg?1:0]; });
   const o={v:1,d,st:save.streak|0,lw:save.lastWinDay,fd:save.firstDay,sk:save.skin||null,ss:save.skinSeen||[],sp:save.spent|0,bo:save.bought||[],nk:save.nick||'',cc:save.cc||'',best:save.best|0,seen:save.seen||[]};
   const raw=new TextEncoder().encode(JSON.stringify(o)); let z=null; try{ z=await zip(raw,false); }catch(e){}
   return z?'TZ2.'+b64u.enc(z):'TZ1.'+b64u.enc(raw); }
@@ -2986,7 +2993,7 @@ async function importSave(code){
   const o=JSON.parse(new TextDecoder().decode(u)); if(!o||o.v!==1||typeof o.d!=='object') throw new Error('fmt');
   let n=0; LEVELS.forEach((l,i)=>{ const x=o.d[nameHash(l.name)]; if(!Array.isArray(x)) return; const prev=doneOf(i);
     const stars=Math.max(prev?prev.stars:0,Math.min(3,Math.max(1,x[0]|0))), gems=Math.max(prev?prev.gems||0:0,Math.max(0,x[1]|0));
-    const best=[prev&&prev.best,x[2]>=0?x[2]|0:null].filter(v=>v!=null); save.done[lvKey(i)]={stars,best:best.length?Math.min(...best):null,gems}; n++; });
+    const best=[prev&&prev.best,x[2]>=0?x[2]|0:null].filter(v=>v!=null); save.done[lvKey(i)]={stars,best:best.length?Math.min(...best):null,gems,mg:(prev&&prev.mg)||(x[3]|0)?1:0}; n++; });
   if((o.st|0)>(save.streak|0)){ save.streak=o.st|0; save.lastWinDay=o.lw; }
   if(o.fd!=null&&o.fd<save.firstDay) save.firstDay=o.fd;
   if(o.sk&&typeof o.sk==='object') save.skin={top:o.sk.top|0,mid:o.sk.mid|0,bot:o.sk.bot|0};
