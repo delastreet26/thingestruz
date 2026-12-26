@@ -1,16 +1,28 @@
-// node repair.js '<def json>' : try moving K (and swap the old K cell for '.' or '#') ; report levels that need the lever
-const {analyze,parseLevel,tryMove}=require('./core.js');
-const base=JSON.parse(process.argv[2]);
-const key=s=>s.p+'|'+s.ph+'|'+s.gems+'|'+s.ice.join(',')+'|'+Buffer.from(s.r).toString('latin1')+Buffer.from(s.type).toString('latin1');
-function stats(def){const L=parseLevel(def);let fr=[[L.init,{t:0,c:0,b:0,g:0,p:''}]];const seen=new Set([key(L.init)]);
- while(fr.length){const nx=[];for(const [s,st] of fr)for(let d=0;d<4;d++){const r=tryMove(L,s,d);if(!r)continue;const k=key(r.s);if(seen.has(k))continue;seen.add(k);
-  const s2={t:st.t+r.ev.filter(e=>e.k==='lever'||e.k==='rotate').length,c:st.c+r.ev.filter(e=>e.k==='carry').length,b:st.b+r.ev.filter(e=>e.wind).length,g:st.g+r.ev.filter(e=>e.k==='gust').length,p:st.p+'URDL'[d]};
-  if(r.s.win){if(r.s.gems===L.gemsTotal)return s2;continue;} if(r.s.dead)continue; nx.push([r.s,s2]);}fr=nx;}return null;}
-const H=base.map.length,W=base.map[0].length; const out=[];
-const kpos=base.map.join('').indexOf('K');
-for(const fill of ['.','#']) for(let i=0;i<W*H;i++){ const m=base.map.join('').split(''); if(m[i]!=='.') continue;
-  m[kpos]=fill; m[i]='K'; const map=[];for(let y=0;y<H;y++) map.push(m.slice(y*W,y*W+W).join(''));
-  const def={...base,map}; let a; try{a=analyze(def,3e5);}catch(e){continue;}
-  if(a.aborted||a.solsAll<1||a.solsAll>1||a.sols>3) continue; const st=stats(def); if(!st||st.t<1) continue;
-  out.push({map,sols:a.sols,solsAll:a.solsAll,states:a.states,trap:+(a.dead/a.states).toFixed(2),...st}); }
-out.sort((a,b)=>b.states-a.states); out.slice(0,8).forEach(o=>console.log(JSON.stringify(o)));console.log('n',out.length);
+// repara una planta con piezas decorativas: node repair.js N [segundos]  (mutaciones aleatorias del mapa)
+// válido = solución mínima única, longitud parecida, ninguna pieza decorativa, mismas gemas (con solución para todas)
+const fs=require('fs');const {parseLevel,tryMove}=require('./core.js');const {nshort}=require('./genr.js');
+const html=fs.readFileSync(require('path').resolve(__dirname,'../index.html'),'utf8');
+const LEVELS=eval(html.match(/const LEVELS = (\[[\s\S]*?\]);\n\/\/ LOGIC CORE/)[1]);
+const NEUT={X:'#','2':'.',V:'.','~':'#','=':'.',b:'#',K:'.',C:'.',L:'.',o:'.',G:'.',F:'.',I:'.',U:'u',B:'.',Z:'.',M:'.',N:'.',P:'.',Q:'.',T:'.','^':'.','>':'.','v':'.','<':'.'};
+const key=s=>s.p+'|'+s.keys+'|'+s.ph+'|'+s.gems+'|'+s.ice.join(',')+'|'+s.sw+'|'+(s.fp?s.fp.join(',')+JSON.stringify(s.fu):'')+'|'+Buffer.from(s.r).toString('latin1')+Buffer.from(s.type).toString('latin1');
+function shortest(def,all){const L=parseLevel(def);const seen=new Set([key(L.init)]);let fr=[[L.init,'']];
+  while(fr.length){const nx=[];for(const [s,p] of fr)for(let d=0;d<4;d++){const r=tryMove(L,s,d);if(!r||r.s.dead)continue;if(r.s.win){if(!all||r.s.gems===L.gemsTotal)return p+'URDL'[d];continue;}const k=key(r.s);if(seen.has(k))continue;seen.add(k);if(seen.size>120000)return '?';nx.push([r.s,p+'URDL'[d]]);}fr=nx;}return null;}
+function decorative(def,base){const out=[];for(const ch of new Set(def.map.join(''))){if(NEUT[ch]==null)continue;const d=Object.assign({},def,{map:def.map.map(r=>r.split(ch).join(NEUT[ch]))});let p;try{p=shortest(d,false);}catch(e){continue;}if(p===base)out.push(ch);}return out;}
+const N=+process.argv[2],SEC=+process.argv[3]||240;const def=LEVELS[N-1];const base0=shortest(def,false);const g0=parseLevel(def).gemsTotal;
+const H=def.map.length,W=def.map[0].length;const FIX=new Set(['S','E']);
+console.log(N,def.name,'base',base0.length,'gemas',g0,'decorativas ahora:',decorative(def,base0).join(',')||'—');
+const t0=Date.now();let tried=0,found=[];const seenMaps=new Set();
+function mutate(map){const m=map.map(r=>r.split(''));const k=1+(Math.random()*3|0);
+  for(let i=0;i<k;i++){const x=Math.random()*W|0,y=Math.random()*H|0,x2=Math.random()*W|0,y2=Math.random()*H|0;const a=m[y][x],b=m[y2][x2];
+    const r=Math.random();
+    if(r<.6){ if(FIX.has(a)||FIX.has(b)) continue; m[y][x]=b;m[y2][x2]=a; }            // swap two cells
+    else { if(FIX.has(a)||/[\$CLGoI~F2=X]/.test(a)) continue; m[y][x]=(a==='.'?'#':'.'); } } // toggle floor/hole
+  return m.map(r=>r.join(''));}
+while(Date.now()-t0<SEC*1000){ const map=mutate(def.map); const kk=map.join('/'); if(seenMaps.has(kk)||kk===def.map.join('/')) continue; seenMaps.add(kk); tried++;
+  const d=Object.assign({},def,{map}); let L;try{L=parseLevel(d);}catch(e){continue;} if(L.start<0||L.exit<0||L.gemsTotal!==g0) continue;
+  const ns=nshort(d,60000); if(!ns||ns.count!==1||ns.len<base0.length-3||ns.len>base0.length+7) continue;
+  const sol=shortest(d,false); if(!sol||sol==='?') continue; if(decorative(d,sol).length) continue;
+  if(g0){const ga=shortest(d,true); if(!ga||ga==='?'||ga.length>ns.len+10) continue;}
+  found.push({map,len:ns.len,sol}); console.log('\nOK len',ns.len+(g0?' (con gemas '+shortest(d,true).length+')':''));console.log(map.join('\n')); if(found.length>=6) break; }
+console.log('\nintentos',tried,'válidas',found.length);
+fs.writeFileSync('repair_'+N+'.json',JSON.stringify(found));

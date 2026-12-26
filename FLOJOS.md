@@ -32,3 +32,7 @@ Pilares (X): 40, 83, 97, 98, 117, 118, 142, 143.
 - Copia previa en `backup/niveles_2026-12-25_antes_de_arreglar_3-8-10-13-21.json` (volver atrás: `git checkout b6adb65 -- index.html`).
 - Descubierto: un pilar (X) solo se distingue de un hueco (#) cuando hay hielo, bloques, viento o rayos. En plantas sin eso era decorativo. Plantas 3, 8, 10 y 13: pilares cambiados por huecos (misma solución); la 3 pasa a llamarse «Huecos». El primer pilar real sale ahora en la planta 11 (con hielo).
 - Planta 21 (La llave olvidada) rehecha: 19 pasos, 0,13 % de acierto al azar, solución única.
+
+## Revisión de las plantas 16–30 (26-dic-2026)
+- Con `tools/essential2.js` (quitar la pieza y comparar la solución) las únicas decorativas eran: 24 (candado), 25 (compuerta y candado), 26 (pilar), 27 (candado) y 30 (compuerta). Arregladas con `tools/repair.js` (26: el pilar pasó a hueco). El resto de «NO imprescindible» de `stats.js` eran falsos positivos.
+- `gemgen.js` no encuentra gemas a la vista con rodeo en 16–30: habrá que diseñarlas a mano (tiras de hielo con gema flotante).

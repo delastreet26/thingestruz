@@ -26,6 +26,7 @@ Cada nivel: `{"name","tip","map":[...],"par":N}` en `const LEVELS` (un JSON por 
 ## Trampas que ya nos costaron
 - **Un pilar `X` solo se distingue de un hueco `#` cuando hay hielo, bloques, viento o rayos.** En un nivel sin ellos es decorativo (misma solución). Úsalo solo donde frene algo.
 - Un rayo bajo una compuerta, un candado «decorativo», dique, portal+rayo+ventilador: ideas que no funcionaron.
+- **`node essential2.js A B` es la prueba buena de piezas decorativas:** quita cada tipo de pieza y compara la solución más corta. `DECORATIVA` = la misma secuencia sigue valiendo sin la pieza (hay que arreglar el nivel); `cambia(n)`/`sin-solución` = la pieza importa.
 - `stats.js` marca «NO imprescindible» cuando quitar la pieza no cambia la longitud; es una señal gruesa (puede ser un falso positivo en cerrojos en el único camino). Revisar a mano.
 - Rehacer un nivel puede **quitar gemas** sin que se note. Cuenta gemas antes y después (`gemas totales`).
 - Ciclos (la balsa los crea): `analyze` cuenta mal; fíate de `caminos mínimos`.
@@ -35,6 +36,7 @@ Cada nivel: `{"name","tip","map":[...],"par":N}` en `const LEVELS` (un JSON por 
 ## Flujo de trabajo
 1. **Copia de seguridad** antes de tocar nada: `backup/*.json` + commit (o `git tag`). Anota cómo volver atrás.
 2. **Idea → plantilla.** Escribe un JSON de plantilla con `?` como comodín: `{"name","map":["S??E?","?==??",...],"alpha":"..XX2#","minShort":22,"maxShort":40,"maxSols":1,"essential":false}` y ejecuta `cd tools && node genr.js plantilla.json 12000 6` (N intentos, semilla). Lanza varias plantillas en paralelo con `timeout` y `setsid nohup`; solo imprime al terminar.
+2b. Si ya tienes un nivel con piezas decorativas, `node repair.js N 300` prueba mutaciones del mapa (intercambia casillas, abre/cierra huecos) y devuelve variantes con solución única, misma longitud, sin piezas decorativas y con las mismas gemas.
 3. **Filtrar.** Pasa los candidatos por `node stats.js candidatos.json`: caminos mínimos = 1, solución, pasos, % de azar, piezas no imprescindibles (idealmente «—»).
 4. **Mirarlo y jugarlo.** `N=15 node playlv.js` juega la solución con el teclado en el navegador (`win? [ true, … ]`).
 5. **Insertar** en `index.html` (nombre único, consejo corto que no destripe la solución, `par`).
