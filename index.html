@@ -1367,7 +1367,7 @@ persist();
 // Public calendar: on the launch day FREE_START floors are open, then one more every day (the same for everybody).
 const LAUNCH_DAY=Date.UTC(2027,0,18)/864e5; // 18 January 2027, in the player's own calendar day
 const FREE_START=15;
-const NO_DAY_LIMIT=false; // true = test mode, everything open
+const NO_DAY_LIMIT=true; // true = everything open (until the game has an audience); false = daily calendar from LAUNCH_DAY
 function openByDay(){return (save.creator||NO_DAY_LIMIT)?LEVELS.length:Math.min(LEVELS.length,FREE_START+Math.max(0,today()-LAUNCH_DAY));}
 // progress is keyed by level name, so inserting new floors never shifts it
 const lvKey=i=>LEVELS[i].name;
