@@ -88,7 +88,7 @@ El alojamiento público (GitHub Pages + backend de ranking en Cloudflare Worker)
 - Vista previa en redes (Open Graph + `og.png`, se regenera con `node tools/ogimage.js`). Las etiquetas og:image/og:url llevan la dirección absoluta `https://delastreet26.github.io/thingestruz/`: CAMBIARLA si el sitio acaba en otra dirección o dominio.
 - Hosting: este repositorio (`thingestruz`) es el juego; GitHub Pages sirve `main` desde la raíz (`.nojekyll`). Dirección: https://delastreet26.github.io/thingestruz/ . Cada cambio se publica al subirlo a `main`.
 - El historial anterior del juego está en la rama `claude/mobile-game-creation-types-csv7ym` del repositorio `michi-fit` (archivado; ya no se actualiza).
-- `NO_DAY_LIMIT=true` (modo pruebas): todas las plantas abiertas. Decidir el ritmo de desbloqueo antes del lanzamiento.
+- Desbloqueo diario (calendario común): `LAUNCH_DAY` (18-ene-2027, editable en index.html), `FREE_START=15` plantas abiertas el primer día y +1 cada día (medianoche local). Antes del lanzamiento también hay 15 abiertas. El modo creador (5 toques al logo) abre todas. `NO_DAY_LIMIT=true` lo desactiva (pruebas). Prueba: `node tools/daytest.js` (simula fechas con el reloj de Playwright).
 
 ## Pendiente / ideas
 - Celebración al desbloquear skin en el modal de victoria y ~8 skins de reto (zona con 3 estrellas, rachas de 14/30 días, etc.).
