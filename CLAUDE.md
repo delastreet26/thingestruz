@@ -119,3 +119,7 @@ Fecha provisional de lanzamiento 18-ene-2027; el desbloqueo diario queda APAGADO
 - La web pública ignora los 5 toques al logo y `#creador`. En `index.html` solo está el SHA-256 del secreto (`OWNER_HASH`); el secreto no se guarda en el repositorio. El dueño abre una vez `https://delastreet26.github.io/thingestruz/?creador=<secreto>` en cada dispositivo (se guarda en localStorage `thingestruz-owner`); a partir de ahí funcionan los 5 toques como siempre.
 - Archivos locales (`file:`) y `localhost` cuentan como dueño: así siguen funcionando las herramientas de `tools/`. Comprobar la web pública simulada: servir con `python3 -m http.server --bind 127.0.0.1` y `TOKEN=… node tools/ownertest.js`.
 - Es protección de cliente: quien edite su localStorage o el código puede saltársela; basta para un juego gratuito. Si se quisiera más, haría falta servidor.
+
+## Probador de variantes (27-dic-2026)
+- Solo dueño: botón «🧪 Variantes» en el mapa (con el modo creador activo). Carga `variantes/planta-NNN.json` (hay que abrir el juego desde http, no desde file:), reproduce las candidatas b/c/m una tras otra y permite votar ❤️ (quedármela) o ✖ (descartar). Los votos van a localStorage `thingestruz-var`; «Copiar mis votos» da un texto con los ids (p. ej. `5m2` = planta 5, tipo m, 2.ª mejor). `👀` muestra la solución. Prueba: `node tools/vartest.js` con `python3 -m http.server 8765 --bind 127.0.0.1`.
+- El campo `sol` de las variantes son dígitos (0=arriba,1=derecha,2=abajo,3=izquierda), no letras.
