@@ -4,6 +4,8 @@ const fs=require('fs'),path=require('path');const {parseLevel,tryMove}=require('
 const html=fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8');
 const LEVELS=eval(html.match(/const LEVELS = (\[[\s\S]*?\]);\n\/\/ LOGIC CORE/)[1]);
 const N=+process.argv[2],SEC=+process.argv[3]||180;const def=LEVELS[N-1];const base=insight(def);const bpath=shortest(def).join('');
+const key2=s=>s.p+'|'+s.keys+'|'+s.ph+'|'+s.gems+'|'+s.ice.join(',')+'|'+s.sw+'|'+(s.fp?s.fp.join(',')+JSON.stringify(s.fu):'')+'|'+Buffer.from(s.r).toString('latin1')+Buffer.from(s.type).toString('latin1');
+function allGems(d){const L=parseLevel(d);const seen=new Set([key2(L.init)]);let fr=[L.init];while(fr.length){const nx=[];for(const s of fr)for(let e=0;e<4;e++){const r=tryMove(L,s,e);if(!r||r.s.dead)continue;if(r.s.win){if(r.s.gems===L.gemsTotal)return true;continue;}const k=key2(r.s);if(seen.has(k))continue;seen.add(k);if(seen.size>300000)return false;nx.push(r.s);}fr=nx;}return false;}
 const g0=parseLevel(def).gemsTotal,H=def.map.length,W=def.map[0].length;
 console.log(N,def.name,'base: pasos',base.len,'ajá',base.aha,'esfuerzo x'+base.effortRatio);
 const mutate=(map,kind)=>{const m=map.map(r=>r.split(''));const k=1+(Math.random()*3|0);
@@ -20,7 +22,7 @@ while(Date.now()-t0<SEC*1000){ const r0=Math.random(); const kind=r0<.45?'b':(r0
   const d=Object.assign({},def,{map}); let L; try{L=parseLevel(d);}catch(e){continue;} if(L.start<0||L.exit<0||L.gemsTotal!==g0) continue;
   const ns=nshort(d,60000); if(!ns||ns.count!==1) continue;
   if(kind==='b'&&(ns.len<base.len*1.1||ns.len>base.len*1.8)) continue; if((kind==='c'||kind==='m')&&(ns.len<base.len*.8||ns.len>base.len*1.5)) continue;
-  const ins=insight(d); if(!ins) continue; if(ins.decorative.some(c=>c!=='X')) continue; if(kind==='m'&&ins.decorative.some(c=>ADD.includes(c))) continue;
+  const ins=insight(d); if(!ins) continue; if(g0){ const ga=allGems(d); if(!ga) continue; } if(ins.decorative.some(c=>c!=='X')) continue; if(kind==='m'&&ins.decorative.some(c=>ADD.includes(c))) continue;
   if(kind==='b'&&!(ins.aha>=base.aha&&ins.effortRatio>=base.effortRatio*1.3)) continue;
   const sol=shortest(d).join('');
   if(kind==='c'&&!(ins.aha>=base.aha-5&&edit(sol,bpath)>=sol.length*.5&&ins.effortRatio>=Math.min(3,base.effortRatio))) continue;
