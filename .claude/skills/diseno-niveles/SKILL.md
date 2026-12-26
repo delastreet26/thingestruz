@@ -58,3 +58,8 @@ Cada nivel: `{"name","tip","map":[...],"par":N}` en `const LEVELS` (un JSON por 
 
 ## Dificultad de referencia
 Primera tanda: 11–27 pasos. Zonas medias: 20–30. Jefes de zona: 30–40. Un buen nivel tiene ≥ 6 «trampas» (decisiones donde equivocarse mata el intento) y < 3 % de azar. No subir la dificultad a lo bruto: un nivel largo con una sola idea es mejor que uno corto con tres.
+
+## Señales de ajá y variantes (26-dic-2026)
+- `node insight.js A B`: pasos, bifurcaciones, trampas, retrocesos, «esfuerzo intuitivo» (cuánto tantea un jugador que sigue su intuición), azar, piezas decorativas y una nota «ajá» 0–90. Es un indicio, no un veredicto.
+- `node variants.js N [seg]` guarda en `variantes/planta-NNN.json` candidatas **b** (más difícil, mismas piezas), **c** (otra entrada/salida) y **m** (una pieza nueva: doble, hielo o pilar). Aún no están conectadas al juego. `sh run_variants.sh` las genera para las 199.
+- Agente revisor: `.claude/agents/revisor-niveles.md`.
