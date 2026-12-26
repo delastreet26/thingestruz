@@ -1,0 +1,67 @@
+{
+ "n": 144,
+ "name": "Viento de vuelta",
+ "tip": "Gira el ventilador hasta que sople hacia la izquierda: su viento te lleva por encima del fuego, de vuelta a la doble.",
+ "original": {
+  "map": [
+   "S....",
+   ".....",
+   ".....",
+   "2..FV",
+   "....E"
+  ],
+  "len": 25,
+  "aha": 90,
+  "effort": 676.4
+ },
+ "b": [],
+ "c": [
+  {
+   "map": [
+    ".....",
+    ".....",
+    ".....",
+    "2S.FV",
+    "....E"
+   ],
+   "len": 25,
+   "aha": 90,
+   "effort": 185.6,
+   "trampas": 11,
+   "azar": 0,
+   "sol": "1030301121012222320221111"
+  }
+ ],
+ "m": [
+  {
+   "map": [
+    "S....",
+    "..=..",
+    ".....",
+    "..2FV",
+    "....E"
+   ],
+   "len": 25,
+   "aha": 90,
+   "effort": 454.4,
+   "trampas": 11,
+   "azar": 0.17,
+   "sol": "2222110010122223332221121"
+  },
+  {
+   "map": [
+    "S....",
+    "=....",
+    ".....",
+    "2..FV",
+    "....E"
+   ],
+   "len": 24,
+   "aha": 90,
+   "effort": 138.8,
+   "trampas": 11,
+   "azar": 0,
+   "sol": "221103001210122223221111"
+  }
+ ]
+}

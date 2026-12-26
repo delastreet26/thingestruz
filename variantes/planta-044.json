@@ -1,0 +1,20 @@
+{
+ "n": 44,
+ "name": "Compuerta de aire",
+ "tip": "La compuerta frena el viento. Si la abres, ya no.",
+ "original": {
+  "map": [
+   "#..o.",
+   "#....",
+   "V.GSF",
+   "#....",
+   "E...."
+  ],
+  "len": 19,
+  "aha": 59,
+  "effort": 15.3
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

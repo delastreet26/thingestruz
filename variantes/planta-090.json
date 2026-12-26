@@ -1,0 +1,23 @@
+{
+ "n": 90,
+ "name": "Tres bloques",
+ "tip": "Una pared, un puente y un cubo de agua. Decide cuál es cuál.",
+ "original": {
+  "map": [
+   "S==.====",
+   "=XoI==I=",
+   "==.=.===",
+   "~~~~~~~~",
+   "==F==I==",
+   "..X=.h==",
+   "EG==.===",
+   "X.=.X.=X"
+  ],
+  "len": 37,
+  "aha": 65,
+  "effort": 23.3
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

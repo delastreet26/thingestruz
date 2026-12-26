@@ -1,0 +1,52 @@
+{
+ "n": 99,
+ "name": "Uno gira, otro rueda",
+ "tip": "El de la esquina amarilla se gira. El de las ruedas se empuja. Necesitas los dos.",
+ "original": {
+  "map": [
+   "V....",
+   ".S.V.",
+   "....F",
+   ".....",
+   "....E"
+  ],
+  "len": 24,
+  "aha": 74,
+  "effort": 65.6
+ },
+ "b": [],
+ "c": [
+  {
+   "map": [
+    "V....",
+    "...V.",
+    "....F",
+    ".S...",
+    "....E"
+   ],
+   "len": 22,
+   "aha": 74,
+   "effort": 21.5,
+   "trampas": 8,
+   "azar": 0,
+   "sol": "3000110030012101223221"
+  }
+ ],
+ "m": [
+  {
+   "map": [
+    "V#.2.",
+    ".S.V.",
+    "....F",
+    ".....",
+    "....E"
+   ],
+   "len": 22,
+   "aha": 87,
+   "effort": 68,
+   "trampas": 10,
+   "azar": 0,
+   "sol": "2230001100010311223221"
+  }
+ ]
+}

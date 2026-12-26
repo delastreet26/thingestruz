@@ -1,0 +1,19 @@
+{
+ "n": 107,
+ "name": "Soplo por el portal",
+ "tip": "El viento cruza portales. Coloca el ventilador para que sople a través de uno.",
+ "original": {
+  "map": [
+   "S...#...",
+   ".V..#..P",
+   "...P#..F",
+   "....#..E"
+  ],
+  "len": 24,
+  "aha": 68,
+  "effort": 35.1
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

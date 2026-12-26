@@ -1,0 +1,25 @@
+{
+ "n": 65,
+ "name": "Escudo caído",
+ "tip": "Un bloque que cae por la escotilla también corta rayos en el piso de abajo.",
+ "original": {
+  "map": [
+   ".....",
+   "...S.",
+   "..IT.",
+   "...T.",
+   "-----",
+   "Z....",
+   "E....",
+   "....Z",
+   "..K..",
+   "Z...."
+  ],
+  "len": 38,
+  "aha": 71,
+  "effort": 11.5
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

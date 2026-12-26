@@ -1,0 +1,54 @@
+{
+ "n": 155,
+ "name": "La aguja manda",
+ "tip": "La aguja también decide a qué estación llega la vagoneta que llamas.",
+ "original": {
+  "map": [
+   "S...##K..",
+   "..BurJrU.",
+   "#####r#..",
+   "#####r###",
+   "#####u...",
+   "#####E..."
+  ],
+  "len": 21,
+  "aha": 51,
+  "effort": 1.7
+ },
+ "b": [],
+ "c": [],
+ "m": [
+  {
+   "map": [
+    "S..B##K..",
+    "...urJrU.",
+    "#####r#.=",
+    "#####r###",
+    "#####u...",
+    "#####E..."
+   ],
+   "len": 21,
+   "aha": 59,
+   "effort": 3.1,
+   "trampas": 9,
+   "azar": 0,
+   "sol": "210112121003321112333"
+  },
+  {
+   "map": [
+    "S.=.##K.#",
+    "..BurJrU.",
+    "#####r#..",
+    "#####r#.#",
+    "#####u...",
+    "#####E..."
+   ],
+   "len": 21,
+   "aha": 55,
+   "effort": 2,
+   "trampas": 9,
+   "azar": 0,
+   "sol": "211012032131232212333"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "n": 80,
+ "name": "Ida y vuelta helada",
+ "tip": "Portales que suben y bajan, un río, un rayo y un ventilador. Todo cuenta.",
+ "original": {
+  "map": [
+   "S#.Q##",
+   ".X..=X",
+   "....C#",
+   "#XI.=#",
+   "##PI.#",
+   "------",
+   ".~.P.E",
+   ".~V.FX",
+   "L~..##",
+   ".~..#Z",
+   "Q==X##"
+  ],
+  "len": 28,
+  "aha": 38,
+  "effort": 3.9
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

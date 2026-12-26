@@ -1,0 +1,23 @@
+{
+ "n": 164,
+ "name": "Enchufe con ruedas",
+ "tip": "Este ventilador tiene ruedas. Llévalo hasta el rayo para que arranque.",
+ "original": {
+  "map": [
+   "####Z###",
+   "########",
+   "....##E.",
+   ".S.V.X#.",
+   "....##..",
+   "###.F#..",
+   "####....",
+   "####X###"
+  ],
+  "len": 23,
+  "aha": 43,
+  "effort": 7.5
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

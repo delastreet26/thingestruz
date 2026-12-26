@@ -1,0 +1,36 @@
+{
+ "n": 47,
+ "name": "Aspas y chispas",
+ "tip": "Un rayo, un bloque y un ventilador que gira. Cada cosa a su tiempo.",
+ "original": {
+  "map": [
+   "F...##",
+   "#.E.##",
+   "V....Z",
+   "SI....",
+   "..K..."
+  ],
+  "len": 23,
+  "aha": 78,
+  "effort": 28.9
+ },
+ "b": [],
+ "c": [],
+ "m": [
+  {
+   "map": [
+    "F...##",
+    "#.E.##",
+    "V....Z",
+    "SI....",
+    "..K.=."
+   ],
+   "len": 22,
+   "aha": 79,
+   "effort": 30.8,
+   "trampas": 9,
+   "azar": 0,
+   "sol": "0110033121210303003321"
+  }
+ ]
+}

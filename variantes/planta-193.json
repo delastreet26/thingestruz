@@ -1,0 +1,34 @@
+{
+ "n": 193,
+ "name": "Viento tapado",
+ "tip": "Una compuerta cierra el paso al viento. Sin viento, no hay quien te lleve.",
+ "original": {
+  "map": [
+   "S..#..",
+   "..o...",
+   "......",
+   "V#G###E"
+  ],
+  "len": 17,
+  "aha": 62,
+  "effort": 31.2
+ },
+ "b": [],
+ "c": [],
+ "m": [
+  {
+   "map": [
+    "S..#..",
+    "..o...",
+    ".2....",
+    "V.G###E"
+   ],
+   "len": 19,
+   "aha": 81,
+   "effort": 48.9,
+   "trampas": 8,
+   "azar": 0,
+   "sol": "2212000121101223332"
+  }
+ ]
+}

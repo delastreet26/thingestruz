@@ -1,0 +1,42 @@
+{
+ "n": 165,
+ "name": "Interruptor general",
+ "tip": "Dos ventiladores, dos rayos y una sola palanca: cuando uno se enciende, el otro se apaga.",
+ "original": {
+  "map": [
+   "Z#V###V#Z",
+   "K#...K...",
+   ".....#...",
+   ".S#......",
+   "..#######",
+   "..######X",
+   "..#X##...",
+   "######XE."
+  ],
+  "len": 34,
+  "aha": 59,
+  "effort": 2.9
+ },
+ "b": [],
+ "c": [],
+ "m": [
+  {
+   "map": [
+    "Z####VV#Z",
+    "K#...K...",
+    ".....#...",
+    ".S#...=..",
+    "..#######",
+    "..######X",
+    "..#X##...",
+    "######XE."
+   ],
+   "len": 31,
+   "aha": 71,
+   "effort": 13.4,
+   "trampas": 9,
+   "azar": 0.17,
+   "sol": "2223000011011232111100323031123"
+  }
+ ]
+}

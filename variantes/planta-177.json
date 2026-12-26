@@ -1,0 +1,23 @@
+{
+ "n": 177,
+ "name": "Parabrisas",
+ "tip": "La vagoneta te frena el viento. Si te la llevas, el viento llega mucho más lejos.",
+ "original": {
+  "map": [
+   "S....##...",
+   ".....##...",
+   "...#####E.",
+   "V..#.U###.",
+   "#....r####",
+   ".....r####",
+   ".#...u####",
+   ".....#####"
+  ],
+  "len": 41,
+  "aha": 90,
+  "effort": 192.1
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

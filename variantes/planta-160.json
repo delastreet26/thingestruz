@@ -1,0 +1,22 @@
+{
+ "n": 160,
+ "name": "Maniobras",
+ "tip": "Jefe de La Estación: tres estaciones, dos vagonetas y una aguja. Haz de guardagujas: cada vagoneta tiene que acabar en su sitio.",
+ "original": {
+  "map": [
+   "###...BU...",
+   "###...#rE..",
+   "###.2B#r###",
+   "###K2UrJ###",
+   "###...#r###",
+   "###.###u..#",
+   "S...###...#"
+  ],
+  "len": 36,
+  "aha": 77,
+  "effort": 29.9
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

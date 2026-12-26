@@ -1,0 +1,34 @@
+{
+ "n": 108,
+ "name": "Mudanza por portal",
+ "tip": "Los ventiladores con ruedas también viajan por portales. Llévalo hasta el fuego.",
+ "original": {
+  "map": [
+   "S...#...",
+   "....#P..",
+   "..VP#..F",
+   "....#..E"
+  ],
+  "len": 24,
+  "aha": 57,
+  "effort": 8.5
+ },
+ "b": [],
+ "c": [
+  {
+   "map": [
+    "....#...",
+    "....#P..",
+    "..VP#.EF",
+    "....#..S"
+   ],
+   "len": 24,
+   "aha": 61,
+   "effort": 5.1,
+   "trampas": 8,
+   "azar": 0,
+   "sol": "330003230322210121011232"
+  }
+ ],
+ "m": []
+}

@@ -1,0 +1,54 @@
+{
+ "n": 159,
+ "name": "Vía libre",
+ "tip": "Si mandas la vagoneta a la otra estación, seguirá cortando el viento. Cambia la aguja y piérdela por la vía rota.",
+ "original": {
+  "map": [
+   "##rJrrr###",
+   "###r##r###",
+   "V#.U##u#.X",
+   "S#.B####..",
+   "....###...",
+   "K...###..E"
+  ],
+  "len": 19,
+  "aha": 44,
+  "effort": 2.2
+ },
+ "b": [],
+ "c": [],
+ "m": [
+  {
+   "map": [
+    "##rJrrr###",
+    "###r##r###",
+    "V#.U#.u#.X",
+    "S..B####..",
+    ".2..###...",
+    "K...###..E"
+   ],
+   "len": 23,
+   "aha": 73,
+   "effort": 20.2,
+   "trampas": 8,
+   "azar": 0.17,
+   "sol": "21110233300101221233211"
+  },
+  {
+   "map": [
+    "##rJrrr###",
+    "###r##r###",
+    "V#.U##u..X",
+    "S#.B####..",
+    "...=.##...",
+    "K...###..E"
+   ],
+   "len": 21,
+   "aha": 45,
+   "effort": 1.2,
+   "trampas": 6,
+   "azar": 0.33,
+   "sol": "212110130011121233211"
+  }
+ ]
+}

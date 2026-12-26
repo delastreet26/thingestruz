@@ -1,0 +1,23 @@
+{
+ "n": 170,
+ "name": "Doble corriente",
+ "tip": "Jefe de El Generador: un espejo reparte el rayo entre dos ventiladores. Para girarlo desde el lado peligroso, primero corta la corriente.",
+ "original": {
+  "map": [
+   "S..V#F.",
+   ".......",
+   "Z##N...",
+   "###....",
+   "......#",
+   ".....K#",
+   "###V.#.",
+   "######E"
+  ],
+  "len": 34,
+  "aha": 90,
+  "effort": 137.9
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

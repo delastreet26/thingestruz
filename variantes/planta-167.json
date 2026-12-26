@@ -1,0 +1,52 @@
+{
+ "n": 167,
+ "name": "Rayo de ida y vuelta",
+ "tip": "El rayo también cruza el portal. Y tú vas a tener que cruzarlo después.",
+ "original": {
+  "map": [
+   "Z##P#...",
+   "K.......",
+   "...I.#..",
+   "......S.",
+   "P#VEF.##"
+  ],
+  "len": 28,
+  "aha": 75,
+  "effort": 18
+ },
+ "b": [],
+ "c": [
+  {
+   "map": [
+    "Z##P#...",
+    "K.......",
+    "...I.#..",
+    "....S...",
+    "P#VEF.##"
+   ],
+   "len": 28,
+   "aha": 80,
+   "effort": 33.2,
+   "trampas": 12,
+   "azar": 0,
+   "sol": "0323003332232110112321233233"
+  }
+ ],
+ "m": [
+  {
+   "map": [
+    "Z##P#...",
+    "K=......",
+    "...I.#..",
+    "......S.",
+    "P#VEF.##"
+   ],
+   "len": 28,
+   "aha": 84,
+   "effort": 50.4,
+   "trampas": 12,
+   "azar": 0,
+   "sol": "1030103323332330021110121233"
+  }
+ ]
+}

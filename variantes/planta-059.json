@@ -1,0 +1,24 @@
+{
+ "n": 59,
+ "name": "Escudo por correo",
+ "tip": "El rayo no perdona. Mándale algo que lo pare.",
+ "original": {
+  "map": [
+   ".....",
+   "...IS",
+   "...P.",
+   "...E.",
+   "#####",
+   "...P.",
+   ".Z#=.",
+   "...X.",
+   "....."
+  ],
+  "len": 33,
+  "aha": 35,
+  "effort": 1
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

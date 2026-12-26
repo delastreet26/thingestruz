@@ -1,0 +1,34 @@
+{
+ "n": 91,
+ "name": "Sobre ruedas",
+ "tip": "Este ventilador tiene ruedas. Empújalo hasta que sople donde hace falta.",
+ "original": {
+  "map": [
+   "S...",
+   ".V..",
+   "...F",
+   "...E"
+  ],
+  "len": 14,
+  "aha": 57,
+  "effort": 10.1
+ },
+ "b": [],
+ "c": [],
+ "m": [
+  {
+   "map": [
+    "S...",
+    ".=V.",
+    "...F",
+    "...E"
+   ],
+   "len": 13,
+   "aha": 59,
+   "effort": 11.5,
+   "trampas": 6,
+   "azar": 0.67,
+   "sol": "2110323211010"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "n": 148,
+ "name": "Ráfaga final",
+ "tip": "Aparta el bloque y gira el ventilador para que sople hacia abajo. Su ráfaga te deja junto a la salida.",
+ "original": {
+  "map": [
+   "S..V.",
+   "I...2",
+   ".....",
+   ".....",
+   "....E"
+  ],
+  "len": 23,
+  "aha": 90,
+  "effort": 953
+ },
+ "b": [],
+ "c": [
+  {
+   "map": [
+    "...VS",
+    "I...2",
+    ".....",
+    ".....",
+    "....E"
+   ],
+   "len": 23,
+   "aha": 90,
+   "effort": 900.5,
+   "trampas": 11,
+   "azar": 0,
+   "sol": "23122332330103010112211"
+  },
+  {
+   "map": [
+    "S..V.",
+    "2...I",
+    ".....",
+    "....E",
+    "....."
+   ],
+   "len": 23,
+   "aha": 90,
+   "effort": 298.3,
+   "trampas": 11,
+   "azar": 0,
+   "sol": "22010122323211010103010"
+  },
+  {
+   "map": [
+    "...VS",
+    "I...2",
+    ".....",
+    "...E.",
+    "....."
+   ],
+   "len": 23,
+   "aha": 89,
+   "effort": 87.7,
+   "trampas": 11,
+   "azar": 0,
+   "sol": "22033013321232121001103"
+  }
+ ],
+ "m": []
+}

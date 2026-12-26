@@ -1,0 +1,20 @@
+{
+ "n": 156,
+ "name": "Tapón",
+ "tip": "Llama a la vagoneta de arriba: aparcada bajo el emisor, tapa el rayo que corta el camino y la vía de abajo.",
+ "original": {
+  "map": [
+   "S##Z#####",
+   "..BurrU##",
+   "E...###..",
+   "....###..",
+   "#.Urrrru."
+  ],
+  "len": 19,
+  "aha": 51,
+  "effort": 2.1
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

@@ -1,0 +1,34 @@
+{
+ "n": 153,
+ "name": "Equipaje por delante",
+ "tip": "El puente de flechas es solo de ida. Manda antes la vagoneta vacía al otro lado: la necesitarás para volver.",
+ "original": {
+  "map": [
+   "S..###...",
+   "...>>>.#.",
+   "..B###...",
+   "E.Urrru##"
+  ],
+  "len": 22,
+  "aha": 34,
+  "effort": 3.3
+ },
+ "b": [],
+ "c": [],
+ "m": [
+  {
+   "map": [
+    "S=####...",
+    "..>.>>.#.",
+    "..B###...",
+    "E.Urrru##"
+   ],
+   "len": 20,
+   "aha": 50,
+   "effort": 2.6,
+   "trampas": 6,
+   "azar": 0.83,
+   "sol": "22110111110112233233"
+  }
+ ]
+}

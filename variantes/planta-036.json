@@ -1,0 +1,20 @@
+{
+ "n": 36,
+ "name": "Escudo de hielo",
+ "tip": "El rayo vigila la salida. Ponle un escudo... y no olvides el fuego.",
+ "original": {
+  "map": [
+   "Z##.EL",
+   "....#.",
+   "CS.I..",
+   "......",
+   "#.IF.."
+  ],
+  "len": 23,
+  "aha": 72,
+  "effort": 92
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

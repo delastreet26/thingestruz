@@ -1,0 +1,34 @@
+{
+ "n": 163,
+ "name": "Contradirección",
+ "tip": "El hielo no hace caso a las flechas. Tú sí.",
+ "original": {
+  "map": [
+   "##....G.",
+   "S.IvvoX.",
+   "###.E.G.",
+   "###...##"
+  ],
+  "len": 19,
+  "aha": 14,
+  "effort": 1.1
+ },
+ "b": [],
+ "c": [],
+ "m": [
+  {
+   "map": [
+    "##......",
+    "S.IvvoG.",
+    "###=E.GX",
+    "###...##"
+   ],
+   "len": 18,
+   "aha": 33,
+   "effort": 1.9,
+   "trampas": 4,
+   "azar": 4.83,
+   "sol": "110122110101033322"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "n": 135,
+ "name": "Cambio de vía",
+ "tip": "El botón está en un islote y la compuerta en otro. Decide bien cuándo mover la aguja.",
+ "original": {
+  "map": [
+   "S####u.##",
+   "..#.#r###",
+   "..KUrJ###",
+   "....#rE.#",
+   "...o#u.G#"
+  ],
+  "len": 22,
+  "aha": 33,
+  "effort": 1.1
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

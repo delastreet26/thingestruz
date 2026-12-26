@@ -1,0 +1,22 @@
+{
+ "n": 171,
+ "name": "Periscopio",
+ "tip": "Dos espejos llevan el rayo hasta el ventilador. Gíralos en el orden justo, y pisa antes lo que el rayo va a cubrir.",
+ "original": {
+  "map": [
+   "E......",
+   "Z##M..#",
+   "###....",
+   "###...#",
+   "...M..V",
+   ".#...##",
+   "S######"
+  ],
+  "len": 26,
+  "aha": 58,
+  "effort": 4.6
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

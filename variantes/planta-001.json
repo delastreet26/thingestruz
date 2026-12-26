@@ -1,0 +1,176 @@
+{
+ "n": 1,
+ "name": "Primer paso",
+ "tip": "Desliza el dedo por cualquier parte de la pantalla: el muñeco irá hacia allí. Pisa todas las baldosas y baja.",
+ "original": {
+  "map": [
+   "S..",
+   "##.",
+   "E.."
+  ],
+  "len": 6,
+  "aha": -6,
+  "effort": 1
+ },
+ "b": [],
+ "c": [
+  {
+   "map": [
+    "S..",
+    "..E",
+    "..#"
+   ],
+   "len": 7,
+   "aha": 8,
+   "effort": 2.3,
+   "trampas": 2,
+   "azar": 24.83,
+   "sol": "2210012"
+  },
+  {
+   "map": [
+    "S.E",
+    "..#",
+    "..#"
+   ],
+   "len": 6,
+   "aha": 4,
+   "effort": 2.3,
+   "trampas": 2,
+   "azar": 25.33,
+   "sol": "221001"
+  },
+  {
+   "map": [
+    "S.E",
+    "#..",
+    "#.."
+   ],
+   "len": 6,
+   "aha": 4,
+   "effort": 1.5,
+   "trampas": 1,
+   "azar": 47.17,
+   "sol": "122100"
+  },
+  {
+   "map": [
+    "SE#",
+    "...",
+    "..."
+   ],
+   "len": 7,
+   "aha": 4,
+   "effort": 1.4,
+   "trampas": 2,
+   "azar": 24.5,
+   "sol": "2211030"
+  },
+  {
+   "map": [
+    "S.#",
+    "..#",
+    "..E"
+   ],
+   "len": 6,
+   "aha": 1,
+   "effort": 1.5,
+   "trampas": 2,
+   "azar": 24.33,
+   "sol": "123211"
+  },
+  {
+   "map": [
+    "E..",
+    "#..",
+    "#.S"
+   ],
+   "len": 6,
+   "aha": 1,
+   "effort": 1.5,
+   "trampas": 2,
+   "azar": 24,
+   "sol": "301033"
+  }
+ ],
+ "m": [
+  {
+   "map": [
+    "S#.",
+    "..2",
+    "E.."
+   ],
+   "len": 8,
+   "aha": 9,
+   "effort": 1.6,
+   "trampas": 2,
+   "azar": 25.67,
+   "sol": "21102233"
+  },
+  {
+   "map": [
+    "S..",
+    "#.=",
+    "E.."
+   ],
+   "len": 7,
+   "aha": 8,
+   "effort": 1.9,
+   "trampas": 3,
+   "azar": 13.5,
+   "sol": "1210233"
+  },
+  {
+   "map": [
+    "S#.",
+    "..=",
+    "E.."
+   ],
+   "len": 7,
+   "aha": 8,
+   "effort": 1.4,
+   "trampas": 2,
+   "azar": 22.5,
+   "sol": "2110233"
+  },
+  {
+   "map": [
+    "S..",
+    "...",
+    "E=."
+   ],
+   "len": 7,
+   "aha": 4,
+   "effort": 1,
+   "trampas": 1,
+   "azar": 26.67,
+   "sol": "2101223"
+  },
+  {
+   "map": [
+    "S..",
+    "..2",
+    "E#."
+   ],
+   "len": 8,
+   "aha": 3,
+   "effort": 1,
+   "trampas": 3,
+   "azar": 9.83,
+   "sol": "11220332"
+  },
+  {
+   "map": [
+    "S2.",
+    "..#",
+    "E##"
+   ],
+   "len": 6,
+   "aha": 2,
+   "effort": 1.8,
+   "trampas": 2,
+   "azar": 24.33,
+   "sol": "113232"
+  }
+ ]
+}

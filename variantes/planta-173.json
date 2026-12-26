@@ -1,0 +1,24 @@
+{
+ "n": 173,
+ "name": "Doble efecto",
+ "tip": "Un solo giro del espejo cambia dos cosas a la vez: enciende un ventilador y apaga el otro. Pisa antes lo que el rayo va a cubrir.",
+ "original": {
+  "map": [
+   "S#..#V###F.",
+   ".#..#..#..E",
+   "....#..#...",
+   "###....###.",
+   "Z####N.###.",
+   "######.###.",
+   "#####..##..",
+   "#####..##..",
+   "#####V....."
+  ],
+  "len": 43,
+  "aha": 40,
+  "effort": 1.8
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}
