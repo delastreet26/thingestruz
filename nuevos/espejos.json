@@ -1,0 +1,164 @@
+{
+ "nota": "Niveles con espejos y rayos (29-dic-2026), con tools/mirrorwalk.js. Aún NO están en la torre. No salieron: apunta al ventilador, espejo y palanca, hielo contra rayo, espejo sobre hielo, tres espejos con ventilador y espejo con compuerta.",
+ "niveles": [
+  {
+   "id": "M1",
+   "name": "Desvío",
+   "tip": "Para abrir el paso hay que ir a un sitio al que no volverás.",
+   "en": {
+    "name": "Detour",
+    "tip": "To open the way you have to go somewhere you won't come back from."
+   },
+   "map": [
+    ".....",
+    "..SNE",
+    "..#Z#",
+    "....#",
+    "....#"
+   ],
+   "extra": {
+    "em": [
+     "U2"
+    ]
+   },
+   "sol": "13221123330000111212",
+   "len": 20,
+   "aha": 72,
+   "zone": 19,
+   "mecanicas": "espejo + rayo"
+  },
+  {
+   "id": "M2",
+   "name": "Dos espejos",
+   "tip": "El orden en que giras los espejos importa.",
+   "en": {
+    "name": "Two Mirrors",
+    "tip": "The order in which you turn the mirrors matters."
+   },
+   "map": [
+    "..#..",
+    ".....",
+    ".S...",
+    "M#.E#",
+    "Z##M#"
+   ],
+   "extra": {
+    "em": [
+     "U2"
+    ]
+   },
+   "sol": "3200121101223321",
+   "len": 16,
+   "aha": 63,
+   "zone": 19,
+   "mecanicas": "dos espejos + rayo"
+  },
+  {
+   "id": "M3",
+   "name": "Detrás del espejo",
+   "tip": "Un espejo bien puesto deja una casilla a salvo.",
+   "en": {
+    "name": "Behind the Mirror",
+    "tip": "A well-placed mirror leaves one tile safe."
+   },
+   "map": [
+    "..ZM#",
+    "..S.M",
+    "..M..",
+    ".....",
+    "...E#"
+   ],
+   "extra": {
+    "em": [
+     "D2"
+    ]
+   },
+   "sol": "1212330300032222111",
+   "len": 19,
+   "aha": 61,
+   "zone": 19,
+   "mecanicas": "tres espejos + rayo"
+  },
+  {
+   "id": "M4",
+   "name": "Cruce de rayos",
+   "tip": "Un espejo que arregla un lado estropea el otro.",
+   "en": {
+    "name": "Crossing Beams",
+    "tip": "A mirror that fixes one side spoils the other."
+   },
+   "map": [
+    "Z.EZN",
+    "M...M",
+    "#....",
+    "...S.",
+    "....."
+   ],
+   "extra": {
+    "em": [
+     "D2",
+     "R2"
+    ]
+   },
+   "sol": "2100030322233010001",
+   "len": 19,
+   "aha": 74,
+   "zone": 19,
+   "mecanicas": "dos rayos + espejos"
+  },
+  {
+   "id": "M5",
+   "name": "Desvío grande",
+   "tip": "El rayo cierra el pasillo: gira el espejo desde el sitio justo.",
+   "en": {
+    "name": "Big Detour",
+    "tip": "The beam closes the corridor: turn the mirror from the right spot."
+   },
+   "map": [
+    "##E###",
+    "#....#",
+    "S....#",
+    ".#...#",
+    "....NZ",
+    "#...##"
+   ],
+   "extra": {
+    "em": [
+     "L2"
+    ]
+   },
+   "sol": "221211013011003233010",
+   "len": 21,
+   "aha": 64,
+   "zone": 19,
+   "mecanicas": "espejo + rayo (tablero grande)"
+  },
+  {
+   "id": "M6",
+   "name": "Espejos en el pasillo",
+   "tip": "Dos espejos, un rayo y un solo orden.",
+   "en": {
+    "name": "Mirrors in the Hall",
+    "tip": "Two mirrors, one beam and a single order."
+   },
+   "map": [
+    "#S#...",
+    "#...E.",
+    ".....#",
+    "..MZ..",
+    "#.##..",
+    "#....M"
+   ],
+   "extra": {
+    "em": [
+     "L2"
+    ]
+   },
+   "sol": "2123321122111010303001123",
+   "len": 25,
+   "aha": 58,
+   "zone": 19,
+   "mecanicas": "dos espejos + rayo (tablero grande)"
+  }
+ ]
+}

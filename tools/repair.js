@@ -3,7 +3,7 @@
 const fs=require('fs');const {parseLevel,tryMove}=require('./core.js');const {nshort}=require('./genr.js');
 const html=fs.readFileSync(require('path').resolve(__dirname,'../index.html'),'utf8');
 const LEVELS=eval(html.match(/const LEVELS = (\[[\s\S]*?\]);\n\/\/ LOGIC CORE/)[1]);
-const NEUT={X:'#','2':'.',V:'.','~':'#','=':'.',b:'#',K:'.',C:'.',L:'.',o:'.',G:'.',F:'.',I:'.',U:'u',B:'.',Z:'.',M:'.',N:'.',P:'.',Q:'.',T:'.','^':'.','>':'.','v':'.','<':'.'};
+const NEUT={X:'#','2':'.',V:'#','~':'#','=':'.',b:'#',K:'#',C:'.',L:'.',o:'.',G:'.',F:'.',I:'.',U:'u',B:'.',Z:'#',M:'#',N:'#',P:'#',Q:'#',T:'.','^':'.','>':'.','v':'.','<':'.'};
 const key=s=>s.p+'|'+s.keys+'|'+s.ph+'|'+s.gems+'|'+s.ice.join(',')+'|'+s.sw+'|'+(s.fp?s.fp.join(',')+JSON.stringify(s.fu):'')+'|'+Buffer.from(s.r).toString('latin1')+Buffer.from(s.type).toString('latin1');
 function shortest(def,all){const L=parseLevel(def);const seen=new Set([key(L.init)]);let fr=[[L.init,'']];
   while(fr.length){const nx=[];for(const [s,p] of fr)for(let d=0;d<4;d++){const r=tryMove(L,s,d);if(!r||r.s.dead)continue;if(r.s.win){if(!all||r.s.gems===L.gemsTotal)return p+'URDL'[d];continue;}const k=key(r.s);if(seen.has(k))continue;seen.add(k);if(seen.size>120000)return '?';nx.push([r.s,p+'URDL'[d]]);}fr=nx;}return null;}

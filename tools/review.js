@@ -11,7 +11,7 @@ console.log('caminos mínimos:',ns.count,ns.count===1?'(solución única ✔)':'
 const p=shortest(def);const base=p.join('');console.log('solución:',p.map(d=>'URDL'[d]).join(''));
 const ins=insight(def);console.log('nota de ajá',ins.aha,'· esfuerzo intuitivo x'+ins.effortRatio,'· azar',ins.randomWin+'%','· trampas',ins.trapSteps,'· retrocesos',ins.retreats);
 if(L.gemsTotal){const g0=best(def,s=>s.gems===0),gA=best(def,(s,l)=>s.gems===l.gemsTotal);console.log('gemas: ganar sin ninguna →',g0===null?'IMPOSIBLE ✘ (hay una gema obligatoria)':g0+' pasos ✔','· con todas →',gA===null?'IMPOSIBLE ✘':gA+' pasos'+(gA===ns.len?' (no obliga a rodeo)':' (+'+(gA-ns.len)+' de rodeo)'));}
-const NEUT={X:'#','2':'.','=':'.',h:'.',I:'.',F:'.',L:'.',C:'.',o:'.',G:'.',K:'.',Z:'.',V:'.','~':'#',b:'#',P:'.',Q:'.',U:'u',B:'.','^':'.','>':'.','v':'.','<':'.',M:'.',N:'.',T:'.',Y:'.'};
+const NEUT={X:'#','2':'.','=':'.',h:'.',I:'.',F:'.',L:'.',C:'.',o:'.',G:'.',K:'#',Z:'#',V:'#','~':'#',b:'#',P:'#',Q:'#',U:'u',B:'.','^':'.','>':'.','v':'.','<':'.',M:'#',N:'#',T:'.',Y:'.'};
 const rows=[];for(const ch of new Set(def.map.join(''))){if(NEUT[ch]==null)continue;const d=Object.assign({},def,{map:def.map.map(r=>r.split(ch).join(NEUT[ch]))});if(ch==='V'){d.fan=undefined;}if(ch==='Z'){d.em=undefined;}let q;try{q=shortest(d);}catch(e){q=undefined;}
   rows.push([ch,q===undefined?'error al comprobar':q===null?'sin quitarla no hay solución (imprescindible)':q.join('')===base?'LA MISMA solución → sobra o es un paso obligado':'cambia a '+q.length+' pasos (imprescindible)']);}
 console.log('piezas:');rows.forEach(([c,t])=>console.log('  '+c+' → '+t));
