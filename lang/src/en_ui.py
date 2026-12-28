@@ -197,8 +197,11 @@ D = {
 "Llave de paso":"Gate Pass","Un portal te lleva; la compuerta te devuelve.":"A portal takes you; the gate brings you back.",
 "Escalera de caracol":"Spiral Stairs","Las flechas mandan y los portales saltan los anillos.":"Arrows rule and portals skip the rings.",
 "El atajo traidor":"The Treacherous Shortcut","El camino corto casi nunca es el bueno.":"The short way is almost never the right one.",
-"LOS SALONES":"THE HALLS",
+"EL ANEXO":"THE ANNEX",
 "Cada flecha cierra un camino falso.":"Each arrow closes a false way.",
+"Cartero de portales":"Portal Mail","El portal es el billete de vuelta.":"The portal is the ticket back.",
+"Cabina de hielo":"Ice Cabin","La estación decide desde dónde resbalas.":"The station decides where you slide from.",
+"Relevo doble":"Double Relay","La isla del medio se pisa en dos tiempos.":"The middle island is stepped on in two stages.",
 # ---- misc ----
 "Cargando…":"Loading…",
 }
