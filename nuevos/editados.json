@@ -1,0 +1,37 @@
+{
+ "nota": "Niveles editados por el dueño y revisados (28-dic-2026). Aún NO están en la torre.",
+ "niveles": [
+  {
+   "id": "E1",
+   "name": "Cabina de hielo (editada)",
+   "tip": "La estación decide desde dónde resbalas.",
+   "en": {
+    "name": "Ice Cabin (edited)",
+    "tip": "The station decides where you slide from."
+   },
+   "map": [
+    "#########",
+    "S.X######",
+    "..#.Urr##",
+    "P.M.E#r##",
+    "#....#r##",
+    "###..#r##",
+    "###.#ZuB#",
+    "###.##=.Q",
+    "#...X=I.#",
+    "#.#X#N..P",
+    "#...=..Q."
+   ],
+   "extra": {
+    "em": [
+     "D2"
+    ]
+   },
+   "sol": "123230230032233033233330011000100",
+   "len": 33,
+   "aha": 50,
+   "zone": 15,
+   "mecanicas": "vagoneta + portales + espejos + rayo + bloque + hielo"
+  }
+ ]
+}
