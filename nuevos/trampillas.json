@@ -1,0 +1,166 @@
+{
+ "nota": "Niveles con escotillas y bloques de hielo (29-dic-2026), con tools/twofloor.js. Aún NO están en la torre. No salieron: cascada (3 pisos), bloque y llave, y el pilar que frena.",
+ "niveles": [
+  {
+   "id": "T1",
+   "name": "Puente en dos tiempos",
+   "tip": "Las escotillas fijan en qué columna cae cada bloque.",
+   "en": {
+    "name": "Two-Stage Bridge",
+    "tip": "The hatches fix which column each block falls in."
+   },
+   "map": [
+    "..ST",
+    "....",
+    ".IT#",
+    "----",
+    "#...",
+    "E...",
+    "#~~."
+   ],
+   "sol": "33221011022300323",
+   "len": 17,
+   "aha": 67,
+   "zone": 16,
+   "mecanicas": "escotillas + bloques + agua"
+  },
+  {
+   "id": "T2",
+   "name": "Apaga desde arriba",
+   "tip": "El fuego está abajo: el bloque tiene que llegar en línea.",
+   "en": {
+    "name": "Put It Out From Above",
+    "tip": "The fire is downstairs: the block has to arrive in line."
+   },
+   "map": [
+    "....",
+    ".IS.",
+    "T...",
+    "----",
+    "..E.",
+    "....",
+    "F..#"
+   ],
+   "sol": "321100333220012210103",
+   "len": 21,
+   "aha": 52,
+   "zone": 16,
+   "mecanicas": "escotilla + bloque + fuego"
+  },
+  {
+   "id": "T3",
+   "name": "Primero el bloque, luego tú",
+   "tip": "La escotilla solo tiene ida: el orden importa.",
+   "en": {
+    "name": "Block First, Then You",
+    "tip": "The hatch is one-way: the order matters."
+   },
+   "map": [
+    "...#",
+    "..I.",
+    "T.#S",
+    "----",
+    "E#..",
+    "....",
+    "~..."
+   ],
+   "sol": "0303321231110032330",
+   "len": 19,
+   "aha": 57,
+   "zone": 16,
+   "mecanicas": "escotilla + bloque + agua"
+  },
+  {
+   "id": "T4",
+   "name": "Aparcar abajo",
+   "tip": "Un bloque bien caído es un freno ya preparado.",
+   "en": {
+    "name": "Park Downstairs",
+    "tip": "A well-dropped block is a brake already set up."
+   },
+   "map": [
+    ".T.S",
+    "=...",
+    ".=I=",
+    "----",
+    "==..",
+    "...=",
+    "E##."
+   ],
+   "sol": "3212330301211203322",
+   "len": 19,
+   "aha": 85,
+   "zone": 16,
+   "mecanicas": "escotilla + bloque + hielo"
+  },
+  {
+   "id": "T5",
+   "name": "Dos fuegos, dos pisos",
+   "tip": "Cada bloque tiene su fuego: reparte bien.",
+   "en": {
+    "name": "Two Fires, Two Floors",
+    "tip": "Every block has its fire: share them out well."
+   },
+   "map": [
+    "..ST",
+    "..II",
+    "..F.",
+    "----",
+    "...F",
+    "....",
+    "..E."
+   ],
+   "sol": "2303221110033322101123",
+   "len": 22,
+   "aha": 62,
+   "zone": 16,
+   "mecanicas": "dos bloques + escotilla + dos fuegos"
+  },
+  {
+   "id": "T6",
+   "name": "Ascensor y escotilla",
+   "tip": "La escotilla baja; el ascensor, te devuelve.",
+   "en": {
+    "name": "Elevator and Hatch",
+    "tip": "The hatch takes you down; the elevator brings you back."
+   },
+   "map": [
+    "..ST",
+    ".Y.I",
+    "....",
+    "----",
+    ".E.F",
+    ".y..",
+    "...."
+   ],
+   "sol": "332211103310122333001",
+   "len": 21,
+   "aha": 89,
+   "zone": 16,
+   "mecanicas": "ascensor + escotilla + bloque + fuego"
+  },
+  {
+   "id": "T7",
+   "name": "Tobogán a la escotilla",
+   "tip": "El hielo te coloca encima de la escotilla correcta.",
+   "en": {
+    "name": "Slide to the Hatch",
+    "tip": "The ice puts you on the right hatch."
+   },
+   "map": [
+    ".=IT",
+    "S==.",
+    "..=.",
+    "----",
+    "...F",
+    "...E",
+    "=..#"
+   ],
+   "sol": "2103112100333212101",
+   "len": 19,
+   "aha": 78,
+   "zone": 16,
+   "mecanicas": "hielo + escotilla + bloque + fuego"
+  }
+ ]
+}
