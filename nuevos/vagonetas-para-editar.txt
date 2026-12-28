@@ -1,0 +1,24 @@
+# Niveles de vagonetas para pegar en el Taller (✏️ Crear → 📥 Abrir… → pegar una línea)
+# Cada línea es un nivel completo. Después de editar, copia el texto del nivel y pásamelo.
+
+# V1 · Billete de ida (19 pasos)
+{"name": "Billete de ida", "tip": "Al otro lado no hay vuelta atrás.", "map": ["#########", "S..###.##", "..2Urru..", ".2.###..E", "#########"]}
+
+# V2 · Taxi de vuelta (19 pasos)
+{"name": "Taxi de vuelta", "tip": "Un botón llama a la vagoneta cuando la necesitas.", "map": ["#########", "S..###.2.", "2.2Urru.#", "..2###B.E", "#########"]}
+
+# V3 · Dos trenes (21 pasos)
+{"name": "Dos trenes", "tip": "Una vía de ida y otra de vuelta.", "map": ["#########", "S.2Urru..", "#..###.2.", ".2.urrU2E", "#########"]}
+
+# V4 · Cabina de hielo (24 pasos)
+{"name": "Cabina de hielo", "tip": "La estación decide desde dónde resbalas.", "map": ["############", "S....###....", "....Urru===.", "..##.##....E", "############"]}
+
+# V5 · Cartero de portales (19 pasos)
+{"name": "Cartero de portales", "tip": "El portal es el billete de vuelta.", "map": ["#########", "SP.###22.", "..2Urru2.", "..####P2E", "#########"]}
+
+# V6 · Relevo doble (20 pasos)
+{"name": "Relevo doble", "tip": "La isla del medio se pisa en dos tiempos.", "map": ["###############", "S..##########..", "...Urru..Urru..", "..####..####..E", "###############"]}
+
+# V7 · El revisor (21 pasos)
+{"name": "El revisor", "tip": "Las flechas deciden por dónde bajas.", "map": ["#########", "S...##...", "..>Urru>.", "..>.##..E", "#########"]}
+
