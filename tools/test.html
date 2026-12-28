@@ -119,6 +119,7 @@ button.cta:active{animation:none;transform:translateY(3px);box-shadow:0 2px 0 va
 .rkForm label{font-size:12px;color:var(--muted);font-weight:700}
 .logo h1 span{color:var(--coral)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+.mgLine{color:var(--gold);font-size:13px}.mgLine.got{color:#7be9ff}
 .ic{display:inline-block;width:1.2em;height:1.2em;background-size:contain;background-repeat:no-repeat;background-position:center;image-rendering:pixelated;vertical-align:-.2em;flex:none}
 .chip{font-family:var(--pix);font-size:10px;background:var(--panel);border:3px solid var(--line);border-radius:6px;padding:7px 9px;display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
 .chip b{font-weight:400;color:var(--gold)}
@@ -262,6 +263,7 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
         <button class="chip installChip" id="bInstall" type="button" aria-label="Añadir a la pantalla de inicio">📲 Icono</button>
         <button class="chip" id="bEdit" type="button" aria-label="Crear niveles">✏️ Crear</button>
         <button class="chip" id="bTheme" type="button" aria-label="Cambiar colores" hidden>🎨 Colores</button>
+        <button class="chip" id="bVar" type="button" aria-label="Probar variantes" hidden data-notr>🧪 Variantes</button>
       </div>
     </div>
     <div class="towerBox"><canvas id="bgCv" aria-hidden="true"></canvas>
@@ -417,34 +419,34 @@ function openLang(){
 const LEVELS = [
 {"name": "Primer paso", "tip": "Desliza el dedo por cualquier parte de la pantalla: el muñeco irá hacia allí. Pisa todas las baldosas y baja.", "map": ["S..", "##.", "E.."], "par": 30},
 {"name": "Rodeo", "tip": "Las baldosas se hunden al salir de ellas. No te encierres.", "map": ["S...", "....", ".E.."], "par": 30},
-{"name": "Columnas", "tip": "Rodea los pilares sin dejarte ninguna baldosa.", "map": ["S....", "..X..", "..X.X", "..#.E"], "par": 38},
+{"name": "Huecos", "tip": "Rodea los huecos sin dejarte ninguna baldosa.", "map": ["S....", "..#..", "..#.#", "..#.E"], "par": 38},
 {"name": "Dos pisadas", "tip": "La baldosa con dos marcas aguanta dos pisadas.", "map": ["S..#", "....", ".2..", "..#E"], "par": 36},
 {"name": "El destello", "tip": "¿Ves un destello en la pared? Las gemas son opcionales.", "map": ["...#", "S..#", "..$$", "...E"], "par": 30},
 {"name": "Pista de hielo", "tip": "El hielo te hace resbalar hasta la primera baldosa que no es hielo.", "map": ["SE.#", "....", ".===", "...."], "par": 30},
 {"name": "Dirección única", "tip": "Las flechas solo se cruzan en su sentido.", "map": ["...S", "..>.", "E...", "...."], "par": 30},
-{"name": "La encrucijada", "tip": "Cuatro caminos y un solo cruce.", "map": [".S...", ".X.X.", ".#2..", ".X.X.", "...E."], "par": 30},
+{"name": "La encrucijada", "tip": "Cuatro caminos y un solo cruce.", "map": [".S...", ".#.#.", ".#2..", ".#.#.", "...E."], "par": 30},
 {"name": "Contracorriente", "tip": "Dos flechas que se miran. ¿Por cuál empiezas?", "map": ["..S..", ".>...", ".....", "...<.", "....E"], "par": 30},
-{"name": "Jefe de oficinas", "tip": "Una baldosa doble, una flecha y un solo orden que funciona. Todo lo aprendido, en una planta.", "map": ["S.....", "..2...", "...>.X", "..X..X", ".....E"], "par": 68},
+{"name": "Jefe de oficinas", "tip": "Una baldosa doble, una flecha y un solo orden que funciona. Todo lo aprendido, en una planta.", "map": ["S.....", "..2...", "...>.#", "..#..#", ".....E"], "par": 68},
 {"name": "Una más allá", "tip": "El hielo no perdona: mira dónde acabas antes de pisarlo.", "map": [".=...", ".=X.=", "#.===", ".#S.E", "====."], "par": 30},
 {"name": "Ida y vuelta", "tip": "El hielo no se rompe: puedes cruzarlo tantas veces como quieras.", "map": ["S#...", "=....", "====.", "E...."], "par": 30},
-{"name": "Doble sentido", "tip": "Una baldosa doble pegada a una flecha.", "map": [".E...", "..2>.", ".....", ".X...", "...S."], "par": 30},
+{"name": "Doble sentido", "tip": "Una baldosa doble pegada a una flecha.", "map": [".E...", "..2>.", ".....", ".#...", "...S."], "par": 30},
 {"name": "Cruce helado", "tip": "Por dónde entras en la cruz decide dónde sales.", "map": [".=..E", ".=...", "====S", ".=...", ".=..#"], "par": 30},
-{"name": "Escarcha", "tip": "Algo brilla entre el hielo.", "map": ["S..E.", ".==$.", "...$#", ".===.", "....."], "par": 30},
+{"name": "Escarcha", "tip": "Mira dónde acabas antes de patinar.", "map": ["S..E2.", "2====X", "..X...", ".===2.", "X....."], "par": 50},
   {"name": "Bloque y llama", "tip": "Empuja el bloque contra el fuego para apagarlo.", "map": ["....E", ".==F.", "...I.", "...S#"], "par": 30},
   {"name": "Carambola", "tip": "Lanza un bloque contra el otro: el que choca se para y el otro sale disparado.", "map": [".I.IF", ".....", ".....", "#.SE."], "par": 30},
   {"name": "Tres en fila", "tip": "Tres bloques en fila. ¿Por cuál empiezas?", "map": ["...", ".I.", "..S", "#I.", "...", "EI.", ".F."], "par": 30},
   {"name": "Patinaje", "tip": "Los bloques también resbalan sobre el hielo.", "map": [".....", ".I..S", ".=..#", ".=.#E", ".=.F."], "par": 30},
   {"name": "Cámara frigorífica", "tip": "Cruz de hielo, dos bloques y una llama.", "map": ["#=.$EF", "===$.I", ".=....", "..S.I.", "......"], "par": 30},
-{"name": "La llave olvidada", "tip": "El candado está ahí mismo. La llave, no tanto.", "map": ["C..", ".#S", "...", "##L", "...", "E.."], "par": 30},
+{"name": "La llave olvidada", "tip": "El candado está ahí mismo. La llave, no tanto.", "map": [".C..", "....", ".S#.", "..L.", "....", "#E##"], "par": 30},
 {"name": "Puente de hielo", "tip": "Un bloque hundido en el agua hace de puente. ¿Dónde lo necesitas?", "map": ["......", ".I...S", "~~~~~~", "...###", "....E#"], "par": 40},
 {"name": "El interruptor", "tip": "Las compuertas se abren al pisar el interruptor rojo.", "map": ["....S", ".#...", ".#.G.", "...GE", "..o.#"], "par": 40},
-{"name": "Archivo muerto", "tip": "Primero la llave. Y quizá un pasadizo secreto.", "map": ["$...E", "$..C.", "#.2..", "..L.#", "S...#"], "par": 45},
-{"name": "La cámara", "tip": "La salida está a un paso... o a veinticinco.", "map": ["S....#", "E.G...", "L..C#.", "#..$$.", "#...o."], "par": 50},
-  {"name":"Dos bloques","tip":"Dos hielos, dos fuegos, un solo camino.","map":["FI..$#",".F..$#","...SX#",".I...E","......"],"par":45},
-{"name": "Llavero", "tip": "Dos llaves, dos candados. No te precipites.", "map": ["EL.C.S", "#..#..", ".L....", "..C..#", ".....#"], "par": 50},
+{"name": "Archivo muerto", "tip": "Primero la llave. Y quizá un pasadizo secreto.", "map": ["$...E", "$.#L.", "#.2..", "..C..", "S...#"], "par": 45},
+{"name": "La cámara", "tip": "La salida está a un paso... o a veinticinco.", "map": ["S....#", "E.G...", "#..C$.", "#..L$.", "#...o."], "par": 50},
+{"name": "Dos bloques", "tip": "Dos hielos, dos fuegos, un solo camino.", "map": ["FI..$#", ".F..$#", "...S##", ".I...E", "......"], "par": 45},
+{"name": "Llavero", "tip": "Dos llaves, dos candados. No te precipites.", "map": ["E..C.S", "#.....", ".L....", "..C#.#", "...L.#"], "par": 50},
 {"name": "El río", "tip": "El río da un rodeo. Tu puente también.", "map": ["##~...", "E.~I..", "#.~~I.", "...~..", "...~.S"], "par": 45},
   {"name":"Inundación","tip":"El cofre está lejos y el agua en medio.","map":[".....","I$$E.","~#..S",".L...",".....","..C.."],"par":50},
-  {"name":"Calderas","tip":"Fuego, rejas y una baldosa doble.","map":["##F...","$$I2..","EG..S.","G.....","o....."],"par":50},
+{"name": "Calderas", "tip": "Fuego, rejas y una baldosa doble.", "map": ["##....", "$$I2..", "EG..S.", "G..##.", "o.F..."], "par": 50},
 {"name": "Primera chispa", "tip": "Un rayo corta el paso. Camina contra la palanca para apagarlo.", "map": ["K..Z", "S..E", "...#", "...#"], "em": ["L0"], "par": 30},
 {"name": "Vaivén", "tip": "Cuando un rayo se apaga, el otro se enciende.", "map": ["E#..Z", "....K", "....S", "Z#..."], "em": ["L1", "R0"], "par": 35},
 {"name": "Salida electrificada", "tip": "Este rayo no se apaga nunca. Pero el hielo lo corta.", "map": ["Z..E#", "...S#", ".I..#", ".....", "....."], "em": ["R2"], "par": 40},
@@ -613,7 +615,15 @@ const LEVELS = [
 {"name": "Soplo en la pista", "tip": "Sobre el hielo, el viento te lleva más lejos que tus propios pasos.", "map": ["S=..=", "=.F=X", "=IV=.", "==.==", "~I=.E"], "fan": ["L2*"], "par": 46},
 {"name": "Salto helado", "tip": "Portal, hielo y viento: el orden en que los usas lo cambia todo.", "map": ["S.....", ".=P.==", "..V..=", ".===.E", "P..X.."], "fan": ["R2*"], "par": 56},
 {"name": "Rosa de los vientos", "tip": "Un ventilador, cuatro direcciones y un solo orden que funciona.", "map": ["S====", ".=III", "~IV=~", "==F=X", "==.=E"], "fan": ["L2*"], "par": 50},
-{"name": "Doble reflejo", "tip": "El espejo manda el rayo: cuidado con dónde estás cuando lo giras, y con dónde te deja el viento.", "map": ["Z#M..##", "##....#", ".......", ".......", "S#V.#FE"], "em": ["R2"], "fan": ["RB"], "par": 56}
+{"name": "Doble reflejo", "tip": "El espejo manda el rayo: cuidado con dónde estás cuando lo giras, y con dónde te deja el viento.", "map": ["Z#M..##", "##....#", ".......", ".......", "S#V.#FE"], "em": ["R2"], "fan": ["RB"], "par": 56},
+  {"name": "Dos portales, una llave", "tip": "Cada portal cambia de sitio lo que parece cerca.", "map": ["....CP", "P.....", "EQSL..", ".....Q"], "par": 60},
+  {"name": "Compuerta dividida", "tip": "Una compuerta, dos lados y un solo camino.", "map": ["....G", ".P.SP", ".....", ".....", ".oEG."], "par": 60},
+  {"name": "Llave de ida y vuelta", "tip": "Un portal te trae de vuelta justo a tiempo.", "map": ["....##", ".....P", "S..#E.", "..C...", "PL.#.."], "par": 60},
+  {"name": "Interruptor doble", "tip": "Abrir la compuerta cuesta una pisada de más.", "map": ["....", ".P.G", "2.o.", "..EP", ".2S.", "...."], "par": 60},
+  {"name": "Hilo de portales", "tip": "Sigue el hilo: un portal lleva al siguiente.", "map": [".....", ".#..L", ".C.Q.", "...SP", "E....", "..P.Q"], "par": 60},
+  {"name": "Puerta lejana", "tip": "El interruptor queda lejos de lo que abre.", "map": ["..P...", "ESG...", "....G.", ".##...", "..P..o"], "par": 60},
+  {"name": "Candado lejano", "tip": "El candado y la llave nunca están donde esperas.", "map": ["......", "...L..", "...S..", "E..P.C", "....#P"], "par": 60},
+  {"name": "Llave y doble", "tip": "Dos pisadas, una llave y un portal.", "map": ["..2..", ".#P.2", "....E", "PS.C.", ".L...", "....#"], "par": 60}
 ];
 // LOGIC CORE
 const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
@@ -1020,6 +1030,7 @@ const BIOMES=[
   {name:'EL MUELLE', stage:'#0a1a2c', top:'#e0b27a',hi:'#fbe0b4',side:'#8a5a2e',sideD:'#4a2f17',crack:'#a8743d',pressed:'#c99a62',dbl:'#ffcf4d'},
   {name:'LA LINTERNA', stage:'#120e24', top:'#f0dca0',hi:'#fffbe0',side:'#9a7a3a',sideD:'#523f1c',crack:'#b8964a',pressed:'#d4be84',dbl:'#ffd23b'},
 ];
+BIOMES.push(Object.assign({},BIOMES[11],{name:'LAS PUERTAS'})); // zone 20: the portal floors added after the first 199
 const WARM_TILES={top:'#f2c27a',hi:'#ffe6b8',side:'#b9783e',sideD:'#6e4220',crack:'#a8703a',pressed:'#d9a35e',dbl:'#ff8f4d'};
 const GROUP=['#4be3ff','#ffb03b','#ff4d6a'];
 const off=document.createElement('canvas'); let o=off.getContext('2d');
@@ -1100,7 +1111,10 @@ const SKIN={
   ],
 };
 function stars3(){ return LEVELS.filter((_,i)=>(doneOf(i)||{}).stars===3).length; }
-function gemsTotal(){ let g=0; LEVELS.forEach((_,i)=>{const d=doneOf(i); if(d) g+=d.gems||0;}); return g; }
+function gemsTotal(){ let g=0; LEVELS.forEach((_,i)=>{const d=doneOf(i); if(d) g+=(d.gems||0)+(d.mg?1:0);}); return g; }
+// mastery gem: boss floors (every 10th, plus the first-day boss) give one more gem for solving them in the minimum number of steps, without hints
+const isBoss=i=>(i+1)%10===0||i===14;
+const masteryMax=i=>isBoss(i)&&typeof SOLS!=='undefined'&&SOLS[LEVELS[i].name]?SOLS[LEVELS[i].name].length:0;
 const skinOK=(part,k)=>{ const p=SKIN[part][k]; if(!p) return false; if(p.shop) return (save.bought||[]).includes(part+':'+p.name); return !p.lock||p.lock.ok(); };
 function gemWallet(){ return Math.max(0,gemsTotal()-(save.spent|0)); }
 function skinUnlockedNew(){ const seen=new Set(save.skinSeen||[]), out=[];
@@ -1355,18 +1369,38 @@ function drawGem(x,y,t){spr(x+5,y+3+(Math.floor(t/300)%2),SPR.gem,{w:'#ffffff',p
 /* =====================================================================
    Save / daily unlock
    ===================================================================== */
+/* =====================================================================
+   Owner access. Creator mode (editor, colours, every floor open) is only for the game's owner: the public site ignores the
+   5-tap trick and the #creador link. The owner opens the site once with ?creador=<secret> on each device; only the SHA-256 of
+   the secret is in this file. Local files and localhost (the test tools) count as owner.
+   ===================================================================== */
+function sha256(str){ const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const b=new TextEncoder().encode(str), l=b.length, n=((l+9+63)>>6)<<6, m=new Uint8Array(n); m.set(b); m[l]=0x80; new DataView(m.buffer).setUint32(n-4,l*8,false); new DataView(m.buffer).setUint32(n-8,Math.floor(l*8/4294967296),false);
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]; const w=new Uint32Array(64), dv=new DataView(m.buffer), R=(x,k)=>(x>>>k)|(x<<(32-k));
+  for(let o=0;o<n;o+=64){ for(let i=0;i<16;i++) w[i]=dv.getUint32(o+i*4,false); for(let i=16;i<64;i++){ const a=R(w[i-15],7)^R(w[i-15],18)^(w[i-15]>>>3), c=R(w[i-2],17)^R(w[i-2],19)^(w[i-2]>>>10); w[i]=(w[i-16]+a+w[i-7]+c)|0; }
+    let [a,b2,c,d,e,f,g,h]=H; for(let i=0;i<64;i++){ const S1=R(e,6)^R(e,11)^R(e,25), ch=(e&f)^(~e&g), t1=(h+S1+ch+K[i]+w[i])|0, S0=R(a,2)^R(a,13)^R(a,22), mj=(a&b2)^(a&c)^(b2&c), t2=(S0+mj)|0; h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b2;b2=a;a=(t1+t2)|0; }
+    H=[(H[0]+a)|0,(H[1]+b2)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0]; }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join(''); }
+const OWNER_HASH='5d8a8182fe81f53db9c2ed843066051b140e529265131befdf68c49111d9b607';
+const OWNER=(()=>{ try{ if(location.protocol==='file:'||location.hostname==='localhost') return true;
+    const q=new URLSearchParams(location.search).get('creador');
+    if(q&&sha256(q)===OWNER_HASH){ localStorage.setItem('thingestruz-owner',q); history.replaceState(null,'',location.pathname+location.hash); }
+    const t=localStorage.getItem('thingestruz-owner'); return !!t&&sha256(t)===OWNER_HASH; }catch(e){ return false; } })();
 const STORE='torre-baldosas-v2';
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5);};
 let save={firstDay:today(),done:{},streak:0,lastWinDay:null,creator:false,sound:true,music:true,seen:[]};
 try{const raw=localStorage.getItem(STORE); if(raw) save=Object.assign(save,JSON.parse(raw));}catch(e){}
+if(!OWNER) save.creator=false;
 // old saves used the floor number as key: move them to the level name
 {const d=save.done,nd={};for(const k in d){ if(/^\d+$/.test(k)){const l=LEVELS[+k]; if(l&&!nd[l.name]) nd[l.name]=d[k];} else nd[k]=d[k]; } save.done=nd;}
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(save));}catch(e){}}
 if(save.lastWinDay!=null&&today()-save.lastWinDay<=1) save.best=Math.max(save.best|0,save.streak|0);
 persist();
-const FREE_START=3;
-const NO_DAY_LIMIT=true; // modo pruebas: sin límite diario
-function openByDay(){return (save.creator||NO_DAY_LIMIT)?LEVELS.length:Math.min(LEVELS.length,today()-save.firstDay+FREE_START);}
+// Public calendar: on the launch day FREE_START floors are open, then one more every day (the same for everybody).
+const LAUNCH_DAY=Date.UTC(2027,0,18)/864e5; // 18 January 2027, in the player's own calendar day
+const FREE_START=15;
+const NO_DAY_LIMIT=true; // true = everything open (until the game has an audience); false = daily calendar from LAUNCH_DAY
+function openByDay(){return (save.creator||NO_DAY_LIMIT)?LEVELS.length:Math.min(LEVELS.length,FREE_START+Math.max(0,today()-LAUNCH_DAY));}
 // progress is keyed by level name, so inserting new floors never shifts it
 const lvKey=i=>LEVELS[i].name;
 const doneOf=i=>save.done[lvKey(i)];
@@ -1423,7 +1457,7 @@ function drawLogo(){
   const g=cv.getContext('2d'); g.imageSmoothingEnabled=false; g.clearRect(0,0,cv.width,cv.height); g.drawImage(LOGO_IMG,0,0,cv.width,cv.height);
 }
 LOGO_IMG.onload=drawLogo; addEventListener('resize',drawLogo);
-function show(id){$('mapScreen').hidden=id!=='map';$('gameScreen').hidden=id!=='game';$('editScreen').hidden=id!=='edit'; if(id==='map'||id==='edit') MUS.start(-1); else if(id!=='game') MUS.stop(true);}
+function show(id){ if(id!=='game'&&typeof varBarHide==='function') varBarHide();$('mapScreen').hidden=id!=='map';$('gameScreen').hidden=id!=='game';$('editScreen').hidden=id!=='edit'; if(id==='map'||id==='edit') MUS.start(-1); else if(id!=='game') MUS.stop(true);}
 
 // the player with a colour wash over just the sprite (burnt, electrified)
 const tintC=document.createElement('canvas'); tintC.width=tintC.height=40;
@@ -1468,11 +1502,19 @@ function openSkin(){
 $('bSkin').addEventListener('click',openSkin);
 
 let creatorTaps=0;
-$('logoTitle').addEventListener('click',()=>{ if(++creatorTaps>=5){creatorTaps=0;save.creator=!save.creator;persist();renderMap();toast(save.creator?'Modo creador: todas las plantas abiertas':'Modo creador desactivado');}});
+// not the owner yet: 5 taps on the logo ask for the secret code (useful in the installed app, where you cannot type a link)
+function ownerPrompt(){
+  modal('<h2 data-notr>🔑 Código de acceso</h2><input id="ownCode" autocomplete="off" autocapitalize="off" spellcheck="false" data-notr style="width:100%;font:inherit;font-size:15px;color:var(--fg);background:#120d24;border:3px solid var(--line);border-radius:8px;padding:10px;user-select:text;-webkit-user-select:text" placeholder="Código"><div class="btnrow"><button type="button" data-a="close" data-notr>Cerrar</button><button type="button" class="primary" data-a="ok" data-notr>Entrar</button></div>',
+    {close:()=>{},ok:()=>{ const v=(document.getElementById('ownCode').value||'').trim();
+      try{ if(v&&sha256(v)===OWNER_HASH){ localStorage.setItem('thingestruz-owner',v); location.reload(); return; } }catch(e){}
+      toast('Código incorrecto'); }});
+  setTimeout(()=>{ const i=document.getElementById('ownCode'); i&&i.focus(); },60); }
+
+$('logoTitle').addEventListener('click',()=>{ if(!OWNER){ if(++creatorTaps>=5){ creatorTaps=0; ownerPrompt(); } return; } if(++creatorTaps>=5){creatorTaps=0;save.creator=!save.creator;persist();renderMap();toast(save.creator?'Modo creador: todas las plantas abiertas':'Modo creador desactivado');}});
 
 function renderMap(){
   drawLogo();
-  $('bEdit').hidden=!save.creator; $('bTheme').hidden=!save.creator;
+  $('bEdit').hidden=!save.creator; $('bTheme').hidden=!save.creator; $('bVar').hidden=!save.creator;
   let stars=0,gems=0; LEVELS.forEach((_,i)=>{const d=doneOf(i); if(d){stars+=d.stars||0;gems+=d.gems||0;}});
   $('cStars').textContent=stars; $('cGems').textContent=gemWallet(); $('cStreak').textContent=streakNow();
   const tin=$('towerIn'); [...tin.querySelectorAll('.band')].forEach(n=>n.remove());
@@ -1658,7 +1700,7 @@ $('bMusic').onclick=()=>{ audioInit(); save.music=!save.music;
 $('bSfx').onclick=()=>{ audioInit(); save.sound=!save.sound; toast(save.sound?'Efectos activados':'Efectos desactivados'); persist(); sndLabel(); };
 sndLabel();
 $('bRestart').onclick=restart;
-$('bMap').onclick=()=>{playing=false; if(cur<0){openEditor();return;} show('map');renderMap();};
+$('bMap').onclick=()=>{playing=false; if(cur<0){ if(VAR.on){ varMenu(); return; } openEditor();return;} show('map');renderMap();};
 
 /* events → effects */
 const now=()=>performance.now();
@@ -1775,6 +1817,7 @@ function loseFall(why){
 }
 function winLevel(){
   over=true; playing=false; MUS.stop(true);
+  if(cur<0&&VAR.on){ sfx('win'); varWin(); return; }
   if(cur<0){ sfx('win'); ED.wonKey=edKey(TEST); edSave();
     modal(`<h2>¡Superado!</h2><p class="sub">Tu nivel se puede pasar: ${moves} pasos${undos?' (usando Atrás '+undos+' '+(undos===1?'vez':'veces')+')':''}.</p>
       <div class="btnrow"><button type="button" data-a="retry">Repetir</button><button type="button" class="primary" data-a="edit">Volver al taller</button></div>`,
@@ -1783,7 +1826,8 @@ function winLevel(){
   const s2=undos===0, s3=L.gemsTotal?S.gems===L.gemsTotal:attempts===1;
   const stars=Math.min(hintsUsed?2:3,1+(s2?1:0)+(s3?1:0));
   const prev=doneOf(cur), first=!prev;
-  save.done[lvKey(cur)]={stars:Math.max(prev?prev.stars:0,stars),best:prev&&prev.best!=null?Math.min(prev.best,moves):moves,gems:Math.max(prev?prev.gems||0:0,S.gems)};
+  const mgMax=masteryMax(cur), mgNow=!!(mgMax&&!hintsUsed&&moves<=mgMax), mgNew=mgNow&&!(prev&&prev.mg);
+  save.done[lvKey(cur)]={stars:Math.max(prev?prev.stars:0,stars),best:prev&&prev.best!=null?Math.min(prev.best,moves):moves,gems:Math.max(prev?prev.gems||0:0,S.gems),mg:(prev&&prev.mg)||mgNow?1:0};
   const d=today();
   if(save.lastWinDay!==d){save.streak=(save.lastWinDay===d-1?save.streak:0)+1;save.lastWinDay=d;}
   save.best=Math.max(save.best|0,save.streak|0);
@@ -1805,11 +1849,13 @@ function winLevel(){
     <div class="stars" id="starRow"><span>⭐</span><span>⭐</span><span>⭐</span></div>
     <div class="starlist">${rows.map(r=>`<span class="${r[1]?'ok':'no'}">${r[1]?'★':'☆'}</span><span>${r[0]}</span>`).join('')}</div>
     <p class="sub">${moves} pasos · 🔥 racha de ${st} ${st===1?'día':'días'}${first?'':' · mejor: '+doneOf(cur).best+' pasos'}</p>
+    ${mgMax?`<p class="sub mgLine${doneOf(cur).mg?' got':''}">${doneOf(cur).mg?(mgNew?'💎 ¡Gema de maestría conseguida!':'💎 Gema de maestría conseguida'):'💎 Gema de maestría: resuélvela en '+mgMax+' pasos o menos, sin pistas'}</p>`:''}
     ${nextBtn}
     <div class="btn3"><button type="button" class="gold" data-a="share">Compartir</button><button type="button" data-a="retry">Repetir</button><button type="button" data-a="map">Mapa</button></div>
     <button type="button" data-a="story" style="width:100%;margin-top:8px">📸 Imagen para tu historia</button>
     ${!hasNext?'<p class="sub">Has llegado al fondo de la torre. Vuelve pronto: habrá más plantas.</p>':''}`,
     {share:()=>doShare(share),story:()=>shareStory(stars,share),next:()=>startLevel(next),retry:()=>startLevel(cur),map:()=>{show('map');renderMap();}});
+  if(mgNew) setTimeout(()=>{ sfx('star2'); toast(tx('💎 ¡Gema de maestría conseguida!')); },1100);
   NET.submit();
   if(cur===2&&first&&!INST.standalone()&&!save.instAsked){ save.instAsked=true; persist(); setTimeout(()=>{ const c=$('card'); if(!c||$('modal').hidden) return; const d=document.createElement('button'); d.type='button'; d.className='installChip'; d.style.cssText='background:var(--mint);color:#06221a'; d.textContent='📲 Pon Thingestruz en tu pantalla de inicio'; d.onclick=()=>{ closeModal(); openInstall(); }; c.appendChild(d); },900); }
   [...document.querySelectorAll('#starRow span')].forEach((el,k)=>{ if(k<stars) setTimeout(()=>{el.classList.add('on');sfx('star'+k);},250+k*280); });
@@ -2696,7 +2742,7 @@ const MUS=(()=>{
       chords:[0,5,6,0,0,5,6,0],chordLen:8,inst:{w:.125,v:.04},bass:[0,0,4,0,0,4,7,4],arp:'16',
       drums:['kH','H','sH','H','kH','kH','sH','H']},
   };
-  const ZONE_SONGS=[['ventanal','mainOfi'],['aliento','mainFri'],['engranajes','mainAlm'],['pulso','mainNuc'],['corriente','mainCon'],['constelacion','mainObs'],['raices','mainSot'],['goteo','mainCis'],['escarcha','mainGla'],['turbina','mainMaq'],['chispa','mainCen'],['eco','mainLab'],['forja','mainFun'],['vagoneta','mainMin'],['engrase','mainTal'],['anden','mainEst'],['dinamo','mainGen'],['destello','mainFar'],['marea','mainMue'],['constelacion','mainObs']];
+  const ZONE_SONGS=[['ventanal','mainOfi'],['aliento','mainFri'],['engranajes','mainAlm'],['pulso','mainNuc'],['corriente','mainCon'],['constelacion','mainObs'],['raices','mainSot'],['goteo','mainCis'],['escarcha','mainGla'],['turbina','mainMaq'],['chispa','mainCen'],['eco','mainLab'],['forja','mainFun'],['vagoneta','mainMin'],['engrase','mainTal'],['anden','mainEst'],['dinamo','mainGen'],['destello','mainFar'],['marea','mainMue'],['constelacion','mainObs']]; ZONE_SONGS.push(ZONE_SONGS[11]);
   let ac=null, bus=null, timer=0, z=null, zName='', step=0, nextT=0, on=false, waves={}, noise=null;
   const midi=(deg,sc,tonic)=>{const o=Math.floor(deg/7),d=((deg%7)+7)%7;return tonic+12*o+sc[d];};
   const hz=m=>440*Math.pow(2,(m-69)/12);
@@ -2808,14 +2854,14 @@ function sfx(k){
 /* =====================================================================
    Boot
    ===================================================================== */
-if(location.hash==='#creador'){save.creator=true;persist();}
+if(OWNER&&location.hash==='#creador'){save.creator=true;persist();}
 /* =====================================================================
    Pistas. Cada nivel trae su solución calculada de antemano: si vas por
    ese camino, la pista es instantánea. Si te has desviado, se busca un
    camino desde donde estás; si ya no hay salida, te dice cuántos pasos
    deshacer. Usar pistas deja la planta en 2 estrellas como máximo.
    ===================================================================== */
-const SOLS={"Primer paso":"RRDDLL","Rodeo":"RRRDDLULLDR","Columnas":"DDDRUUURRRDLDDR","Dos pisadas":"DDDRURLUURDRDD","El destello":"URRDLDLDRRR","Pista de hielo":"DRDLURUDLUUL","Dirección única":"LLLDRRRDDLULDLU","La encrucijada":"LDDDDRRUURLUURRDDDDL","Contracorriente":"LLDRRDRUURDDDLLLULDDRRRR","Jefe de oficinas":"RRDDRRURULLDLLLDRDLDRRRURDR","Una más allá":"URUDLULDRURRDDDLUDRU","Ida y vuelta":"DRDLURULLDDLULD","Doble sentido":"RUULDLDLLUURRURRULLDLLUR","Cruce helado":"DLDLLURULURRDRU","Escarcha":"RRDDRRULDRULURRUL","Bloque y llama":"URULLURDLDRRUURR","Carambola":"LULUURDRDRUURDDDL","Tres en fila":"UULLDDRDRDLDRDLLU","Patinaje":"ULLDRDLLUURDDRLDRRRU","Cámara frigorífica":"DRURDRUUULDLLLDDRUURRR","La llave olvidada":"ULLDDRRDDDLULD","Puente de hielo":"ULDLULDLULDDDDRURDRR","El interruptor":"LLLLDDDDRURDRUULURRDD","Archivo muerto":"URDRRUURULLDDULUURRR","La cámara":"RRRRDRDDDLLLLURURULLDLU","Dos bloques":"UULLLDDDDRUUURDDDRURDRU","Llavero":"DDLUULLDDRDRDLLULDLUURUUL","El río":"LURULURULLDDDLDLLURUUL","Inundación":"UULLLLDDDDDRRRRUULDLLURURU","Calderas":"DLLUUURDDURURDDDDLLLLLURUL","Primera chispa":"UDDRRULUURDR","Vaivén":"UDLLURURULDLDLUU","Salida electrificada":"DLDRRDLLLLURULURRUR","Triple corriente":"DLUURULLULLDRDRDDLUL","Cuadro eléctrico":"UDRUULRUULDLULDLDRRDDL","Escudo de hielo":"RDRUULLLDDRDRRRRULURUUL","Aislante":"LLLDDRURDRURUULULDLLLDD","Compuerta viva":"ULDLUURRULURRDRURDDLLDRDL","Candado eléctrico":"DLLDLULUURDRRUURDDRRDDDLL","Deshielo":"URURDDDLUDLDRRRUUUUULLLDLULDD","Brisa":"RURULLDLDLUURU","Puente al viento":"ULLLDDDLDRRUURRDDRUUUL","Enchufe":"RULLRRULULDDLUUURUL","Compuerta de aire":"DLLUUURRRDLLDDDLLLL","Cerrojo de aire":"RDRDDLULDLULLURURULLLLL","Media vuelta":"RDDLULLDLDRRRDLDRRRU","Aspas y chispas":"URRUULLRDRDRRULULUULLDR","Remolino":"UULLUUUURRRRDDLULLDD","Vendaval":"UURDRUULURULLDLDLULDDRDRR","Ojo del huracán":"UURDRRDDLDDLLLLLURRURRUU","Atajo":"LLDDRURDRUULLDD","Por dónde entras":"DDLLUURDLUURRDD","Hielo exprés":"DDDLLUUURDDDRUUULLDDD","Rayo viajero":"DRDLDLLUURULLLDRDRRDLLLU","Viaje redondo":"LLLDDRURULDRUULLDDDRURDRURD","Cruce de portales":"DLUURDLUULDRUULDLUU","Puente a domicilio":"DLURRDLUUURRDLDDDLDRRU","Correo de aire":"RRRDLDRRDDDLLLUUURRULLD","Escudo por correo":"ULDLULLDRDLDRRURDDDLLULDLUUURRRDL","Gran conexión":"DLLLDRURRUULLURRDLLLUUURDDRD","Primer descenso":"RRDLLDRRUULLDRDL","Dos escotillas":"LURURRDLDRUULDDLLUUR","Hielo en caída":"RRRDDLLLURRLULDDRRRUUL","Escotilla trampa":"LDLULDDRRRUULDLDULURLDDRURDRUU","Escudo caído":"LLDRDLLUUURRRRDDDLRDLLLURLURRURRULLLDL","Golpe al botón":"DRURRDDRDDLULDLULD","Frenos de un uso":"LDDRRULDDRR","Tope de hielo":"RULDRRRDDLL","Resbalón al sótano":"DDRURDLULRDDL","Hielo mensajero":"DDDRRRURUULLLDRDLDRRULURRULLLDLDD","Puente resbaladizo":"DRURDLLULDDRRR","Freno doble":"RDLURURDLUURLD","Botón en la pista":"RDLUULDRRULDLRDLL","Sentido del hielo":"DRDLURULDDRUULLDLD","Rayo en la pista":"DRDLLRULDLUDL","Ventolera":"DRULDRUUULURULRDLD","Patinaje entre salas":"RDLRDURRULDRULURDRDLURDR","Llave al viento":"LDRURUULLDDRDLLLUUU","Pista en llamas":"DRDLURRLDRULURDLDL","Ida y vuelta helada":"DDRRDRURDLLDDLLDDDDLURUURUUR","Correo helado":"DRUURDDDLL","Puente desde arriba":"DRURDULRRDDL","Dos bloques en la pista":"DDRRURDDDDLULUD","Ascensor de portales":"DRRRRULRDLLULDRUULRDLLDLURD","Pulsador helado":"DRRDRUULURDRULDLL","Fuego del sótano":"DRRURDLULDRULRDDR","Rayo por el portal":"RDLURRDRULDLURDLD","Cerradura en la pista":"RRRDLDRDLULDRURUDLUDRURLDR","Transbordador de aire":"DDRURDRDLUUULRDLUUL","Tres bloques":"DRURRRDRUDLULRDDDLURULLRDLULDLUUURLDD","Sobre ruedas":"DRURRDLDLLDRRR","Hélice de tope":"DRURULLLDDDDLR","Puente de viento":"LDRDLDRRRULURUDDD","Ventilador patinador":"DRUDLULDRRRULRDLDRL","Escudo con ruedas":"RRRDLDLULDLDDRURDRURD","Dos con ruedas":"DRURDRURDDLLLDLRRURDR","Dos llamas en fila":"DDDDRUUUURRRDDLULDDRRD","Muro con ruedas":"UUURDDDRRUULURULRDDDD","Uno gira, otro rueda":"DDLUUURRUUURULLLLLDDLDDR","Interruptor del viento":"DDRUURRRDDDLLDRRRURULUUR","Puerta giratoria":"DDDRRUURDDLUURDDR","Dos puertas":"RDLDDLUUURDLLDDRURD","Hielo por el portal":"RRRDLLDRRDLLLUUULDDDR","Flechas al otro lado":"DDDRRRULLURRULLDRDLDR","Corriente cruzada":"LUUURRDDRDDURULLURRU","Doble viaje":"DDDRRRULLUURRDRULRDDLDR","Soplo por el portal":"DRURRDLDLLDRRRULLDRDLDRR","Mudanza por portal":"RRRDLLLDDRURDRURRDLDLDRR","Entre pisos":"RUULLLURRDLLULDDRRR","Cuatro puertas":"LUUUURRDDDDLUUULDLDRDDRDRRRULD","Doble ida":"DDDRRLURDLLURD","Torbellino":"DRULRULURDDD","Espiral":"RDURULDLUURD","Vuelta obligada":"DDDRRULUULDDDURULD","Paso doble":"RRDLDRDLLURDDLUDDR","Esquinas dobles":"DDRLDDRLLLURRRDLDRD","Atajo entre pilares":"DDDDRRLUURRURULLLDLDR","Rodeo entre pilares":"DDDDLLUURLUURRRDLDRDD","Doble piso":"DDURULDRRUULDLULDDRRUDR","El laberinto":"DRLDDRRULURULLDDDURULDR","Montacargas":"LDDRRUDUUDULDLDLUU","La llave baja":"RRULULDULRRRDLDLLU","Botón en el sótano":"ULLDLURLURRLLDDRRR","Rellano doble":"LLRLDDRURRUDUDDLLULU","Vuelta al desván":"UUDRDDRUUURLLRDLDLDR","Dos cabinas":"DRRUUDLDULULDDUDUURRD","Tres pisos":"RUULLDRURLRLLDUDDRRU","Botón en el fondo":"ULDLULDUUDRRRUDULRLLLDDRRR","Billete de ida":"RRRDDDULULLDURURRDLDLDL","La fundición":"DDDRUUURDRDLDRLRUUULDLULDDD","Vagoneta":"DDDDRRRRULURDUUDURUL","Dos vías":"RDRURDDDDLRRDRUUUUURDDDDD","Transbordo":"RRRRDLLLDRURDRDLRLLRL","La aguja":"DDDRUUURDRRDRLLLRRURD","Cambio de vía":"DRDLDDRURDRUURLLUDRRUL","Vía muerta":"DDDRUUURDRRDRLLLDRDLLU","Escudo rodante":"RRDRLLDRDLDRRUDURU","Seis viajes":"RDLDDRRRUUDUUDURDRRDLDLDLDUDUL","Mina profunda":"RDLDRRURURRDDLRLLRLLULRRR","La mina":"RRRDDRLLDURURRDLDLDULDLLURURU","Llave en la pista":"DDDLLULURURULDLULLDDRDLDL","Doble bajo el rayo":"DRRDUURRRDLDLDLLDRRRURD","Hielo contra el rayo":"RRRRDDLLLDRDLLDRRRURD","Viento de vuelta":"DDDRRULUURDRURDDDDLDDRRRR","Rayo en dos plantas":"DRURDULDDRURRUDLLURRUL","Hielo por la trampilla":"RRRRDDLLLLRLURRRRDLLUULLDR","Doble trayecto":"RRRDUDUDRDDURURULL","Ráfaga final":"DDDRDRURRUUUDLLURLDDRRR","Andén helado":"DRURRDDRDDRUUULULDDLUDLLL","El taller":"RDLDRRRRDDRUUUULLDDLUDDLULLDR","Llamada":"RRRDLLDRDRURURDLDRR","Otra vez al andén":"DRURRDDDDLLUURURUUL","Equipaje por delante":"RRDDRRRRURRDDLLDLUULDD","Sacrificio":"ULURLLDDRDRRRDLDR","La aguja manda":"DRURDRDULRDDLURRRDLLL","Tapón":"DRRDRRDLDUURDDLLULU","Cortavientos":"UURDDRRUURUDLLDDRURRD","Viento a favor":"LRRRDDDLLLLUUUURDDRDLL","Vía libre":"DRDLRRUULUUDRDLLDRR","Maniobras":"RRRUUURRURRDLLUULUURURLLDDRDLRRRRDLL","Ventilador eléctrico":"URURDDRLLLDRRDRRUURRDD","Corte de luz":"RRRRRDDLDULDLLLDLU","Contradirección":"RRURDDDRRURRUULLLDD","Enchufe con ruedas":"RRULLLDDRRRDRRRRULURUUL","Interruptor general":"DDDLUUUUURRURRRDLDRRRURDRUULLLRRDL","Giro a la fuerza":"UDDDRURUUURUURRRRULLULDL","Rayo de ida y vuelta":"RULURULLDLDLUURUULLRDDRRRDLL","Dos enchufes":"UURRRURDDLDDRRRRRUUUUULLLDDRDRU","Espejo":"DRURDRURDDLDLDLULDL","Doble corriente":"DRURDRRDLRUUDDDLDDLULUDLLLDRRRRRDD","Periscopio":"UURRRDRRURULLURULRDRLLLLLL","Billete de vuelta":"RRDLDRUUULLDLDRD","Doble efecto":"DDRRUURDDDRRUURDDDLDDLDRDRRRRULURUUUULLURUD","Travesía":"DRDDRDRRDUULLLDDLLULLLLLDDRUUULDLDRDDLU","Puentes de hielo":"DDDRRURULLURRRRDDRDRUULURRRRDDRDDLDRDLDRRDLLLLLLLUURDRRUULLU","Viento en contra":"RRDRUULUULDDLDRR","Parabrisas":"RRRRDLLLLDRRDRLDLUURULLDDDLLUURUUUUULLDRD","Balsa":"RDRDLRUURDDRUR","Vuelta en barca":"RDRRRLLDRLLL","Archipiélago":"DDRURRDLRRUURDRDLRURURRD","Desde el agua":"RDRRRULLULUDRUUU","Remolcador":"RDLLDRLDDRRUURR","Aduana":"DDDRUULLDRLUURLLD","Relevo":"RDLDRRURDRURURDRRDRU","Desembarco helado":"DDRUURDRDLRRUDLURRDURD","Rayo en el canal":"UUUURDDDDRRUUULUUURRDR","Barca de ida, tren de vuelta":"DRRRULRRDDRUURDRDLDRDURR","Cruce con atajo":"DDDRRULUURUULDDRURLDDDRRR","Dos barcas":"RRDLLDDDRURRDLRUURRUURDDDLDR","Faro y barca":"DDRUURUURDLRUUURRDRDDLULDD","Luz que sopla":"DRRRUULLLURRRULRDDDD","Rayo a pedido":"UUURDDRURRRUDLLD","Viento tapado":"DDRUURDRRURDDLLLD","Dos soplos":"RDDRRDLDRLDDRRRR","Cuarto de vuelta":"RRRDRDDLLULLDRDRRR","Soplo en la pista":"DRDRRRRDRRULULDRDR","Salto helado":"DRRULURRURRDRULDLDRDRU","Rosa de los vientos":"RDDLLULDDDDLDRDRURDR","Doble reflejo":"UURDRUURULRDRDRDLLULDD"};
+const SOLS={"Primer paso":"RRDDLL","Rodeo":"RRRDDLULLDR","Huecos":"DDDRUUURRRDLDDR","Dos pisadas":"DDDRURLUURDRDD","El destello":"URRDLDLDRRR","Pista de hielo":"DRDLURUDLUUL","Dirección única":"LLLDRRRDDLULDLU","La encrucijada":"LDDDDRRUURLUURRDDDDL","Contracorriente":"LLDRRDRUURDDDLLLULDDRRRR","Jefe de oficinas":"RRDDRRURULLDLLLDRDLDRRRURDR","Una más allá":"URUDLULDRURRDDDLUDRU","Ida y vuelta":"DRDLURULLDDLULD","Doble sentido":"RUULDLDLLUURRURRULLDLLUR","Cruce helado":"DLDLLURULURRDRU","Escarcha":"RRDLDRDRURLRURDDLLUULRURLL","Bloque y llama":"URULLURDLDRRUURR","Carambola":"LULUURDRDRUURDDDL","Tres en fila":"UULLDDRDRDLDRDLLU","Patinaje":"ULLDRDLLUURDDRLDRRRU","Cámara frigorífica":"DRURDRUUULDLLLDDRUURRR","La llave olvidada":"LUURDRURDDDDLULLDRD","Puente de hielo":"ULDLULDLULDDDDRURDRR","El interruptor":"LLLLDDDDRURDRUULURRDD","Archivo muerto":"URDRRURULLDULUURRDRU","La cámara":"RRRRDRDDDLUULULDDRDLLUUUL","Dos bloques":"UULLLDDDDRUUURDDDRURDRU","Llavero":"LLLDDRURRDLDDLLULDLUURUUL","El río":"LURULURULLDDDLDLLURUUL","Inundación":"UULLLLDDDDDRRRRUULDLLURURU","Calderas":"LUULDRRURDDDDLLLLLURRULL","Primera chispa":"UDDRRULUURDR","Vaivén":"UDLLURURULDLDLUU","Salida electrificada":"DLDRRDLLLLURULURRUR","Triple corriente":"DLUURULLULLDRDRDDLUL","Cuadro eléctrico":"UDRUULRUULDLULDLDRRDDL","Escudo de hielo":"RDRUULLLDDRDRRRRULURUUL","Aislante":"LLLDDRURDRURUULULDLLLDD","Compuerta viva":"ULDLUURRULURRDRURDDLLDRDL","Candado eléctrico":"DLLDLULUURDRRUURDDRRDDDLL","Deshielo":"URURDDDLUDLDRRRUUUUULLLDLULDD","Brisa":"RURULLDLDLUURU","Puente al viento":"ULLLDDDLDRRUURRDDRUUUL","Enchufe":"RULLRRULULDDLUUURUL","Compuerta de aire":"DLLUUURRRDLLDDDLLLL","Cerrojo de aire":"RDRDDLULDLULLURURULLLLL","Media vuelta":"RDDLULLDLDRRRDLDRRRU","Aspas y chispas":"URRUULLRDRDRRULULUULLDR","Remolino":"UULLUUUURRRRDDLULLDD","Vendaval":"UURDRUULURULLDLDLULDDRDRR","Ojo del huracán":"UURDRRDDLDDLLLLLURRURRUU","Atajo":"LLDDRURDRUULLDD","Por dónde entras":"DDLLUURDLUURRDD","Hielo exprés":"DDDLLUUURDDDRUUULLDDD","Rayo viajero":"DRDLDLLUURULLLDRDRRDLLLU","Viaje redondo":"LLLDDRURULDRUULLDDDRURDRURD","Cruce de portales":"DLUURDLUULDRUULDLUU","Puente a domicilio":"DLURRDLUUURRDLDDDLDRRU","Correo de aire":"RRRDLDRRDDDLLLUUURRULLD","Escudo por correo":"ULDLULLDRDLDRRURDDDLLULDLUUURRRDL","Gran conexión":"DLLLDRURRUULLURRDLLLUUURDDRD","Primer descenso":"RRDLLDRRUULLDRDL","Dos escotillas":"LURURRDLDRUULDDLLUUR","Hielo en caída":"RRRDDLLLURRLULDDRRRUUL","Escotilla trampa":"LDLULDDRRRUULDLDULURLDDRURDRUU","Escudo caído":"LLDRDLLUUURRRRDDDLRDLLLURLURRURRULLLDL","Golpe al botón":"DRURRDDRDDLULDLULD","Frenos de un uso":"LDDRRULDDRR","Tope de hielo":"RULDRRRDDLL","Resbalón al sótano":"DDRURDLULRDDL","Hielo mensajero":"DDDRRRURUULLLDRDLDRRULURRULLLDLDD","Puente resbaladizo":"DRURDLLULDDRRR","Freno doble":"RDLURURDLUURLD","Botón en la pista":"RDLUULDRRULDLRDLL","Sentido del hielo":"DRDLURULDDRUULLDLD","Rayo en la pista":"DRDLLRULDLUDL","Ventolera":"DRULDRUUULURULRDLD","Patinaje entre salas":"RDLRDURRULDRULURDRDLURDR","Llave al viento":"LDRURUULLDDRDLLLUUU","Pista en llamas":"DRDLURRLDRULURDLDL","Ida y vuelta helada":"DDRRDRURDLLDDLLDDDDLURUURUUR","Correo helado":"DRUURDDDLL","Puente desde arriba":"DRURDULRRDDL","Dos bloques en la pista":"DDRRURDDDDLULUD","Ascensor de portales":"DRRRRULRDLLULDRUULRDLLDLURD","Pulsador helado":"DRRDRUULURDRULDLL","Fuego del sótano":"DRRURDLULDRULRDDR","Rayo por el portal":"RDLURRDRULDLURDLD","Cerradura en la pista":"RRRDLDRDLULDRURUDLUDRURLDR","Transbordador de aire":"DDRURDRDLUUULRDLUUL","Tres bloques":"DRURRRDRUDLULRDDDLURULLRDLULDLUUURLDD","Sobre ruedas":"DRURRDLDLLDRRR","Hélice de tope":"DRURULLLDDDDLR","Puente de viento":"LDRDLDRRRULURUDDD","Ventilador patinador":"DRUDLULDRRRULRDLDRL","Escudo con ruedas":"RRRDLDLULDLDDRURDRURD","Dos con ruedas":"DRURDRURDDLLLDLRRURDR","Dos llamas en fila":"DDDDRUUUURRRDDLULDDRRD","Muro con ruedas":"UUURDDDRRUULURULRDDDD","Uno gira, otro rueda":"DDLUUURRUUURULLLLLDDLDDR","Interruptor del viento":"DDRUURRRDDDLLDRRRURULUUR","Puerta giratoria":"DDDRRUURDDLUURDDR","Dos puertas":"RDLDDLUUURDLLDDRURD","Hielo por el portal":"RRRDLLDRRDLLLUUULDDDR","Flechas al otro lado":"DDDRRRULLURRULLDRDLDR","Corriente cruzada":"LUUURRDDRDDURULLURRU","Doble viaje":"DDDRRRULLUURRDRULRDDLDR","Soplo por el portal":"DRURRDLDLLDRRRULLDRDLDRR","Mudanza por portal":"RRRDLLLDDRURDRURRDLDLDRR","Entre pisos":"RUULLLURRDLLULDDRRR","Cuatro puertas":"LUUUURRDDDDLUUULDLDRDDRDRRRULD","Doble ida":"DDDRRLURDLLURD","Torbellino":"DRULRULURDDD","Espiral":"RDURULDLUURD","Vuelta obligada":"DDDRRULUULDDDURULD","Paso doble":"RRDLDRDLLURDDLUDDR","Esquinas dobles":"DDRLDDRLLLURRRDLDRD","Atajo entre pilares":"DDDDRRLUURRURULLLDLDR","Rodeo entre pilares":"DDDDLLUURLUURRRDLDRDD","Doble piso":"DDURULDRRUULDLULDDRRUDR","El laberinto":"DRLDDRRULURULLDDDURULDR","Montacargas":"LDDRRUDUUDULDLDLUU","La llave baja":"RRULULDULRRRDLDLLU","Botón en el sótano":"ULLDLURLURRLLDDRRR","Rellano doble":"LLRLDDRURRUDUDDLLULU","Vuelta al desván":"UUDRDDRUUURLLRDLDLDR","Dos cabinas":"DRRUUDLDULULDDUDUURRD","Tres pisos":"RUULLDRURLRLLDUDDRRU","Botón en el fondo":"ULDLULDUUDRRRUDULRLLLDDRRR","Billete de ida":"RRRDDDULULLDURURRDLDLDL","La fundición":"DDDRUUURDRDLDRLRUUULDLULDDD","Vagoneta":"DDDDRRRRULURDUUDURUL","Dos vías":"RDRURDDDDLRRDRUUUUURDDDDD","Transbordo":"RRRRDLLLDRURDRDLRLLRL","La aguja":"DDDRUUURDRRDRLLLRRURD","Cambio de vía":"DRDLDDRURDRUURLLUDRRUL","Vía muerta":"DDDRUUURDRRDRLLLDRDLLU","Escudo rodante":"RRDRLLDRDLDRRUDURU","Seis viajes":"RDLDDRRRUUDUUDURDRRDLDLDLDUDUL","Mina profunda":"RDLDRRURURRDDLRLLRLLULRRR","La mina":"RRRDDRLLDURURRDLDLDULDLLURURU","Llave en la pista":"DDDLLULURURULDLULLDDRDLDL","Doble bajo el rayo":"DRRDUURRRDLDLDLLDRRRURD","Hielo contra el rayo":"RRRRDDLLLDRDLLDRRRURD","Viento de vuelta":"DDDRRULUURDRURDDDDLDDRRRR","Rayo en dos plantas":"DRURDULDDRURRUDLLURRUL","Hielo por la trampilla":"RRRRDDLLLLRLURRRRDLLUULLDR","Doble trayecto":"RRRDUDUDRDDURURULL","Ráfaga final":"DDDRDRURRUUUDLLURLDDRRR","Andén helado":"DRURRDDRDDRUUULULDDLUDLLL","El taller":"RDLDRRRRDDRUUUULLDDLUDDLULLDR","Llamada":"RRRDLLDRDRURURDLDRR","Otra vez al andén":"DRURRDDDDLLUURURUUL","Equipaje por delante":"RRDDRRRRURRDDLLDLUULDD","Sacrificio":"ULURLLDDRDRRRDLDR","La aguja manda":"DRURDRDULRDDLURRRDLLL","Tapón":"DRRDRRDLDUURDDLLULU","Cortavientos":"UURDDRRUURUDLLDDRURRD","Viento a favor":"LRRRDDDLLLLUUUURDDRDLL","Vía libre":"DRDLRRUULUUDRDLLDRR","Maniobras":"RRRUUURRURRDLLUULUURURLLDDRDLRRRRDLL","Ventilador eléctrico":"URURDDRLLLDRRDRRUURRDD","Corte de luz":"RRRRRDDLDULDLLLDLU","Contradirección":"RRURDDDRRURRUULLLDD","Enchufe con ruedas":"RRULLLDDRRRDRRRRULURUUL","Interruptor general":"DDDLUUUUURRURRRDLDRRRURDRUULLLRRDL","Giro a la fuerza":"UDDDRURUUURUURRRRULLULDL","Rayo de ida y vuelta":"RULURULLDLDLUURUULLRDDRRRDLL","Dos enchufes":"UURRRURDDLDDRRRRRUUUUULLLDDRDRU","Espejo":"DRURDRURDDLDLDLULDL","Doble corriente":"DRURDRRDLRUUDDDLDDLULUDLLLDRRRRRDD","Periscopio":"UURRRDRRURULLURULRDRLLLLLL","Billete de vuelta":"RRDLDRUUULLDLDRD","Doble efecto":"DDRRUURDDDRRUURDDDLDDLDRDRRRRULURUUUULLURUD","Travesía":"DRDDRDRRDUULLLDDLLULLLLLDDRUUULDLDRDDLU","Puentes de hielo":"DDDRRURULLURRRRDDRDRUULURRRRDDRDDLDRDLDRRDLLLLLLLUURDRRUULLU","Viento en contra":"RRDRUULUULDDLDRR","Parabrisas":"RRRRDLLLLDRRDRLDLUURULLDDDLLUURUUUUULLDRD","Balsa":"RDRDLRUURDDRUR","Vuelta en barca":"RDRRRLLDRLLL","Archipiélago":"DDRURRDLRRUURDRDLRURURRD","Desde el agua":"RDRRRULLULUDRUUU","Remolcador":"RDLLDRLDDRRUURR","Aduana":"DDDRUULLDRLUURLLD","Relevo":"RDLDRRURDRURURDRRDRU","Desembarco helado":"DDRUURDRDLRRUDLURRDURD","Rayo en el canal":"UUUURDDDDRRUUULUUURRDR","Barca de ida, tren de vuelta":"DRRRULRRDDRUURDRDLDRDURR","Cruce con atajo":"DDDRRULUURUULDDRURLDDDRRR","Dos barcas":"RRDLLDDDRURRDLRUURRUURDDDLDR","Faro y barca":"DDRUURUURDLRUUURRDRDDLULDD","Luz que sopla":"DRRRUULLLURRRULRDDDD","Rayo a pedido":"UUURDDRURRRUDLLD","Viento tapado":"DDRUURDRRURDDLLLD","Dos soplos":"RDDRRDLDRLDDRRRR","Cuarto de vuelta":"RRRDRDDLLULLDRDRRR","Soplo en la pista":"DRDRRRRDRRULULDRDR","Salto helado":"DRRULURRURRDRULDLDRDRU","Rosa de los vientos":"RDDLLULDDDDLDRDRURDR","Doble reflejo":"UURDRUURULRDRDRDLLULDD","Dos portales, una llave":"LURUURDRURRDLDDLLLU","Compuerta dividida":"DRULDDDDRUUULLDDDRRDLL","Llave de ida y vuelta":"DDDDLULLDLUURULLURRRDRD","Interruptor doble":"LUDLDRRRUULDDDURRRUULDL","Hilo de portales":"LULDLUUURRDRURDDLURULDLU","Puerta lejana":"DLDDRRRRDDDDLUUULLDRDDLLD","Candado lejano":"LDDRULURUULDLULDLULDDRDDLU","Llave y doble":"RRRDLDLULDLUURLLLDDRRRURUDD"};
 let hintsUsed=0, hintShow=null, hintPath=null, lvT0=0;
 const stKey=s=>s.p+'|'+s.keys+'|'+s.ph+'|'+s.gems+'|'+s.ice.join(',')+'|'+s.sw+'|'+(s.fp?s.fp.join(',')+JSON.stringify(s.fu):'')+'|'+Array.prototype.join.call(s.r,',')+'#'+Array.prototype.join.call(s.type,',');
 function solPath(){
@@ -2974,7 +3020,7 @@ const b64u={ enc:u8=>{ let s=''; for(let i=0;i<u8.length;i+=0x8000) s+=String.fr
 async function zip(u8,inflate){ if(typeof CompressionStream==='undefined') return null;
   const st=new Blob([u8]).stream().pipeThrough(inflate?new DecompressionStream('deflate-raw'):new CompressionStream('deflate-raw')); return new Uint8Array(await new Response(st).arrayBuffer()); }
 async function exportSave(){
-  const d={}; LEVELS.forEach((l,i)=>{ const x=doneOf(i); if(x) d[nameHash(l.name)]=[x.stars|0,x.gems|0,x.best==null?-1:x.best|0]; });
+  const d={}; LEVELS.forEach((l,i)=>{ const x=doneOf(i); if(x) d[nameHash(l.name)]=[x.stars|0,x.gems|0,x.best==null?-1:x.best|0,x.mg?1:0]; });
   const o={v:1,d,st:save.streak|0,lw:save.lastWinDay,fd:save.firstDay,sk:save.skin||null,ss:save.skinSeen||[],sp:save.spent|0,bo:save.bought||[],nk:save.nick||'',cc:save.cc||'',best:save.best|0,seen:save.seen||[]};
   const raw=new TextEncoder().encode(JSON.stringify(o)); let z=null; try{ z=await zip(raw,false); }catch(e){}
   return z?'TZ2.'+b64u.enc(z):'TZ1.'+b64u.enc(raw); }
@@ -2984,7 +3030,7 @@ async function importSave(code){
   const o=JSON.parse(new TextDecoder().decode(u)); if(!o||o.v!==1||typeof o.d!=='object') throw new Error('fmt');
   let n=0; LEVELS.forEach((l,i)=>{ const x=o.d[nameHash(l.name)]; if(!Array.isArray(x)) return; const prev=doneOf(i);
     const stars=Math.max(prev?prev.stars:0,Math.min(3,Math.max(1,x[0]|0))), gems=Math.max(prev?prev.gems||0:0,Math.max(0,x[1]|0));
-    const best=[prev&&prev.best,x[2]>=0?x[2]|0:null].filter(v=>v!=null); save.done[lvKey(i)]={stars,best:best.length?Math.min(...best):null,gems}; n++; });
+    const best=[prev&&prev.best,x[2]>=0?x[2]|0:null].filter(v=>v!=null); save.done[lvKey(i)]={stars,best:best.length?Math.min(...best):null,gems,mg:(prev&&prev.mg)||(x[3]|0)?1:0}; n++; });
   if((o.st|0)>(save.streak|0)){ save.streak=o.st|0; save.lastWinDay=o.lw; }
   if(o.fd!=null&&o.fd<save.firstDay) save.firstDay=o.fd;
   if(o.sk&&typeof o.sk==='object') save.skin={top:o.sk.top|0,mid:o.sk.mid|0,bot:o.sk.bot|0};
@@ -3078,9 +3124,59 @@ const BG_FX=[
   {g:['#0a1a2c','#12406a'],p:'bubble',c:['#9fd0ff','#ffffff'],n:24},
   {g:['#100c20','#241a46'],p:'beam',c:['#fff4d2','#ffd23b'],n:30},
 ];
+BG_FX.push(BG_FX[11]);
 const BG={cv:null,cx:null,w:0,h:0,z:0,prevZ:-1,fade:1,parts:{},running:false,lastT:0,still:matchMedia('(prefers-reduced-motion: reduce)').matches};
 applyTheme(THEME_KEY);
 $('bLang').onclick=openLang; $('langCode').textContent=LANG.toUpperCase();
+
+/* =====================================================================
+   Variant tester (owner only): plays the candidate variants in variantes/planta-NNN.json one after another and lets you
+   mark each one with a heart (keep) or a cross (discard). Votes live in localStorage and can be copied to send them back.
+   ===================================================================== */
+const VAR={on:false,list:[],i:0,votes:{},cache:{}};
+try{ VAR.votes=JSON.parse(localStorage.getItem('thingestruz-var')||'{}'); }catch(e){}
+const varSave=()=>{ try{ localStorage.setItem('thingestruz-var',JSON.stringify(VAR.votes)); }catch(e){} };
+const varCount=()=>{ let k=0,d=0; for(const v of Object.values(VAR.votes)){ if(v>0) k++; else d++; } return {k,d}; };
+const varText=()=>{ const k=[],d=[]; Object.entries(VAR.votes).forEach(([id,v])=>(v>0?k:d).push(id)); const nk=x=>/^N/.test(x)?1e6+parseInt(x.slice(1)):parseInt(x), o=x=>x.sort((a,b)=>nk(a)-nk(b)||a.localeCompare(b)); return '❤️ '+o(k).join(' ')+'\n✖ '+o(d).join(' '); };
+async function varLoad(n){ if(VAR.cache[n]!==undefined) return VAR.cache[n];
+  try{ const r=await fetch('variantes/planta-'+String(n).padStart(3,'0')+'.json',{cache:'no-store'}); VAR.cache[n]=r.ok?await r.json():null; }catch(e){ VAR.cache[n]=null; } return VAR.cache[n]; }
+(function(){ const st=document.createElement('style'); st.textContent='#varBar{position:fixed;top:6px;left:6px;right:6px;z-index:60;display:flex;gap:6px;align-items:center;background:rgba(11,15,42,.94);border:3px solid var(--line);border-radius:10px;padding:5px 8px;font-family:var(--pix);font-size:10px;color:#fff}#varBar[hidden]{display:none}#varBar span{flex:1;min-width:0;line-height:1.3}#varBar button{font-size:17px;padding:3px 9px;border-radius:7px;border:2px solid var(--line);background:var(--panel);color:#fff;cursor:pointer}#varBar button.k{background:#7a1f3a}#varBar button.x{background:#3a3f63}'; document.head.appendChild(st); })();
+function varBarShow(){ let b=$('varBar'); if(!b){ b=document.createElement('div'); b.id='varBar'; b.setAttribute('data-notr','');
+    b.innerHTML='<span id="varInfo"></span><button class="k" data-v="keep" aria-label="Me gusta">❤️</button><button class="x" data-v="drop" aria-label="Descartar">✖</button><button data-v="sol" aria-label="Ver la solución">👀</button><button data-v="skip" aria-label="Siguiente">⏭</button><button data-v="menu" aria-label="Menú">☰</button>';
+    document.body.appendChild(b);
+    b.onclick=e=>{ const a=e.target.closest('button'); if(!a) return; const v=VAR.list[VAR.i]; if(!v) return;
+      if(a.dataset.v==='keep'||a.dataset.v==='drop'){ VAR.votes[v.id]=a.dataset.v==='keep'?1:-1; varSave(); toast(a.dataset.v==='keep'?'❤️ '+v.id+' guardada':'✖ '+v.id+' descartada'); varNext(); }
+      else if(a.dataset.v==='skip') varNext();
+      else if(a.dataset.v==='sol'){ varRestart(); setTimeout(()=>autoPlay([...v.sol].map(c=>ARW[+c]).join('')),700); }
+      else varMenu(); }; }
+  const v=VAR.list[VAR.i], c=varCount(), vote=VAR.votes[v.id];
+  $('varInfo').textContent=(VAR.i+1)+'/'+VAR.list.length+'  '+v.id+' · '+v.len+'p'+(vote?(vote>0?' ❤️':' ✖'):'')+'  ❤️'+c.k+' ✖'+c.d;
+  b.hidden=false; }
+function varBarHide(){ const b=$('varBar'); if(b) b.hidden=true; }
+function varRestart(){ const v=VAR.list[VAR.i]; TEST=v.fresh?{name:v.name,tip:v.tip,map:v.map}:Object.assign({},LEVELS[v.n-1],{map:v.map,name:v.id,tip:'Variante '+v.id+' de «'+v.name+'»'}); TEST_BIOME=Math.min(BIOMES.length-1,v.fresh?v.zone:Math.floor((v.n-1)/10)); startLevel(-1); $('badge').textContent=v.id; $('biomeLbl').textContent=(v.fresh?'NUEVO · ':'VARIANTE · ')+v.name; $('bMap').textContent='☰ Menú'; varBarShow(); }
+function varNext(){ VAR.i++; if(VAR.i>=VAR.list.length){ VAR.on=false; varBarHide(); varMenu(true); return; } varRestart(); }
+function varWin(){ const v=VAR.list[VAR.i];
+  modal('<h2>¡Resuelta!</h2><p class="sub">'+v.id+' · '+moves+' pasos (la mejor solución: '+v.len+')</p><div class="btnrow"><button type="button" class="primary" data-a="keep">❤️ Quedármela</button><button type="button" data-a="drop">✖ Descartar</button></div><div class="btnrow"><button type="button" data-a="retry">↻ Repetir</button><button type="button" data-a="skip">⏭ Sin votar</button></div>',
+    {keep:()=>{ VAR.votes[v.id]=1; varSave(); varNext(); },drop:()=>{ VAR.votes[v.id]=-1; varSave(); varNext(); },retry:()=>varRestart(),skip:()=>varNext()}); }
+function varMenu(done){ const c=varCount();
+  modal('<h2>🧪 Variantes</h2><p class="sub">'+(done?'Has llegado al final de la lista. ':'')+'❤️ '+c.k+' guardadas · ✖ '+c.d+' descartadas'+(VAR.list.length?' · vas por la '+Math.min(VAR.i+1,VAR.list.length)+' de '+VAR.list.length:'')+'</p><button type="button" class="gold" data-a="copy" style="width:100%;margin:6px 0">📋 Copiar mis votos</button>'+(VAR.on?'<button type="button" class="primary" data-a="go" style="width:100%;margin:6px 0">Seguir probando</button>':'')+'<button type="button" data-a="new" style="width:100%;margin:6px 0">Elegir otras plantas</button><button type="button" data-a="exit" style="width:100%;margin:6px 0">Salir al mapa</button>',
+    {copy:()=>{ doShare(varText()); varMenu(); },go:()=>{},new:()=>openVar(),exit:()=>{ VAR.on=false; varBarHide(); show('map'); renderMap(); }}); }
+function openVar(){ const q=VAR.votes, c=varCount();
+  modal('<h2>🧪 Probar variantes</h2><p class="sub">Elige qué plantas quieres ver. ❤️ '+c.k+' · ✖ '+c.d+' ya votadas.</p>'+
+    '<label class="sub">Desde la planta <input id="vFrom" type="number" min="1" max="199" value="1" style="width:64px;font:inherit;color:#fff;background:#120d24;border:3px solid var(--line);border-radius:8px;padding:4px"> hasta <input id="vTo" type="number" min="1" max="199" value="30" style="width:64px;font:inherit;color:#fff;background:#120d24;border:3px solid var(--line);border-radius:8px;padding:4px"></label>'+
+    '<p class="sub">Tipos: <label><input type="checkbox" id="vB" checked> b más difícil</label> <label><input type="checkbox" id="vC" checked> c giro</label> <label><input type="checkbox" id="vM" checked> m pieza nueva</label></p>'+
+    '<label class="sub">Mejores por tipo y planta <input id="vK" type="number" min="1" max="12" value="2" style="width:50px;font:inherit;color:#fff;background:#120d24;border:3px solid var(--line);border-radius:8px;padding:4px"></label>'+
+    '<p class="sub"><label><input type="checkbox" id="vNew" checked> Solo las que no he votado</label></p>'+
+    '<p class="sub"><label><input type="checkbox" id="vFresh"> Ver SOLO los niveles nuevos (portales…)</label></p>'+
+    '<div class="btnrow"><button type="button" data-a="close">Cerrar</button><button type="button" class="primary" data-a="start">Empezar</button></div>',
+    {close:()=>{},start:async()=>{ const g=id=>document.getElementById(id); const from=Math.max(1,+g('vFrom').value||1), to=Math.min(199,+g('vTo').value||30), per=Math.max(1,Math.min(12,+g("vK").value||2));
+      const kinds=['b','c','m'].filter(k=>g('v'+k.toUpperCase()).checked), onlyNew=g('vNew').checked; toast('Cargando variantes…');
+      const list=[]; if(g('vFresh').checked){ try{ const r=await fetch('nuevos/portales.json',{cache:'no-store'}); const j=await r.json(); j.niveles.forEach(v=>{ if(onlyNew&&VAR.votes[v.id]!=null) return; list.push({id:v.id,n:0,fresh:true,zone:v.zone||0,name:v.name,tip:v.tip,map:v.map,sol:v.sol,len:v.len}); }); }catch(e){ toast('No pude cargar los niveles nuevos'); return; } }
+      else for(let n=from;n<=to;n++){ const d=await varLoad(n); if(!d) continue; for(const k of kinds) (d[k]||[]).slice(0,per).forEach((v,j)=>{ const id=n+k+(j+1); if(v.bad||(onlyNew&&VAR.votes[id]!=null)) return; list.push({id,n,k,name:d.name,map:v.map,sol:v.sol,len:v.len}); }); }
+      if(!list.length){ toast('No hay variantes con esos filtros (o ya las has votado todas)'); return; }
+      VAR.list=list; VAR.i=0; VAR.on=true; varRestart(); }}); }
+$('bVar').onclick=openVar;
+
 $('bTheme').onclick=()=>{ const ks=Object.keys(THEMES), n=ks[(ks.indexOf(THEME_KEY)+1)%ks.length]; applyTheme(n); renderMap(); toast('Colores: '+THEMES[n].name); };
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function bgSpawn(fx,init){ const W=BG.w,H=BG.h, c=fx.c[Math.random()*fx.c.length|0];
@@ -3118,6 +3214,7 @@ function bgStep(z,dt,t){ const fx=BG_FX[z], W=BG.w, H=BG.h, a=bgParts(z);
   } }
 // illustrated map backdrops (bg/zN.webp), one per zone where there is art; the little lights flicker, the picture drifts with the scroll
 const BG_LIGHTS={"0":[[0.9,0.306,"#f2b456"],[0.18,0.148,"#fecb70"],[0.94,0.405,"#eeb665"],[0.18,0.701,"#f0ac67"],[0.3,0.148,"#dfa257"],[0.3,0.484,"#fbc373"],[0.14,0.247,"#ffd57b"]],"1":[[0.22,0.523,"#ed9470"],[0.7,0.938,"#819adc"],[0.18,0.878,"#8da5e1"]],"2":[[0.14,0.819,"#f2ad61"],[0.18,0.72,"#f6b868"],[0.02,0.562,"#e29958"],[0.82,0.227,"#f7be70"],[0.3,0.938,"#f0b46f"],[0.62,0.918,"#e4a867"],[0.18,0.78,"#eaaf6e"]],"3":[[0.3,0.799,"#cb5df7"],[0.82,0.799,"#9e47e1"],[0.22,0.918,"#cc53e9"],[0.74,0.78,"#ac4ce1"],[0.58,0.523,"#b266fb"],[0.58,0.622,"#a559ed"],[0.54,0.661,"#ae5def"]],"4":[[0.82,0.543,"#ef631e"],[0.94,0.444,"#fbb04c"]],"5":[[0.14,0.681,"#f0a861"],[0.26,0.72,"#ffd875"],[0.86,0.562,"#f9c37c"],[0.26,0.977,"#e9b570"],[0.06,0.602,"#ecaa76"],[0.86,0.622,"#f0be8d"],[0.7,0.799,"#f8cb98"]],"8":[[0.94,0.833,"#2ecded"],[0.78,0.873,"#42cef3"],[0.9,0.873,"#3cd1ea"],[0.14,0.559,"#44d8eb"],[0.1,0.598,"#58eafa"],[0.18,0.676,"#53daed"],[0.94,0.618,"#55d5e8"]],"11":[[0.35,0.62,"#c46bff"],[0.7,0.6,"#c46bff"]],"6":[[0.14,0.363,"#fe961a"],[0.22,0.343,"#f99219"],[0.14,0.304,"#f4a63c"],[0.14,0.049,"#e37f43"],[0.06,0.382,"#ea914b"],[0.06,0.108,"#e58b4a"],[0.06,0.539,"#ee9b56"]],"7":[[0.18,0.713,"#54f8f4"],[0.86,0.713,"#50e9e6"],[0.02,0.733,"#4cd5d9"],[0.9,0.401,"#73ffff"],[0.1,0.205,"#72ecf6"],[0.86,0.147,"#84ffff"],[0.18,0.147,"#86fdff"]],"9":[[0.18,0.267,"#ff7f0d"],[0.1,0.248,"#f87210"],[0.82,0.743,"#e0731c"],[0.02,0.109,"#da8c50"],[0.74,0.05,"#eebd91"]],"10":[[0.22,0.279,"#ffe316"],[0.1,0.375,"#ffe717"],[0.86,0.356,"#ffee19"],[0.94,0.337,"#ffe41d"],[0.18,0.337,"#ffda1d"],[0.1,0.317,"#fff61e"],[0.26,0.375,"#fff425"]],"12":[[0.82,0.347,"#ff6101"],[0.22,0.248,"#fd3d01"],[0.14,0.663,"#fd6b03"],[0.26,0.624,"#ff8606"],[0.9,0.802,"#fc7304"],[0.78,0.723,"#ff8208"],[0.18,0.327,"#f96103"]],"13":[[0.18,0.266,"#ff8f0d"],[0.1,0.878,"#f9840a"],[0.26,0.286,"#ff9611"],[0.78,0.72,"#f7890c"],[0.14,0.306,"#ff9816"],[0.86,0.306,"#ffae23"],[0.18,0.562,"#ffac27"]],"14":[[0.86,0.279,"#ff9110"],[0.74,0.26,"#fa8c0e"],[0.02,0.125,"#e5852f"],[0.02,0.183,"#da7a30"],[0.82,0.317,"#f49f4b"],[0.7,0.663,"#dc823f"],[0.26,0.913,"#f8b66a"]],"15":[[0.26,0.799,"#f9a022"],[0.14,0.839,"#f49c23"],[0.06,0.918,"#f8a128"],[0.86,0.78,"#faa22c"],[0.1,0.878,"#f9a42d"],[0.94,0.799,"#f7a32c"],[0.02,0.977,"#f8a02d"]],"16":[],"17":[[0.82,0.31,"#f4cf94"],[0.54,0.31,"#f6da99"],[0.54,0.23,"#fee0a3"],[0.66,0.29,"#fee6a4"],[0.58,0.11,"#f7d89d"],[0.94,0.27,"#debf86"],[0.7,0.19,"#f3d79c"]],"18":[[0.74,0.95,"#dab085"]],"19":[[0.86,0.746,"#e2bd79"],[0.86,0.254,"#e2bd79"],[0.18,0.658,"#dab974"],[0.18,0.342,"#dab974"],[0.18,0.851,"#e9ca85"],[0.18,0.149,"#e9ca85"],[0.82,0.658,"#d9b980"]]};
+BG_LIGHTS[20]=BG_LIGHTS[11];
 const BG_PIC={}; for(const z in BG_LIGHTS){ const im=new Image(); im.src='bg/z'+z+'.webp'; BG_PIC[z]=im; }
 function bgArt(o2,z,alpha,t,W,H){
   const im=BG_PIC[z]; if(!im||!im.naturalWidth) return;

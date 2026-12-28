@@ -129,3 +129,7 @@ Fecha provisional de lanzamiento 18-ene-2027; el desbloqueo diario queda APAGADO
 ## Niveles nuevos desde cero (28-dic-2026)
 - `tools/newlevel.js` (`TYPE=key|gate|keydouble|gatedouble|twokeys|ice node newlevel.js 280`): coloca piezas fijas al azar en tableros 4–6 y rellena; exige solución única, ninguna pieza decorativa, que el portal se use, azar < 1 % y nota de ajá ≥ 70. Salida en `/tmp/newlevel_<tipo>.json`.
 - `nuevos/portales.json`: 8 niveles de portales con una mecánica extra (llave/candado, interruptor/compuerta, baldosa doble). Aún NO están en el juego; se ven en 🧪 Variantes → «Ver SOLO los niveles nuevos». Ids `N1`…`N8` (votos igual que las variantes). Cada uno trae nombre/consejo en español e inglés (`en`).
+
+## Zona nueva «LAS PUERTAS» (28-dic-2026)
+- La torre tiene ahora **207 plantas**: las plantas -200 a -207 son los 8 niveles nuevos de portales (`nuevos/portales.json`, orden N7, N4, N2, N6, N8, N3, N1, N5). Usan un bioma copiado de «EL LABERINTO» (`BIOMES[20]`, `BG_FX`, `BG_LIGHTS[20]`, `bg/z20.webp`, `ZONE_SONGS`). La planta -200 (índice 199) cae todavía en la zona de La Linterna y cuenta como jefe de planta múltiplo de 10 (da gema de maestría); la zona 20 empieza en la -201.
+- Para añadir más plantas: añadir al final de `LEVELS`, regenerar `SOLS`, añadir nombre y consejo a `lang/src/en_ui.py`, `python3 lang/src/build.py en` y las pruebas de siempre.
