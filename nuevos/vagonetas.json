@@ -1,0 +1,152 @@
+{
+ "nota": "Niveles de vagonetas (28-dic-2026), diseñados con tools/bigdesign.js. Aún NO están en la torre. Faltan por conseguir: la aguja del destino, la llave en la otra orilla y la compuerta en ruta.",
+ "niveles": [
+  {
+   "id": "V1",
+   "name": "Billete de ida",
+   "tip": "Al otro lado no hay vuelta atrás.",
+   "en": {
+    "name": "One-Way Ticket",
+    "tip": "There's no way back on the other side."
+   },
+   "map": [
+    "#########",
+    "S..###.##",
+    "..2Urru..",
+    ".2.###..E",
+    "#########"
+   ],
+   "sol": "2211300121023121012",
+   "len": 19,
+   "aha": 78,
+   "zone": 15,
+   "mecanicas": "vagoneta"
+  },
+  {
+   "id": "V2",
+   "name": "Taxi de vuelta",
+   "tip": "Un botón llama a la vagoneta cuando la necesitas.",
+   "en": {
+    "name": "Return Taxi",
+    "tip": "A button calls the cart when you need it."
+   },
+   "map": [
+    "#########",
+    "S..###.2.",
+    "2.2Urru.#",
+    "..2###B.E",
+    "#########"
+   ],
+   "sol": "2201012231010113221",
+   "len": 19,
+   "aha": 82,
+   "zone": 15,
+   "mecanicas": "vagoneta + botón"
+  },
+  {
+   "id": "V3",
+   "name": "Dos trenes",
+   "tip": "Una vía de ida y otra de vuelta.",
+   "en": {
+    "name": "Two Trains",
+    "tip": "One track out and another one back."
+   },
+   "map": [
+    "#########",
+    "S.2Urru..",
+    "#..###.2.",
+    ".2.urrU2E",
+    "#########"
+   ],
+   "sol": "122311001203111232021",
+   "len": 21,
+   "aha": 75,
+   "zone": 15,
+   "mecanicas": "dos vagonetas"
+  },
+  {
+   "id": "V4",
+   "name": "Cabina de hielo",
+   "tip": "La estación decide desde dónde resbalas.",
+   "en": {
+    "name": "Ice Cabin",
+    "tip": "The station decides where you slide from."
+   },
+   "map": [
+    "############",
+    "S....###....",
+    "....Urru===.",
+    "..##.##....E",
+    "############"
+   ],
+   "sol": "221001210122020103332111",
+   "len": 24,
+   "aha": 90,
+   "zone": 15,
+   "mecanicas": "vagoneta + hielo"
+  },
+  {
+   "id": "V5",
+   "name": "Cartero de portales",
+   "tip": "El portal es el billete de vuelta.",
+   "en": {
+    "name": "Portal Mail",
+    "tip": "The portal is the ticket back."
+   },
+   "map": [
+    "#########",
+    "SP.###22.",
+    "..2Urru2.",
+    "..####P2E",
+    "#########"
+   ],
+   "sol": "2210102101311232021",
+   "len": 19,
+   "aha": 65,
+   "zone": 15,
+   "mecanicas": "vagoneta + portales"
+  },
+  {
+   "id": "V6",
+   "name": "Relevo doble",
+   "tip": "La isla del medio se pisa en dos tiempos.",
+   "en": {
+    "name": "Double Relay",
+    "tip": "The middle island is stepped on in two stages."
+   },
+   "map": [
+    "###############",
+    "S..##########..",
+    "...Urru..Urru..",
+    "..####..####..E",
+    "###############"
+   ],
+   "sol": "22100121210112100122",
+   "len": 20,
+   "aha": 67,
+   "zone": 15,
+   "mecanicas": "dos vagonetas encadenadas"
+  },
+  {
+   "id": "V7",
+   "name": "El revisor",
+   "tip": "Las flechas deciden por dónde bajas.",
+   "en": {
+    "name": "The Conductor",
+    "tip": "Arrows decide where you get off."
+   },
+   "map": [
+    "#########",
+    "S...##...",
+    "..>Urru>.",
+    "..>.##..E",
+    "#########"
+   ],
+   "sol": "221110110332033211211",
+   "len": 21,
+   "aha": 64,
+   "zone": 15,
+   "mecanicas": "vagoneta + flechas"
+  }
+ ]
+}

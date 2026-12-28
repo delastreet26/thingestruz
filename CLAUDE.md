@@ -148,3 +148,7 @@ Fecha provisional de lanzamiento 18-ene-2027; el desbloqueo diario queda APAGADO
 ## Tiempo por planta para el ranking (28-dic-2026)
 - El juego mide en silencio el tiempo de reflexión de cada planta (`tPlay`, en ms): empieza en el primer movimiento, sigue al reiniciar la misma planta y se para en menús, ventanas y con la app en segundo plano. Nunca se muestra durante la partida. Al ganar se guarda `save.done[nombre].t` (mejor tiempo en segundos, solo sin pistas) y `.a` (intentos en la primera victoria). Van en el código de partida (5.º y 6.º valor) y el ranking lleva `tt` (suma de mejores tiempos) y `nt` (plantas con tiempo). El servidor aún no existe. Prueba: `node tools/timetest.js`.
 - Cuando exista el servidor: ranking principal por planta+estrellas; el tiempo y los intentos sirven de desempate o para una tabla «más rápidos».
+
+## Niveles de vagonetas nuevos (28-dic-2026)
+- Ideas en `nuevos/ideas-vagonetas.md`; 7 de las 10 construidas en `nuevos/vagonetas.json` (ids `V1`–`V7`, aún no en la torre; se ven en 🧪 Variantes → «Ver SOLO los niveles nuevos», que ya solo muestra los que no están en la torre). Se hicieron con `tools/bigdesign.js` y esqueletos `v1`…`v10` de `tools/bigsk.json` (`need:"cart"`).
+- No salieron: la aguja del destino (aguja + palanca), la llave en la otra orilla y la compuerta en ruta. Regla que se aprendió del motor: una estación necesita **dos** casillas vecinas pisables si quieres poder bajarte y volver a subir (las baldosas se hunden al salir); con una sola, el viaje es de ida.
