@@ -1,0 +1,232 @@
+{
+ "nota": "Niveles con ascensores (29-dic-2026), hechos con tools/liftwalk.js y tools/bigdesign.js. Aún NO están en la torre. No salió: la «cabina escudo» (ascensor + rayo).",
+ "niveles": [
+  {
+   "id": "A1",
+   "name": "Subir para bajar",
+   "tip": "El ascensor decide por dónde caes.",
+   "en": {
+    "name": "Up to Go Down",
+    "tip": "The elevator decides where you fall."
+   },
+   "map": [
+    "ST..#",
+    ".T#..",
+    ".TT..",
+    "..Y.#",
+    "-----",
+    "..##T",
+    ".....",
+    "T..#.",
+    "T#y.E"
+   ],
+   "sol": "2221113101030333212101122",
+   "len": 25,
+   "aha": 65,
+   "zone": 12,
+   "mecanicas": "ascensor + escotillas"
+  },
+  {
+   "id": "A2",
+   "name": "Dos ascensores",
+   "tip": "La cabina que no está en tu piso cierra el hueco.",
+   "en": {
+    "name": "Two Elevators",
+    "tip": "The car that isn't on your floor closes the shaft."
+   },
+   "map": [
+    "#S...",
+    "#....",
+    ".Y#y.",
+    ".....",
+    "-----",
+    "#####",
+    "##...",
+    "#y.Y.",
+    "E...#"
+   ],
+   "sol": "21011222333301101123022333",
+   "len": 26,
+   "aha": 90,
+   "zone": 12,
+   "mecanicas": "dos ascensores"
+  },
+  {
+   "id": "A3",
+   "name": "Piso resbaladizo",
+   "tip": "De dónde sales decide dónde frenas.",
+   "en": {
+    "name": "Slippery Floor",
+    "tip": "Where you get out decides where you stop."
+   },
+   "map": [
+    "S#...",
+    "..=..",
+    "==...",
+    ".=Y.#",
+    "-----",
+    "..=.#",
+    ".....",
+    ".=.#.",
+    "..y#E"
+   ],
+   "sol": "2210121003322021333000121012122",
+   "len": 31,
+   "aha": 90,
+   "zone": 12,
+   "mecanicas": "ascensor + hielo"
+  },
+  {
+   "id": "A4",
+   "name": "Llave en otro piso",
+   "tip": "Un viaje de ida y vuelta sin hundir tu baldosa de embarque.",
+   "en": {
+    "name": "Key on Another Floor",
+    "tip": "A round trip without sinking your boarding tile."
+   },
+   "map": [
+    "##...",
+    "##S..",
+    "#E..#",
+    "##Y.#",
+    "-----",
+    "....#",
+    ".....",
+    "#C..L",
+    "#.y.#"
+   ],
+   "sol": "01123223301033011121232303",
+   "len": 26,
+   "aha": 84,
+   "zone": 12,
+   "mecanicas": "ascensor + llave y candado"
+  },
+  {
+   "id": "A5",
+   "name": "Portal entre pisos",
+   "tip": "El portal es el billete de vuelta del ascensor.",
+   "en": {
+    "name": "Portal Between Floors",
+    "tip": "The portal is the elevator's ticket back."
+   },
+   "map": [
+    "#S..P",
+    "##..#",
+    "#...#",
+    "#.Y.#",
+    "-----",
+    "P....",
+    "#....",
+    "E....",
+    "..y##"
+   ],
+   "sol": "12232102100011112230332230",
+   "len": 26,
+   "aha": 90,
+   "zone": 12,
+   "mecanicas": "ascensor + portales"
+  },
+  {
+   "id": "A6",
+   "name": "Rascacielos",
+   "tip": "El piso del medio se pisa en dos tiempos.",
+   "en": {
+    "name": "Skyscraper",
+    "tip": "The middle floor is stepped on in two stages."
+   },
+   "map": [
+    "....",
+    ".S..",
+    ".Y..",
+    "----",
+    "##..",
+    "...Y",
+    ".y##",
+    "----",
+    "....",
+    "...y",
+    "##E#"
+   ],
+   "sol": "12100333221301101203332112",
+   "len": 26,
+   "aha": 88,
+   "zone": 12,
+   "mecanicas": "tres pisos, dos ascensores"
+  },
+  {
+   "id": "A7",
+   "name": "Flechas de planta",
+   "tip": "La flecha decide qué baldosas pisas antes de volver.",
+   "en": {
+    "name": "Floor Arrows",
+    "tip": "The arrow decides which tiles you step on before coming back."
+   },
+   "map": [
+    "#S.>.",
+    "....v",
+    "v#...",
+    "..Y#E",
+    "-----",
+    "#####",
+    ".>.##",
+    "....#",
+    "#.y.#"
+   ],
+   "sol": "23221130301121230103011222",
+   "len": 26,
+   "aha": 77,
+   "zone": 12,
+   "mecanicas": "ascensor + flechas"
+  },
+  {
+   "id": "A8",
+   "name": "Doble planta",
+   "tip": "Cada doble es una excusa para volver a usar el ascensor.",
+   "en": {
+    "name": "Double Floor",
+    "tip": "Every double tile is an excuse to use the elevator again."
+   },
+   "map": [
+    "#...#",
+    "#....",
+    "#....",
+    "#SY2#",
+    "-----",
+    "#####",
+    "#E###",
+    "#.###",
+    "#.y.#"
+   ],
+   "sol": "01030112123231313300",
+   "len": 20,
+   "aha": 75,
+   "zone": 12,
+   "mecanicas": "ascensor + baldosas dobles"
+  },
+  {
+   "id": "A9",
+   "name": "Interruptor arriba",
+   "tip": "El viaje solo vale si lo haces después de pisar lo justo.",
+   "en": {
+    "name": "Switch Upstairs",
+    "tip": "The trip only pays off after stepping on just the right tiles."
+   },
+   "map": [
+    "S...#",
+    "#..G.",
+    "...o.",
+    "..Y.#",
+    "-----",
+    "#####",
+    "#.E##",
+    "#.###",
+    "#.y.#"
+   ],
+   "sol": "12232111310103032223001",
+   "len": 23,
+   "aha": 79,
+   "zone": 12,
+   "mecanicas": "ascensor + interruptor y compuerta"
+  }
+ ]
+}

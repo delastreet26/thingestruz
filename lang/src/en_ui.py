@@ -202,6 +202,9 @@ D = {
 "Cartero de portales":"Portal Mail","El portal es el billete de vuelta.":"The portal is the ticket back.",
 "Cabina de hielo":"Ice Cabin","La estación decide desde dónde resbalas.":"The station decides where you slide from.",
 "Relevo doble":"Double Relay","La isla del medio se pisa en dos tiempos.":"The middle island is stepped on in two stages.",
+"¡Ahogado!":"Drowned!","Resbalaste por el hielo hasta el agua. Sobre el hielo no puedes frenar: tapa el agua con un bloque o aprende dónde acaba el hielo.":"You slid on the ice into the water. You can't brake on ice: cover the water with a block or learn where the ice ends.",
+"¡GLUB! ¡THINGESTRUZ!":"GLUB! THINGESTRUZ!","¡THINGESTRU-GLUB-GLUB!":"THINGESTRU-GLUB-GLUB!","Thingestruuu… ¡glub!":"Thingestruuu… glub!","¡CHOF! ¡THINGESTRUZ-BLUB!":"SPLASH! THINGESTRUZ-BLUB!","Thingestruz… blub blub blub…":"Thingestruz… blub blub blub…",
+"Pared de hielo":"Ice Wall","El primer bloque que muevas decide si podrás mover los demás.":"The first block you move decides whether you can move the others.",
 # ---- misc ----
 "Cargando…":"Loading…",
 }

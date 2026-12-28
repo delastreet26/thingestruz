@@ -163,3 +163,8 @@ Fecha provisional de lanzamiento 18-ene-2027; el desbloqueo diario queda APAGADO
 
 - (28-dic-2026) Entran en la torre tres niveles editados por el dueño y revisados: -215 «Cartero de portales», -216 «Cabina de hielo» y -217 «Relevo doble» (zona 21, que pasa a llamarse «EL ANEXO» / «THE ANNEX»). **Criterio del dueño:** se permiten gemas obligatorias en algunos casos (aquí se mantienen: la gema de la vía en -215, las dos `$` de -216 y la `h` de -217). Herramienta nueva `tools/review.js nivel.json`: informe completo de un nivel (solución única, pasos, ajá, gemas obligatorias/opcionales, y qué piezas sobran o son imprescindibles).
 - «Relevo doble» se corrigió con una sola casilla: (fila 2, col 7) de `.` a `#`, que dejó la solución única (antes había dos).
+
+## Agua, hielo y vista previa del deslizamiento (29-dic-2026)
+- **Resbalar por el hielo hasta el agua te ahoga** (`drown`, muerte «¡Ahogado!», grito de agua). Los niveles hechos para que el agua frene el deslizamiento llevan `"brake":1` (plantas -89 y -90, que no se pudieron rehacer): ahí el agua frena como antes. Se rehicieron -71, -83, -92 y -82 (cambios de pocas casillas con `tools/repair.js`).
+- **Vista previa**: junto al hielo se ve un punteado fino parpadeante hasta donde acabaría el deslizamiento: cian con esquinas = frenas ahí; rojo con aspa = caes, te quemas, te ahogas o te electrocutas. Se calcula con el propio motor (`slideInfo`). Prueba: `node tools/slideprev.js`.
+- Niveles nuevos en `nuevos/ascensores.json` (A1–A9; método `tools/liftwalk.js`, constructivo, con ascensores, portales, llave, interruptor, dobles y flechas) e ideas de espejos en `nuevos/ideas-espejos.md`. -218 «Pared de hielo» es el nivel del dueño corregido (2 casillas).
