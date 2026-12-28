@@ -402,6 +402,8 @@ window.TZ_PACK={d:{
 "Thingestruz… blub blub blub…": "Thingestruz… blub blub blub…",
 "Pared de hielo": "Ice Wall",
 "El primer bloque que muevas decide si podrás mover los demás.": "The first block you move decides whether you can move the others.",
+"Desvío": "Detour",
+"Para abrir el paso hay que ir a un sitio al que no volverás.": "To open the way you have to go somewhere you won't come back from.",
 "Cargando…": "Loading…",
 "Primer paso": "First Step",
 "Desliza el dedo por cualquier parte de la pantalla: el muñeco irá hacia allí. Pisa todas las baldosas y baja.": "Swipe anywhere on the screen and your character goes that way. Step on every tile and go down.",
