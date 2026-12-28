@@ -141,3 +141,4 @@ Fecha provisional de lanzamiento 18-ene-2027; el desbloqueo diario queda APAGADO
 
 - (28-dic-2026) Los 7 niveles grandes G1–G7 **ya están en la torre**: plantas -208 a -214 (G3, G1, G2, G4, G6, G7, G5, de menos a más difícil). Las -208 a -210 caen en la zona 20 «LAS PUERTAS» y las -211 a -214 en la zona 21 «LOS SALONES» (`BIOMES[21]`, copia del bioma de «EL LABERINTO», `bg/z21.webp`). La torre tiene **214 plantas**; la -210 es planta múltiplo de 10 y da gema de maestría.
 - iPhone instalado como app: los botones de abajo quedaban bajo la barra de inicio. `:root{--sab,--sat}` (safe-area) y `.wrap` con padding-top/bottom las respetan. Chromium no define `env()`: `node tools/safearea.js` fuerza las variables para simular el iPhone.
+- La página no hace scroll nunca (`body{position:fixed;inset:0;height:100dvh}`, `overscroll-behavior:none`): los botones de abajo quedan fijos sobre la barra de inicio del iPhone. Comprobado en 375×667, 390×844 y 430×932.

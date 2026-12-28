@@ -56,6 +56,8 @@ window.TZ_LANG=L;window.TZ_LANGS=S;if(L!=='es')document.write('<script src="lang
 }
 [hidden]{display:none!important}
 html,body{height:100%}
+html{overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;width:100%;height:100%;height:100dvh;overscroll-behavior:none} /* the game never scrolls: the buttons stay pinned to the bottom */
 body{transition:background-color .8s;margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidden;touch-action:none;
   user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
 .screen{height:100%;box-sizing:border-box;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
