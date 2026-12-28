@@ -32,6 +32,27 @@
    "aha": 50,
    "zone": 15,
    "mecanicas": "vagoneta + portales + espejos + rayo + bloque + hielo"
+  },
+  {
+   "id": "E2",
+   "name": "Cartero de portales (editado)",
+   "tip": "El portal es el billete de vuelta.",
+   "en": {
+    "name": "Portal Mail (edited)",
+    "tip": "The portal is the ticket back."
+   },
+   "map": [
+    "X2hI==I.P",
+    "#P..##.2.",
+    "#..U##u.#",
+    "#S#rrrr.E",
+    "#########"
+   ],
+   "sol": "0103333220113221",
+   "len": 16,
+   "aha": 52,
+   "zone": 15,
+   "mecanicas": "vagoneta + portales + hielo + bloques + gema flotante opcional"
   }
  ]
 }
