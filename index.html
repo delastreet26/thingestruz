@@ -2033,6 +2033,9 @@ function edCheck(){
   if(n('E')!==1) return 'Pon exactamente una 🚪 meta.';
   if(n('P')&&n('P')!==2) return 'Los portales van de dos en dos (🟣 tiene '+n('P')+').';
   if(n('Q')&&n('Q')!==2) return 'Los portales van de dos en dos (🟠 tiene '+n('Q')+').';
+  // a lever only changes beams and fans set to A or B (and junctions): with everything on «Siempre» it does nothing
+  if(n('K')&&!n('J')){ const gs=[...(def.em||[]).map(e=>String(e).slice(1,2)),...(def.fan||[]).map(e=>String(e).slice(1,2))];
+    if(!gs.some(g=>g==='0'||g==='1')) return 'La palanca 🕹️ no cambia nada: ningún rayo ni ventilador está en A o B (ahora están en «Siempre»). Elige A o B arriba y toca el rayo para cambiarlo.'; }
   if(n('T')&&!n('-')) return 'Las escotillas necesitan un piso debajo: sube «Pisos» a 2.';
   if(n('Y')||n('y')){ if(!n('-')) return 'Los ascensores unen dos pisos: sube «Pisos» a 2.';
     try{ const L=parseLevel(def), ty=L.init.type; let car=0, bad=0;
@@ -2075,6 +2078,8 @@ function edPaint(x,y,tap){
     if(c.c==='Y'||c.c==='y'){ const m=edLiftMate(x,y); if(m){ const mc=ED.cells[m[1]][m[0]]; if(mc.c==='Y'||mc.c==='y') mc.c='.'; } }
     c.c=ED.tool; c.d=1; c.g=t.grp?(t.grp.some(g=>g[0]===ED.grp)?ED.grp:t.grp.some(g=>g[0]==='2')?'2':t.grp[0][0]):'2'; c.rot=!!(t.rot&&ED.rot);
     if(ED.tool==='Y'||ED.tool==='y'){ const m=edLiftMate(x,y); if(m){ const mc=ED.cells[m[1]][m[0]]; mc.c=ED.tool==='Y'?'y':'Y'; mc.d=1; } edMsg(ED.tool==='Y'?'Ascensor puesto: el hueco ⬛ se ha creado solo en el otro piso.':'Hueco puesto: la cabina 🛗 se ha creado sola en el otro piso.','ok'); } }
+  if(ED.tool==='K'||ED.tool==='Z'||ED.tool==='V'){ const all=ED.cells.flat(), hasK=all.some(o=>o.c==='K'), cg=all.filter(o=>o.c==='Z'||o.c==='V');
+    if(hasK&&cg.length&&!cg.some(o=>o.g==='0'||o.g==='1')) edMsg('Ojo: la palanca solo cambia los rayos o ventiladores en A o B. Ahora todos están en «Siempre». Elige A o B arriba y toca el rayo para cambiarlo.','bad'); }
   edSave(); edDraw();
 }
 function edDraw(){
