@@ -2049,9 +2049,20 @@ function edCheck(){
   try{ const L=parseLevel(def); if(zapped(L,L.init,L.start)) return 'El 🙂 inicio está dentro de un rayo: muévelo o tapa el rayo.'; }catch(e){}
   return null;
 }
+// floors of the level as [firstRow,lastRow]; a lift joins a tile with the same tile of the floor below (or above, on the last floor)
+function edFloorRows(){ const fl=[]; let st=null; ED.cells.forEach((r,y)=>{ if(r.every(c=>c.c==='-')){ if(st!==null){ fl.push([st,y-1]); st=null; } } else if(st===null) st=y; }); if(st!==null) fl.push([st,ED.h-1]); return fl; }
+function edLiftMate(x,y){ const fl=edFloorRows(); const f=fl.findIndex(([a,b])=>y>=a&&y<=b); if(f<0||fl.length<2) return null; const g=f+1<fl.length?f+1:f-1, yy=fl[g][0]+(y-fl[f][0]); return yy<=fl[g][1]?[x,yy]:null; }
 function edPaint(x,y,tap){
   const k=ED.cells[y][x], t=ED_TOOLS.find(t=>t.c===ED.tool);
   if(k.c==='-'||!t) return;
+  if(k.c!==ED.tool){
+    // portals come in pairs of the same colour: never a third one
+    if(ED.tool==='P'||ED.tool==='Q'){ let n=0; for(const row of ED.cells) for(const o of row) if(o.c===ED.tool) n++;
+      if(n>=2){ edMsg('Ya hay dos portales '+(ED.tool==='P'?'🟣':'🟠')+': van de dos en dos. Borra uno o usa el otro color.','bad'); return; } }
+    // a lift (or its shaft) always creates its partner on the other floor, in the same tile
+    if(ED.tool==='Y'||ED.tool==='y'){ const m=edLiftMate(x,y);
+      if(!m){ edMsg('Los ascensores unen dos pisos: sube «Pisos» a 2 y vuelve a ponerlo.','bad'); return; }
+      const mc=ED.cells[m[1]][m[0]]; if(mc.c==='S'||mc.c==='E'){ edMsg('En el otro piso, esa casilla es '+(mc.c==='S'?'el inicio':'la meta')+': muévelo antes de poner el ascensor.','bad'); return; } } }
   if(tap) edSnap();
   const c=ED.cells[y][x];
   if(c.c===ED.tool&&t.dir){ if(!tap) return;
@@ -2060,7 +2071,10 @@ function edPaint(x,y,tap){
   else{ if(c.c===ED.tool) return;
     // only one start and one exit: moving it is easier than hunting the old one
     if(ED.tool==='S'||ED.tool==='E') for(const row of ED.cells) for(const o of row) if(o.c===ED.tool) o.c='.';
-    c.c=ED.tool; c.d=1; c.g=t.grp?(t.grp.some(g=>g[0]===ED.grp)?ED.grp:t.grp.some(g=>g[0]==='2')?'2':t.grp[0][0]):'2'; c.rot=!!(t.rot&&ED.rot); }
+    // removing or replacing a lift also clears its partner on the other floor
+    if(c.c==='Y'||c.c==='y'){ const m=edLiftMate(x,y); if(m){ const mc=ED.cells[m[1]][m[0]]; if(mc.c==='Y'||mc.c==='y') mc.c='.'; } }
+    c.c=ED.tool; c.d=1; c.g=t.grp?(t.grp.some(g=>g[0]===ED.grp)?ED.grp:t.grp.some(g=>g[0]==='2')?'2':t.grp[0][0]):'2'; c.rot=!!(t.rot&&ED.rot);
+    if(ED.tool==='Y'||ED.tool==='y'){ const m=edLiftMate(x,y); if(m){ const mc=ED.cells[m[1]][m[0]]; mc.c=ED.tool==='Y'?'y':'Y'; mc.d=1; } edMsg(ED.tool==='Y'?'Ascensor puesto: el hueco ⬛ se ha creado solo en el otro piso.':'Hueco puesto: la cabina 🛗 se ha creado sola en el otro piso.','ok'); } }
   edSave(); edDraw();
 }
 function edDraw(){
@@ -2115,7 +2129,7 @@ $('edGrid').addEventListener('pointerdown',e=>{ const c=e.target.closest('.edCel
 $('edGrid').addEventListener('pointermove',e=>{ if(!edDown||edDown.id!==e.pointerId) return;
   const el=document.elementFromPoint(e.clientX,e.clientY), c=el&&el.closest&&el.closest('.edCell'); if(!c) return;
   const k=c.dataset.x+','+c.dataset.y; if(k===edDown.last) return; edDown.last=k;
-  const t=ED_TOOLS.find(t=>t.c===ED.tool); if(t.dir||'SE-PQ'.includes(ED.tool)) return; edPaint(+c.dataset.x,+c.dataset.y,false); });
+  const t=ED_TOOLS.find(t=>t.c===ED.tool); if(t.dir||'SE-PQYy'.includes(ED.tool)) return; edPaint(+c.dataset.x,+c.dataset.y,false); });
 window.addEventListener('pointerup',()=>{edDown=null;});
 let edFloorWarn=0;
 function edFloors(dir){
