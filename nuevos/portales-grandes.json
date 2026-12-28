@@ -1,0 +1,170 @@
+{
+ "nota": "Niveles de portales en mapas grandes (28-dic-2026), construidos con tools/bigwalk.js. Aún NO están en la torre.",
+ "niveles": [
+  {
+   "id": "G1",
+   "name": "El reloj de arena",
+   "tip": "Por un portal se baja; por el otro se sube.",
+   "en": {
+    "name": "The Hourglass",
+    "tip": "You go down through one portal and up through the other."
+   },
+   "map": [
+    "......##",
+    ".....E##",
+    "###..###",
+    "###P####",
+    "####P###",
+    "##....##",
+    "##.....S",
+    "##.....#"
+   ],
+   "sol": "3233330012110301033330111112",
+   "len": 28,
+   "aha": 86,
+   "zone": 20,
+   "mecanicas": "portales (cuello de dos portales en diagonal)"
+  },
+  {
+   "id": "G2",
+   "name": "Cuatro estaciones",
+   "tip": "Cada sala te manda a la siguiente.",
+   "en": {
+    "name": "Four Stations",
+    "tip": "Each room sends you to the next."
+   },
+   "map": [
+    "S####E.",
+    "...#...",
+    ".2P#Q..",
+    "#######",
+    "..Q#P.#",
+    "...#...",
+    "......."
+   ],
+   "sol": "22113012112333333001210121003",
+   "len": 29,
+   "aha": 84,
+   "zone": 20,
+   "mecanicas": "portales (dos colores) + huecos"
+  },
+  {
+   "id": "G3",
+   "name": "Tobogán de hielo",
+   "tip": "Resbalar también es elegir adónde vas.",
+   "en": {
+    "name": "Ice Slide",
+    "tip": "Sliding is also choosing where you go."
+   },
+   "map": [
+    "S....##",
+    "======P",
+    ".....#.",
+    "P======",
+    "#....#.",
+    "=======",
+    "##..##E"
+   ],
+   "sol": "112101223230303222",
+   "len": 18,
+   "aha": 66,
+   "zone": 20,
+   "mecanicas": "portales + hielo"
+  },
+  {
+   "id": "G4",
+   "name": "La llave viajera",
+   "tip": "La ida no sirve para la vuelta.",
+   "en": {
+    "name": "The Travelling Key",
+    "tip": "The way there won't take you back."
+   },
+   "map": [
+    "#..#####",
+    "...#####",
+    ".#.P####",
+    "..2.#C.#",
+    "S.2##...",
+    "....#P.L",
+    "..E.####",
+    "########"
+   ],
+   "sol": "221001010012123300323221122123",
+   "len": 30,
+   "aha": 90,
+   "zone": 20,
+   "mecanicas": "portales + llave y candado + baldosa doble"
+  },
+  {
+   "id": "G5",
+   "name": "El atajo traidor",
+   "tip": "El camino corto casi nunca es el bueno.",
+   "en": {
+    "name": "The Treacherous Shortcut",
+    "tip": "The short way is almost never the right one."
+   },
+   "map": [
+    ".....###",
+    "..#..S##",
+    "..#...##",
+    "...P...#",
+    "#..#P..#",
+    "#..#.###",
+    "###..###",
+    "###...E#"
+   ],
+   "sol": "232112332230030103011112322232111",
+   "len": 33,
+   "aha": 90,
+   "zone": 20,
+   "mecanicas": "portales + huecos"
+  },
+  {
+   "id": "G6",
+   "name": "Llave de paso",
+   "tip": "Un portal te lleva; la compuerta te devuelve.",
+   "en": {
+    "name": "Gate Pass",
+    "tip": "A portal takes you; the gate brings you back."
+   },
+   "map": [
+    "#####..#",
+    "##G.#..#",
+    "..P.#.G.",
+    "....#.o.",
+    "#..S#...",
+    "#####P..",
+    "#####...",
+    "#####E##"
+   ],
+   "sol": "330301121003010300322222100322",
+   "len": 30,
+   "aha": 90,
+   "zone": 20,
+   "mecanicas": "portales + interruptor y compuerta"
+  },
+  {
+   "id": "G7",
+   "name": "Escalera de caracol",
+   "tip": "Las flechas mandan y los portales saltan los anillos.",
+   "en": {
+    "name": "Spiral Stairs",
+    "tip": "Arrows rule and portals skip the rings."
+   },
+   "map": [
+    ".>..#..",
+    "^....^E",
+    "^.P...#",
+    "^#....#",
+    "^##.P.#",
+    "....S##",
+    "#..####"
+   ],
+   "sol": "03210321032323030000011121210012",
+   "len": 32,
+   "aha": 80,
+   "zone": 20,
+   "mecanicas": "portales + flechas"
+  }
+ ]
+}

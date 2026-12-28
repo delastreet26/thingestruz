@@ -133,3 +133,8 @@ Fecha provisional de lanzamiento 18-ene-2027; el desbloqueo diario queda APAGADO
 ## Zona nueva «LAS PUERTAS» (28-dic-2026)
 - La torre tiene ahora **207 plantas**: las plantas -200 a -207 son los 8 niveles nuevos de portales (`nuevos/portales.json`, orden N7, N4, N2, N6, N8, N3, N1, N5). Usan un bioma copiado de «EL LABERINTO» (`BIOMES[20]`, `BG_FX`, `BG_LIGHTS[20]`, `bg/z20.webp`, `ZONE_SONGS`). La planta -200 (índice 199) cae todavía en la zona de La Linterna y cuenta como jefe de planta múltiplo de 10 (da gema de maestría); la zona 20 empieza en la -201.
 - Para añadir más plantas: añadir al final de `LEVELS`, regenerar `SOLS`, añadir nombre y consejo a `lang/src/en_ui.py`, `python3 lang/src/build.py en` y las pruebas de siempre.
+
+## Niveles grandes de portales (28-dic-2026)
+- Ideas en `nuevos/ideas-portales-grandes.md`; 7 de las 10 construidas en `nuevos/portales-grandes.json` (ids `G1`–`G7`, tableros 7×7 y 8×8; aún no están en la torre). Se ven en 🧪 Variantes → «Ver SOLO los niveles nuevos».
+- Herramienta nueva `tools/bigwalk.js` (`CFG=reloj node bigwalk.js 300`, configuraciones en `bigwalk.json`): diseño **constructivo**. Primero inventa un recorrido que pisa todo (con saltos por portal, baldosas dobles, llave/candado, interruptor/compuerta o flechas) y luego dibuja el mapa a su alrededor; después exige solución única, ninguna pieza decorativa y azar < 1 %. Con mapas grandes es mucho más eficaz que rellenar al azar (`bigdesign.js`), que casi nunca encuentra nada.
+- No salieron: «Cada baldosa dos veces» (con tantas dobles no hay solución única), «La tubería con fuego» y «Puente a distancia» (bloques de hielo: no hay método constructivo todavía). Para los bloques habría que simular el deslizamiento al construir el recorrido.
