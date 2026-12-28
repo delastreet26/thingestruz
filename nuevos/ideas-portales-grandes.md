@@ -1,0 +1,17 @@
+# 10 ideas de portales en mapas grandes (28-dic-2026)
+
+Tableros de 8×8 a 9×9 para tener espacio. Primero la idea, luego el diseño, luego las pruebas (solución única, ninguna pieza decorativa, azar bajo, jugado de principio a fin).
+Recordatorio: al pisar un portal sales por su gemelo y avanzas un paso más en la misma dirección. Letras: `P`/`Q` portales · `#` hueco · `X` pilar · `2` doble · `=` hielo · `C`/`L` llave y candado · `o`/`G` interruptor y compuerta · `I` bloque · `F` fuego · `~` agua · `^>v<` flechas.
+
+1. **El reloj de arena** (portales + baldosa doble). Dos salas, arriba y abajo, unidas solo por un cuello de dos portales en diagonal. Se baja por uno y se sube por el otro, y cada sala deja baldosas dobles junto a su portal, así que hay que cruzar varias veces en el orden justo. *Ajá:* el cuello es de ida por un portal y de vuelta por el otro.
+2. **Cuatro estaciones** (portales + hueco). Cuatro salas en las esquinas separadas por una cruz de huecos; los dos colores de portal las unen en diagonal. Hay que visitar las cuatro en el orden que dejan los portales. *Ajá:* el recorrido es un ciclo y la salida solo está en la última sala.
+3. **Tobogán** (portales + hielo). Pasillos de hielo largos encadenados por portales: resbalas, entras en un portal y sales ya en otro pasillo. *Ajá:* cada deslizamiento decide el pasillo siguiente.
+4. **La llave viajera** (portales + llave y candado + hueco). La llave está en una sala, el candado en otra y el camino de una a otra pasa por un portal que solo se puede usar tras coger la llave. *Ajá:* el recorrido de ida no sirve para la vuelta.
+5. **Cada baldosa dos veces** (portales + baldosa doble). Una sala llena de baldosas dobles: hay que pisar todo dos veces, y los portales sirven de atajos que cuentan como un paso. *Ajá:* ahorrar un paso con el portal rompe el orden de la segunda pasada.
+6. **El atajo traidor** (portales + pilares). Un laberinto de pilares con portales que parecen atajos hacia la salida, pero saltarse un tramo deja baldosas sin pisar. *Ajá:* el atajo más tentador es el camino equivocado.
+7. **Llave de paso** (portales + interruptor y compuerta). Una compuerta separa dos zonas y el interruptor está al otro lado; un portal lleva hasta el interruptor y, al abrirse la compuerta, se vuelve andando. *Ajá:* el portal es solo para ir; para volver hay que abrir la compuerta.
+8. **Puente a distancia** (portales + bloque de hielo + agua). Hay que empujar un bloque de hielo a través de un portal hasta el agua de la otra sala, para tender el puente por el que luego pasas. *Ajá:* primero mandas el bloque, luego vas tú.
+9. **Escalera de caracol** (portales + flechas). Una espiral de flechas que solo se recorre en un sentido; los portales unen anillos distintos y actúan como escaleras. *Ajá:* las flechas ordenan el recorrido y los portales lo cortan en el punto justo.
+10. **La tubería con fuego** (portales + bloque de hielo + fuego). Un bloque debe atravesar dos portales seguidos para apagar un fuego que bloquea la salida, con baldosas dobles que obligan a rodear. *Ajá:* los portales tienen que quedar alineados para que el bloque salga recto.
+
+Cómo se prueba: `tools/bigdesign.js` fija el esqueleto (salas, huecos, portales) y rellena el resto al azar; exige solución única, longitud entre 24 y 42, el portal usado en la solución, ninguna pieza decorativa, azar < 1 % y nota de ajá ≥ 70. Los tableros grandes tienen muchos estados: si la búsqueda se pasa del límite, la idea se descarta o se hace más pequeña, y se apunta.
