@@ -190,6 +190,14 @@ D = {
 "Candado lejano":"Distant Lock","El candado y la llave nunca están donde esperas.":"The lock and the key are never where you expect.",
 "Llave y doble":"Key and Double","Dos pisadas, una llave y un portal.":"Two steps, one key and a portal.",
 "LAS PUERTAS":"THE GATES",
+"Tobogán de hielo":"Ice Slide","Resbalar también es elegir adónde vas.":"Sliding is also choosing where you go.",
+"El reloj de arena":"The Hourglass","Por un portal se baja; por el otro se sube.":"You go down through one portal and up through the other.",
+"Cuatro estaciones":"Four Stations","Cada sala te manda a la siguiente.":"Each room sends you to the next.",
+"La llave viajera":"The Travelling Key","La ida no sirve para la vuelta.":"The way there won't take you back.",
+"Llave de paso":"Gate Pass","Un portal te lleva; la compuerta te devuelve.":"A portal takes you; the gate brings you back.",
+"Escalera de caracol":"Spiral Stairs","Las flechas mandan y los portales saltan los anillos.":"Arrows rule and portals skip the rings.",
+"El atajo traidor":"The Treacherous Shortcut","El camino corto casi nunca es el bueno.":"The short way is almost never the right one.",
+"LOS SALONES":"THE HALLS",
 # ---- misc ----
 "Cargando…":"Loading…",
 }
