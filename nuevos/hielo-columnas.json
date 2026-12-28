@@ -1,0 +1,133 @@
+{
+ "nota": "Niveles de hielo y bloques contra columnas (28-dic-2026), con tools/bigdesign.js y tools/newlevel.js. Aún NO están en la torre. No salieron: cruce de dos bloques, parada técnica, esquina trampa y fuego tras la esquina.",
+ "niveles": [
+  {
+   "id": "H1",
+   "name": "Frenos de columna",
+   "tip": "Las columnas son los frenos: elige desde qué lado llegas.",
+   "en": {
+    "name": "Pillar Brakes",
+    "tip": "Pillars are the brakes: choose which side you arrive from."
+   },
+   "map": [
+    "S...=.",
+    ".==X.X",
+    "X====X",
+    ".=X=.=",
+    "=X.=.X",
+    "==...E"
+   ],
+   "sol": "212100133323210103211",
+   "len": 21,
+   "aha": 78,
+   "zone": 8,
+   "mecanicas": "hielo + pilares"
+  },
+  {
+   "id": "H2",
+   "name": "Billar de hielo",
+   "tip": "Un bloque parado contra una columna es un bloque aparcado.",
+   "en": {
+    "name": "Ice Billiards",
+    "tip": "A block stopped against a pillar is a parked block."
+   },
+   "map": [
+    ".F=X",
+    "=I.X",
+    "X..X",
+    "=..E",
+    "X..S",
+    "#.=="
+   ],
+   "sol": "323000030112221",
+   "len": 15,
+   "aha": 67,
+   "zone": 8,
+   "mecanicas": "bloque + fuego + pilares"
+  },
+  {
+   "id": "H3",
+   "name": "Pared de hielo",
+   "tip": "El primer bloque que muevas decide si podrás mover los demás.",
+   "en": {
+    "name": "Ice Wall",
+    "tip": "The first block you move decides if you can move the others."
+   },
+   "map": [
+    "S.XX..",
+    "IIII..",
+    "......",
+    "......",
+    "...XXE"
+   ],
+   "sol": "122322101012100012222",
+   "len": 21,
+   "aha": 79,
+   "zone": 8,
+   "mecanicas": "bloques + pilares"
+  },
+  {
+   "id": "H4",
+   "name": "Cinta helada",
+   "tip": "Cada frenazo te deja justo en la baldosa del siguiente.",
+   "en": {
+    "name": "Frozen Belt",
+    "tip": "Each stop leaves you right on the next tile."
+   },
+   "map": [
+    "S.=#==..",
+    "...====.",
+    ".=...=X=",
+    ".=.=X==E"
+   ],
+   "sol": "221003223110101122",
+   "len": 18,
+   "aha": 79,
+   "zone": 8,
+   "mecanicas": "hielo + pilares"
+  },
+  {
+   "id": "H5",
+   "name": "Zigzag con doble",
+   "tip": "Pasar dos veces por el mismo sitio con frenos distintos.",
+   "en": {
+    "name": "Zigzag with Doubles",
+    "tip": "Crossing the same place twice with different brakes."
+   },
+   "map": [
+    "S=..#.#",
+    "...222.",
+    "22.=XX=",
+    "=X==.X=",
+    "=.=XXXE"
+   ],
+   "sol": "22111213233010101213110212",
+   "len": 26,
+   "aha": 90,
+   "zone": 8,
+   "mecanicas": "hielo + pilares + baldosa doble"
+  },
+  {
+   "id": "H6",
+   "name": "Cofre de freno",
+   "tip": "La llave cuesta un frenazo concreto.",
+   "en": {
+    "name": "Chest Brake",
+    "tip": "The key costs one specific stop."
+   },
+   "map": [
+    "S=.=.=",
+    ".CX.=.",
+    ".=.XX=",
+    ".X=...",
+    "..=..L",
+    "E=.=.."
+   ],
+   "sol": "21011231222300323300123",
+   "len": 23,
+   "aha": 85,
+   "zone": 8,
+   "mecanicas": "hielo + llave y candado + pilares"
+  }
+ ]
+}
