@@ -8,7 +8,7 @@ while(Date.now()-t0<SEC*1000){ tries++;
   const alpha=SK.alpha; const map=SK.map.map(r=>[...r].map(c=>c==='?'?alpha[Math.random()*alpha.length|0]:c).join(''));const kk=map.join('/');if(seen.has(kk))continue;seen.add(kk);
   const def=Object.assign({name:'n'},SK.extra||{},{map});let L;try{L=parseLevel(def);}catch(e){continue;}if(L.start<0||L.exit<0)continue;parsed++;
   const ns=nshort(def,250000); if(ns===null){aborted++;continue;} if(!ns||ns.count!==1||ns.len<SK.min||ns.len>SK.max)continue; uniq++;
-  const inf=solveInfo(def,250000);if(!inf||!inf.path)continue; if(!evKinds(def,inf.path).has('portal'))continue;
+  const inf=solveInfo(def,250000);if(!inf||!inf.path)continue; if(!evKinds(def,inf.path).has(SK.need||'portal'))continue;
   const ins=insight(def);if(!ins||ins.decorative.some(c=>c!=='X')||ins.randomWin>1||ins.aha<(SK.aha||70))continue;
   out.push({map,len:ns.len,aha:ins.aha,effort:ins.effortRatio,azar:ins.randomWin,trampas:ins.trapSteps,sol:inf.path});
   out.sort((a,b)=>b.aha-a.aha||b.len-a.len);fs.writeFileSync('/tmp/big_'+process.env.SK+'.json',JSON.stringify(out.slice(0,6),null,1)); }
