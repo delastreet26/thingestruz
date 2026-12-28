@@ -1595,11 +1595,12 @@ setInterval(()=>{ if(!$('mapScreen').hidden) updateFoot(); const el=document.get
 const cv=$('cv'), ctx=cv.getContext('2d');
 let L=null, S=null, hist=[], cur=0, moves=0, undos=0, attempts=0, attemptsLevel=-1;
 let started=false, elapsed=0, lastT=0, playing=false, over=false;
+let tPlay=0; // active thinking time on this floor in ms (never shown while playing; it only feeds the ranking). Keeps running through restarts, stops in menus and when the app is in the background
 let anim=null, ghosts=[], iceAnim={}, fanAnim={}, crumbles=[], parts=[], flashes=[], queue=[], falling=null, shake=0, facing=2, revealed=new Set(), tipTimer=0;
 
 function startLevel(i){
   closeModal();
-  if(attemptsLevel!==i){attemptsLevel=i;attempts=0;} attempts++;
+  if(attemptsLevel!==i){attemptsLevel=i;attempts=0;tPlay=0;} attempts++;
   const def=i<0?TEST:LEVELS[i];
   cur=i; L=parseLevel(def); B=i<0?BIOMES[TEST_BIOME]:biomeOf(i);
   // on icy floors the normal tiles turn warm, so they don't blend in with the ice
@@ -1838,7 +1839,7 @@ function winLevel(){
   const stars=Math.min(hintsUsed?2:3,1+(s2?1:0)+(s3?1:0));
   const prev=doneOf(cur), first=!prev;
   const mgMax=masteryMax(cur), mgNow=!!(mgMax&&!hintsUsed&&moves<=mgMax), mgNew=mgNow&&!(prev&&prev.mg);
-  save.done[lvKey(cur)]={stars:Math.max(prev?prev.stars:0,stars),best:prev&&prev.best!=null?Math.min(prev.best,moves):moves,gems:Math.max(prev?prev.gems||0:0,S.gems),mg:(prev&&prev.mg)||mgNow?1:0};
+  save.done[lvKey(cur)]={stars:Math.max(prev?prev.stars:0,stars),best:prev&&prev.best!=null?Math.min(prev.best,moves):moves,gems:Math.max(prev?prev.gems||0:0,S.gems),mg:(prev&&prev.mg)||mgNow?1:0,t:(()=>{ const tn=Math.round(tPlay/1000); const old=prev&&prev.t; if(hintsUsed||tn<1) return old||0; return old?Math.min(old,tn):tn; })(),a:prev&&prev.a?prev.a:attempts};
   const d=today();
   if(save.lastWinDay!==d){save.streak=(save.lastWinDay===d-1?save.streak:0)+1;save.lastWinDay=d;}
   save.best=Math.max(save.best|0,save.streak|0);
@@ -2387,6 +2388,7 @@ window.addEventListener('resize',()=>{layout(); if(!$('mapScreen').hidden) drawP
 const ease=u=>u<0?0:u>1?1:1-Math.pow(1-u,3);
 function frame(t){
   const dt=lastT?Math.min(.1,(t-lastT)/1000):0; lastT=t;
+  if(started&&playing&&!over&&cur>=0&&!document.hidden) tPlay+=dt*1000;
   if(!$('gameScreen').hidden&&L) draw(t);
   requestAnimationFrame(frame);
 }
@@ -2952,7 +2954,7 @@ if(LANG!=='es'){ try{ const dn=new Intl.DisplayNames([LANG],{type:'region'}); CO
 const CC_OK=new Set(COUNTRIES.map(c=>c[0]));
 const flagOf=cc=>CC_OK.has(cc)?String.fromCodePoint(...[...cc].map(ch=>0x1F1E6+ch.charCodeAt(0)-65)):'🏳️';
 const cleanNick=v=>String(v||'').replace(/[^\p{L}\p{N} _.\-]/gu,'').replace(/\s+/g,' ').trim().slice(0,14);
-function myScore(){ let floor=0,stars=0; LEVELS.forEach((_,i)=>{ const d=doneOf(i); if(d){ floor=Math.max(floor,i+1); stars+=d.stars||0; } }); return {floor,stars}; }
+function myScore(){ let floor=0,stars=0,tt=0,nt=0; LEVELS.forEach((_,i)=>{ const d=doneOf(i); if(d){ floor=Math.max(floor,i+1); stars+=d.stars||0; if(d.t>0){ tt+=d.t; nt++; } } }); return {floor,stars,tt,nt}; }
 const NET={
   API_URL:'', TOP:50, CACHE_MS:60000,
   db:null, uid:null, cache:null, cacheAt:0, sending:false, inited:null,
@@ -2961,7 +2963,7 @@ const NET={
   online(){ return !!(this.API_URL||(this.db&&this.uid)); },
   pid(){ if(!save.pid){ save.pid=Math.random().toString(36).slice(2,12)+Date.now().toString(36); persist(); } return save.pid; },
   entry(){ const sc=myScore(), sk=save.skin||{};
-    return {nick:cleanNick(save.nick),cc:CC_OK.has(save.cc)?save.cc:'',floor:sc.floor,stars:sc.stars,pts:sc.floor*1000+sc.stars,
+    return {nick:cleanNick(save.nick),cc:CC_OK.has(save.cc)?save.cc:'',floor:sc.floor,stars:sc.stars,pts:sc.floor*1000+sc.stars,tt:sc.tt,nt:sc.nt,
       skin:{top:sk.top|0,mid:sk.mid|0,bot:sk.bot|0},t:Date.now()}; },
   async top(force){
     if(!force&&this.cache&&Date.now()-this.cacheAt<this.CACHE_MS) return this.cache;
@@ -3039,7 +3041,7 @@ const b64u={ enc:u8=>{ let s=''; for(let i=0;i<u8.length;i+=0x8000) s+=String.fr
 async function zip(u8,inflate){ if(typeof CompressionStream==='undefined') return null;
   const st=new Blob([u8]).stream().pipeThrough(inflate?new DecompressionStream('deflate-raw'):new CompressionStream('deflate-raw')); return new Uint8Array(await new Response(st).arrayBuffer()); }
 async function exportSave(){
-  const d={}; LEVELS.forEach((l,i)=>{ const x=doneOf(i); if(x) d[nameHash(l.name)]=[x.stars|0,x.gems|0,x.best==null?-1:x.best|0,x.mg?1:0]; });
+  const d={}; LEVELS.forEach((l,i)=>{ const x=doneOf(i); if(x) d[nameHash(l.name)]=[x.stars|0,x.gems|0,x.best==null?-1:x.best|0,x.mg?1:0,x.t|0,x.a|0]; });
   const o={v:1,d,st:save.streak|0,lw:save.lastWinDay,fd:save.firstDay,sk:save.skin||null,ss:save.skinSeen||[],sp:save.spent|0,bo:save.bought||[],nk:save.nick||'',cc:save.cc||'',best:save.best|0,seen:save.seen||[]};
   const raw=new TextEncoder().encode(JSON.stringify(o)); let z=null; try{ z=await zip(raw,false); }catch(e){}
   return z?'TZ2.'+b64u.enc(z):'TZ1.'+b64u.enc(raw); }
@@ -3049,7 +3051,7 @@ async function importSave(code){
   const o=JSON.parse(new TextDecoder().decode(u)); if(!o||o.v!==1||typeof o.d!=='object') throw new Error('fmt');
   let n=0; LEVELS.forEach((l,i)=>{ const x=o.d[nameHash(l.name)]; if(!Array.isArray(x)) return; const prev=doneOf(i);
     const stars=Math.max(prev?prev.stars:0,Math.min(3,Math.max(1,x[0]|0))), gems=Math.max(prev?prev.gems||0:0,Math.max(0,x[1]|0));
-    const best=[prev&&prev.best,x[2]>=0?x[2]|0:null].filter(v=>v!=null); save.done[lvKey(i)]={stars,best:best.length?Math.min(...best):null,gems,mg:(prev&&prev.mg)||(x[3]|0)?1:0}; n++; });
+    const best=[prev&&prev.best,x[2]>=0?x[2]|0:null].filter(v=>v!=null); const tt=[prev&&prev.t,x[4]>0?x[4]|0:null].filter(v=>v); save.done[lvKey(i)]={stars,best:best.length?Math.min(...best):null,gems,mg:(prev&&prev.mg)||(x[3]|0)?1:0,t:tt.length?Math.min(...tt):0,a:(prev&&prev.a)||(x[5]|0)}; n++; });
   if((o.st|0)>(save.streak|0)){ save.streak=o.st|0; save.lastWinDay=o.lw; }
   if(o.fd!=null&&o.fd<save.firstDay) save.firstDay=o.fd;
   if(o.sk&&typeof o.sk==='object') save.skin={top:o.sk.top|0,mid:o.sk.mid|0,bot:o.sk.bot|0};
