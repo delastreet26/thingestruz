@@ -2592,8 +2592,16 @@ function draw(t){
    ===================================================================== */
 let AC=null;
 function musicHere(){ if(!$('gameScreen').hidden){ if(L&&!over) MUS.start(BIOMES.indexOf(B.base||B),cur%10); } else if(!$('mapScreen').hidden||!$('editScreen').hidden) MUS.start(-1); }
-function audioInit(){ if(AC){ if(AC.state==='suspended') AC.resume(); return; } try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;} if(AC) musicHere(); }
-document.addEventListener('pointerdown',()=>audioInit(),{passive:true});
+// iOS only lets a page start audio from a real tap that ENDS (touchend / pointerup / click), and also pauses it ('interrupted') after a call or when the app goes to the background.
+// On iPhone the ringer switch silences Web Audio unless the audio session is declared as playback (Safari 16.4+).
+let audioUnlocked=false;
+function audioInit(){
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  if(AC){ if(AC.state!=='running'){ try{ AC.resume(); }catch(e){} } audioUnlock(); return; }
+  try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;}
+  if(AC){ try{ AC.onstatechange=()=>{ if(AC.state==='interrupted'||(AC.state==='suspended'&&!document.hidden&&audioUnlocked)){ try{ AC.resume(); }catch(e){} } }; }catch(e){} audioUnlock(); musicHere(); } }
+function audioUnlock(){ if(!AC) return; try{ const b=AC.createBuffer(1,1,22050), n=AC.createBufferSource(); n.buffer=b; n.connect(AC.destination); n.start(0); audioUnlocked=true; }catch(e){} }
+for(const ev of ['pointerdown','pointerup','touchend','click','keydown']) document.addEventListener(ev,()=>audioInit(),{passive:true,capture:true});
 function tone(f,dur,type='square',vol=.05,f2=null,delay=0){
   if(!AC||!save.sound) return;
   const t=AC.currentTime+delay, os=AC.createOscillator(), g=AC.createGain();
@@ -2830,7 +2838,7 @@ const MUS=(()=>{
   }
   return {start,stop,get on(){return on;},get song(){return zName;},SONGS};
 })();
-document.addEventListener('visibilitychange',()=>{ if(!AC) return; if(document.hidden) AC.suspend(); else AC.resume(); });
+document.addEventListener('visibilitychange',()=>{ if(!AC) return; if(document.hidden) AC.suspend(); else { try{ AC.resume(); }catch(e){} setTimeout(()=>{ if(AC&&AC.state!=='running'&&!document.hidden){ try{ AC.resume(); }catch(e){} } },300); } });
 
 function sfx(k){
   switch(k){
