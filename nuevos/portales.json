@@ -1,0 +1,175 @@
+{
+ "nota": "Niveles nuevos de portales con una mecánica extra (28-dic-2026). Aún NO están en el juego: se prueban desde 🧪 Variantes → «Nuevos niveles». Cada uno tiene solución única y todas sus piezas son necesarias (comprobado con tools/newlevel.js).",
+ "niveles": [
+  {
+   "id": "N1",
+   "name": "Candado lejano",
+   "tip": "El candado y la llave nunca están donde esperas.",
+   "en": {
+    "name": "Distant Lock",
+    "tip": "The lock and the key are never where you expect."
+   },
+   "map": [
+    "......",
+    "...L..",
+    "...S..",
+    "E..P.C",
+    "....#P"
+   ],
+   "sol": "32210301003230323032212230",
+   "len": 26,
+   "aha": 90,
+   "zone": 5,
+   "mecanicas": "portales + llave y candado"
+  },
+  {
+   "id": "N2",
+   "name": "Llave de ida y vuelta",
+   "tip": "Un portal te trae de vuelta justo a tiempo.",
+   "en": {
+    "name": "Round-Trip Key",
+    "tip": "A portal brings you back just in time."
+   },
+   "map": [
+    "....##",
+    ".....P",
+    "S..#E.",
+    "..C...",
+    "PL.#.."
+   ],
+   "sol": "22223033230010330111212",
+   "len": 23,
+   "aha": 83,
+   "zone": 5,
+   "mecanicas": "portales + llave y candado"
+  },
+  {
+   "id": "N3",
+   "name": "Puerta lejana",
+   "tip": "El interruptor queda lejos de lo que abre.",
+   "en": {
+    "name": "Remote Gate",
+    "tip": "The switch is far from what it opens."
+   },
+   "map": [
+    "..P...",
+    "ESG...",
+    "....G.",
+    ".##...",
+    "..P..o"
+   ],
+   "sol": "2322111122223000332122332",
+   "len": 25,
+   "aha": 89,
+   "zone": 5,
+   "mecanicas": "portales + interruptor y compuerta"
+  },
+  {
+   "id": "N4",
+   "name": "Compuerta dividida",
+   "tip": "Una compuerta, dos lados y un solo camino.",
+   "en": {
+    "name": "Split Gate",
+    "tip": "One gate, two sides and a single way."
+   },
+   "map": [
+    "....G",
+    ".P.SP",
+    ".....",
+    ".....",
+    ".oEG."
+   ],
+   "sol": "2103222210003322211233",
+   "len": 22,
+   "aha": 86,
+   "zone": 5,
+   "mecanicas": "portales + interruptor y compuerta"
+  },
+  {
+   "id": "N5",
+   "name": "Llave y doble",
+   "tip": "Dos pisadas, una llave y un portal.",
+   "en": {
+    "name": "Key and Double",
+    "tip": "Two steps, one key and a portal."
+   },
+   "map": [
+    "..2..",
+    ".#P.2",
+    "....E",
+    "PS.C.",
+    ".L...",
+    "....#"
+   ],
+   "sol": "111232303230013332211101022",
+   "len": 27,
+   "aha": 88,
+   "zone": 5,
+   "mecanicas": "portales + llave y candado + baldosa doble"
+  },
+  {
+   "id": "N6",
+   "name": "Interruptor doble",
+   "tip": "Abrir la compuerta cuesta una pisada de más.",
+   "en": {
+    "name": "Double Switch",
+    "tip": "Opening the gate costs one extra step."
+   },
+   "map": [
+    "....",
+    ".P.G",
+    "2.o.",
+    "..EP",
+    ".2S.",
+    "...."
+   ],
+   "sol": "30232111003222011100323",
+   "len": 23,
+   "aha": 90,
+   "zone": 5,
+   "mecanicas": "portales + interruptor y compuerta + baldosa doble"
+  },
+  {
+   "id": "N7",
+   "name": "Dos portales, una llave",
+   "tip": "Cada portal cambia de sitio lo que parece cerca.",
+   "en": {
+    "name": "Two Portals, One Key",
+    "tip": "Each portal moves what looks close."
+   },
+   "map": [
+    "....CP",
+    "P.....",
+    "EQSL..",
+    ".....Q"
+   ],
+   "sol": "3010012101123223330",
+   "len": 19,
+   "aha": 85,
+   "zone": 5,
+   "mecanicas": "portales + llave y candado"
+  },
+  {
+   "id": "N8",
+   "name": "Hilo de portales",
+   "tip": "Sigue el hilo: un portal lleva al siguiente.",
+   "en": {
+    "name": "Portal Thread",
+    "tip": "Follow the thread: one portal leads to the next."
+   },
+   "map": [
+    ".....",
+    ".#..L",
+    ".C.Q.",
+    "...SP",
+    "E....",
+    "..P.Q"
+   ],
+   "sol": "303230001121012230103230",
+   "len": 24,
+   "aha": 83,
+   "zone": 5,
+   "mecanicas": "portales + llave y candado"
+  }
+ ]
+}

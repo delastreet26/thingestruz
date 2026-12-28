@@ -3127,7 +3127,7 @@ const VAR={on:false,list:[],i:0,votes:{},cache:{}};
 try{ VAR.votes=JSON.parse(localStorage.getItem('thingestruz-var')||'{}'); }catch(e){}
 const varSave=()=>{ try{ localStorage.setItem('thingestruz-var',JSON.stringify(VAR.votes)); }catch(e){} };
 const varCount=()=>{ let k=0,d=0; for(const v of Object.values(VAR.votes)){ if(v>0) k++; else d++; } return {k,d}; };
-const varText=()=>{ const k=[],d=[]; Object.entries(VAR.votes).forEach(([id,v])=>(v>0?k:d).push(id)); const o=x=>x.sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b)); return '❤️ '+o(k).join(' ')+'\n✖ '+o(d).join(' '); };
+const varText=()=>{ const k=[],d=[]; Object.entries(VAR.votes).forEach(([id,v])=>(v>0?k:d).push(id)); const nk=x=>/^N/.test(x)?1e6+parseInt(x.slice(1)):parseInt(x), o=x=>x.sort((a,b)=>nk(a)-nk(b)||a.localeCompare(b)); return '❤️ '+o(k).join(' ')+'\n✖ '+o(d).join(' '); };
 async function varLoad(n){ if(VAR.cache[n]!==undefined) return VAR.cache[n];
   try{ const r=await fetch('variantes/planta-'+String(n).padStart(3,'0')+'.json',{cache:'no-store'}); VAR.cache[n]=r.ok?await r.json():null; }catch(e){ VAR.cache[n]=null; } return VAR.cache[n]; }
 (function(){ const st=document.createElement('style'); st.textContent='#varBar{position:fixed;top:6px;left:6px;right:6px;z-index:60;display:flex;gap:6px;align-items:center;background:rgba(11,15,42,.94);border:3px solid var(--line);border-radius:10px;padding:5px 8px;font-family:var(--pix);font-size:10px;color:#fff}#varBar[hidden]{display:none}#varBar span{flex:1;min-width:0;line-height:1.3}#varBar button{font-size:17px;padding:3px 9px;border-radius:7px;border:2px solid var(--line);background:var(--panel);color:#fff;cursor:pointer}#varBar button.k{background:#7a1f3a}#varBar button.x{background:#3a3f63}'; document.head.appendChild(st); })();
@@ -3143,7 +3143,7 @@ function varBarShow(){ let b=$('varBar'); if(!b){ b=document.createElement('div'
   $('varInfo').textContent=(VAR.i+1)+'/'+VAR.list.length+'  '+v.id+' · '+v.len+'p'+(vote?(vote>0?' ❤️':' ✖'):'')+'  ❤️'+c.k+' ✖'+c.d;
   b.hidden=false; }
 function varBarHide(){ const b=$('varBar'); if(b) b.hidden=true; }
-function varRestart(){ const v=VAR.list[VAR.i]; TEST=Object.assign({},LEVELS[v.n-1],{map:v.map,name:v.id,tip:'Variante '+v.id+' de «'+v.name+'»'}); TEST_BIOME=Math.min(BIOMES.length-1,Math.floor((v.n-1)/10)); startLevel(-1); $('badge').textContent=v.id; $('biomeLbl').textContent='VARIANTE · '+v.name; $('bMap').textContent='☰ Menú'; varBarShow(); }
+function varRestart(){ const v=VAR.list[VAR.i]; TEST=v.fresh?{name:v.name,tip:v.tip,map:v.map}:Object.assign({},LEVELS[v.n-1],{map:v.map,name:v.id,tip:'Variante '+v.id+' de «'+v.name+'»'}); TEST_BIOME=Math.min(BIOMES.length-1,v.fresh?v.zone:Math.floor((v.n-1)/10)); startLevel(-1); $('badge').textContent=v.id; $('biomeLbl').textContent=(v.fresh?'NUEVO · ':'VARIANTE · ')+v.name; $('bMap').textContent='☰ Menú'; varBarShow(); }
 function varNext(){ VAR.i++; if(VAR.i>=VAR.list.length){ VAR.on=false; varBarHide(); varMenu(true); return; } varRestart(); }
 function varWin(){ const v=VAR.list[VAR.i];
   modal('<h2>¡Resuelta!</h2><p class="sub">'+v.id+' · '+moves+' pasos (la mejor solución: '+v.len+')</p><div class="btnrow"><button type="button" class="primary" data-a="keep">❤️ Quedármela</button><button type="button" data-a="drop">✖ Descartar</button></div><div class="btnrow"><button type="button" data-a="retry">↻ Repetir</button><button type="button" data-a="skip">⏭ Sin votar</button></div>',
@@ -3157,10 +3157,12 @@ function openVar(){ const q=VAR.votes, c=varCount();
     '<p class="sub">Tipos: <label><input type="checkbox" id="vB" checked> b más difícil</label> <label><input type="checkbox" id="vC" checked> c giro</label> <label><input type="checkbox" id="vM" checked> m pieza nueva</label></p>'+
     '<label class="sub">Mejores por tipo y planta <input id="vK" type="number" min="1" max="12" value="2" style="width:50px;font:inherit;color:#fff;background:#120d24;border:3px solid var(--line);border-radius:8px;padding:4px"></label>'+
     '<p class="sub"><label><input type="checkbox" id="vNew" checked> Solo las que no he votado</label></p>'+
+    '<p class="sub"><label><input type="checkbox" id="vFresh"> Ver SOLO los niveles nuevos (portales…)</label></p>'+
     '<div class="btnrow"><button type="button" data-a="close">Cerrar</button><button type="button" class="primary" data-a="start">Empezar</button></div>',
     {close:()=>{},start:async()=>{ const g=id=>document.getElementById(id); const from=Math.max(1,+g('vFrom').value||1), to=Math.min(199,+g('vTo').value||30), per=Math.max(1,Math.min(12,+g("vK").value||2));
       const kinds=['b','c','m'].filter(k=>g('v'+k.toUpperCase()).checked), onlyNew=g('vNew').checked; toast('Cargando variantes…');
-      const list=[]; for(let n=from;n<=to;n++){ const d=await varLoad(n); if(!d) continue; for(const k of kinds) (d[k]||[]).slice(0,per).forEach((v,j)=>{ const id=n+k+(j+1); if(v.bad||(onlyNew&&VAR.votes[id]!=null)) return; list.push({id,n,k,name:d.name,map:v.map,sol:v.sol,len:v.len}); }); }
+      const list=[]; if(g('vFresh').checked){ try{ const r=await fetch('nuevos/portales.json',{cache:'no-store'}); const j=await r.json(); j.niveles.forEach(v=>{ if(onlyNew&&VAR.votes[v.id]!=null) return; list.push({id:v.id,n:0,fresh:true,zone:v.zone||0,name:v.name,tip:v.tip,map:v.map,sol:v.sol,len:v.len}); }); }catch(e){ toast('No pude cargar los niveles nuevos'); return; } }
+      else for(let n=from;n<=to;n++){ const d=await varLoad(n); if(!d) continue; for(const k of kinds) (d[k]||[]).slice(0,per).forEach((v,j)=>{ const id=n+k+(j+1); if(v.bad||(onlyNew&&VAR.votes[id]!=null)) return; list.push({id,n,k,name:d.name,map:v.map,sol:v.sol,len:v.len}); }); }
       if(!list.length){ toast('No hay variantes con esos filtros (o ya las has votado todas)'); return; }
       VAR.list=list; VAR.i=0; VAR.on=true; varRestart(); }}); }
 $('bVar').onclick=openVar;

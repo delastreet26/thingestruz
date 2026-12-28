@@ -125,3 +125,7 @@ Fecha provisional de lanzamiento 18-ene-2027; el desbloqueo diario queda APAGADO
 - El campo `sol` de las variantes son dígitos (0=arriba,1=derecha,2=abajo,3=izquierda), no letras.
 - Acceso dentro de la app instalada (donde no se puede escribir un enlace): 5 toques al logo abren «🔑 Código de acceso»; con el secreto correcto se guarda y recarga. Sin el secreto no hace nada.
 - Revisión de variantes en curso: ver `variantes/PROGRESO.md` (estado) y `variantes/votos.json` (votos ya pasados al repositorio; el dueño los pega desde «Copiar mis votos»).
+
+## Niveles nuevos desde cero (28-dic-2026)
+- `tools/newlevel.js` (`TYPE=key|gate|keydouble|gatedouble|twokeys|ice node newlevel.js 280`): coloca piezas fijas al azar en tableros 4–6 y rellena; exige solución única, ninguna pieza decorativa, que el portal se use, azar < 1 % y nota de ajá ≥ 70. Salida en `/tmp/newlevel_<tipo>.json`.
+- `nuevos/portales.json`: 8 niveles de portales con una mecánica extra (llave/candado, interruptor/compuerta, baldosa doble). Aún NO están en el juego; se ven en 🧪 Variantes → «Ver SOLO los niveles nuevos». Ids `N1`…`N8` (votos igual que las variantes). Cada uno trae nombre/consejo en español e inglés (`en`).
