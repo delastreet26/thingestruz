@@ -206,6 +206,7 @@ D = {
 "¡GLUB! ¡THINGESTRUZ!":"GLUB! THINGESTRUZ!","¡THINGESTRU-GLUB-GLUB!":"THINGESTRU-GLUB-GLUB!","Thingestruuu… ¡glub!":"Thingestruuu… glub!","¡CHOF! ¡THINGESTRUZ-BLUB!":"SPLASH! THINGESTRUZ-BLUB!","Thingestruz… blub blub blub…":"Thingestruz… blub blub blub…",
 "Pared de hielo":"Ice Wall","El primer bloque que muevas decide si podrás mover los demás.":"The first block you move decides whether you can move the others.",
 "Desvío":"Detour","Para abrir el paso hay que ir a un sitio al que no volverás.":"To open the way you have to go somewhere you won't come back from.",
+"Pared de hielo II":"Ice Wall II",
 # ---- misc ----
 "Cargando…":"Loading…",
 }
