@@ -28,9 +28,14 @@ function draw(g){ const m=Array.from({length:H},()=>Array(W).fill('#'));
   if(feat.gate){ const i=1+rint(path.length>>1); const a=path[i]; if(use[a]>=2)return null; m[a/W|0][a%W]='o'; const gs=feat.gate; for(let k=0;k<gs;k++){const j=i+3+rint(path.length-i-3>0?path.length-i-3:1); if(j>=path.length)return null; const b=path[j]; if(use[b]>=2||m[b/W|0][b%W]!=='.')continue; m[b/W|0][b%W]='G';} }
   if(feat.arrows){ const cand=[]; for(let i=1;i<path.length-1;i++){ if(via[i]>=0||via[i+1]>=0) continue; const c=path[i],p=path[i-1],q=path[i+1]; const dx1=(c%W)-(p%W),dy1=(c/W|0)-(p/W|0),dx2=(q%W)-(c%W),dy2=(q/W|0)-(c/W|0); if(dx1===dx2&&dy1===dy2&&use[c]===1&&m[c/W|0][c%W]==='.'){const d=DX.findIndex((v,k)=>v===dx1&&DY[k]===dy1);cand.push([c,d]);} } shuffle(cand); cand.slice(0,feat.arrows).forEach(([c,d])=>{m[c/W|0][c%W]=ARR[d];}); }
   return m.map(r=>r.join('')); }
+const {shortest}=require('./insight.js'); const shortestP=d=>{const p=shortest(d);return p?p.join(''):null;};
 const out=[];const t0=Date.now();let tries=0,walks=0,uniq=0;const seen=new Set();
-while(Date.now()-t0<SEC*1000){ tries++; const g=walk(); if(!g) continue; walks++; const map=draw(g); if(!map) continue; const kk=map.join('/'); if(seen.has(kk)) continue; seen.add(kk);
-  const def=Object.assign({name:'n'},{map}); let L; try{L=parseLevel(def);}catch(e){continue;}
+while(Date.now()-t0<SEC*1000){ tries++; const g=walk(); if(!g) continue; walks++; let map=draw(g); if(!map) continue; const kk=map.join('/'); if(seen.has(kk)) continue; seen.add(kk);
+  let def=Object.assign({name:'n'},{map}); let L; try{L=parseLevel(def);}catch(e){continue;}
+  if(CF.prune){ // quita las flechas que no cambian nada (misma solución única sin ellas) y exige que queden al menos minArrows
+    const base=shortestP(def); if(!base) continue; let cur=map.map(r=>r.split(''));
+    cur.forEach((r,y)=>r.forEach((c,x)=>{ if('^>v<'.includes(c)){ const t=cur.map(q=>q.slice()); t[y][x]='.'; const d2={name:'n',map:t.map(q=>q.join(''))}; try{ const q=nshort(d2,200000); if(q&&q.count===1){ const p2=shortestP(d2); if(p2&&p2===base) cur=t; } }catch(e){} } }));
+    const m2=cur.map(r=>r.join('')); if(m2.join('').split('').filter(c=>'^>v<'.includes(c)).length<(CF.minArrows||3)) continue; def=Object.assign({name:'n'},{map:m2}); map=m2; }
   const ns=nshort(def,250000); if(!ns||ns.count!==1||ns.len<(CF.min||20)||ns.len>(CF.max||44)) continue; uniq++;
   const inf=solveInfo(def,250000); if(!inf||!inf.path) continue; if(CF.portalUsed!==false&&!evKinds(def,inf.path).has('portal')) continue;
   const ins=insight(def); if(!ins||ins.decorative.length||ins.randomWin>1||ins.aha<(CF.aha||70)) continue;

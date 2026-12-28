@@ -146,23 +146,23 @@
   {
    "id": "G7",
    "name": "Escalera de caracol",
-   "tip": "Las flechas mandan y los portales saltan los anillos.",
+   "tip": "Cada flecha cierra un camino falso.",
    "en": {
     "name": "Spiral Stairs",
-    "tip": "Arrows rule and portals skip the rings."
+    "tip": "Each arrow closes a false way."
    },
    "map": [
-    ".>..#..",
-    "^....^E",
-    "^.P...#",
-    "^#....#",
-    "^##.P.#",
-    "....S##",
-    "#..####"
+    "#######",
+    "##....E",
+    "#.P.^..",
+    "#.....^",
+    "#...P..",
+    "#.v..v.",
+    "#..S#.."
    ],
-   "sol": "03210321032323030000011121210012",
-   "len": 32,
-   "aha": 80,
+   "sol": "0101230322230000122100003230011",
+   "len": 31,
+   "aha": 90,
    "zone": 20,
    "mecanicas": "portales + flechas"
   }

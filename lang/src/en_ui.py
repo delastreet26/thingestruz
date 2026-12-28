@@ -198,6 +198,7 @@ D = {
 "Escalera de caracol":"Spiral Stairs","Las flechas mandan y los portales saltan los anillos.":"Arrows rule and portals skip the rings.",
 "El atajo traidor":"The Treacherous Shortcut","El camino corto casi nunca es el bueno.":"The short way is almost never the right one.",
 "LOS SALONES":"THE HALLS",
+"Cada flecha cierra un camino falso.":"Each arrow closes a false way.",
 # ---- misc ----
 "Cargando…":"Loading…",
 }

@@ -386,6 +386,7 @@ window.TZ_PACK={d:{
 "El atajo traidor": "The Treacherous Shortcut",
 "El camino corto casi nunca es el bueno.": "The short way is almost never the right one.",
 "LOS SALONES": "THE HALLS",
+"Cada flecha cierra un camino falso.": "Each arrow closes a false way.",
 "Cargando…": "Loading…",
 "Primer paso": "First Step",
 "Desliza el dedo por cualquier parte de la pantalla: el muñeco irá hacia allí. Pisa todas las baldosas y baja.": "Swipe anywhere on the screen and your character goes that way. Step on every tile and go down.",

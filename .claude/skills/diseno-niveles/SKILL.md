@@ -63,3 +63,4 @@ Primera tanda: 11–27 pasos. Zonas medias: 20–30. Jefes de zona: 30–40. Un 
 - `node insight.js A B`: pasos, bifurcaciones, trampas, retrocesos, «esfuerzo intuitivo» (cuánto tantea un jugador que sigue su intuición), azar, piezas decorativas y una nota «ajá» 0–90. Es un indicio, no un veredicto.
 - `node variants.js N [seg]` guarda en `variantes/planta-NNN.json` candidatas **b** (más difícil, mismas piezas), **c** (otra entrada/salida) y **m** (una pieza nueva: doble, hielo o pilar). Aún no están conectadas al juego. `sh run_variants.sh` las genera para las 199.
 - Agente revisor: `.claude/agents/revisor-niveles.md`.
+- `node minarrows.js A [B] [--fix]`: flechas redundantes (quita cada flecha y mira si la solución única es la misma). Una flecha que no cierra ningún camino falso se quita; `bigwalk.js` con `prune:true,minArrows:N` ya genera niveles con flechas imprescindibles. Aviso del dueño (28-dic): «muchas flechas no sirven pues solo hay un camino».
