@@ -11,3 +11,6 @@ Los votos (❤️ me la quedo / ✖ descartar) se guardan en el móvil del dueñ
 1. Abrir el juego como dueño → 🧪 Variantes → «Solo las que no he votado» (marcado) → Empezar. Sigue por donde lo dejó.
 2. Al terminar una tanda, ☰ → 📋 Copiar mis votos y pegarlo en el chat.
 3. Con los ❤️: elegir las que pasan a ser plantas bonus (nombre, consejo, traducción) y guardarlas en `variantes/elegidas.json`.
+
+## Ronda 2 (28-dic-2026)
+Se generaron 1.650 variantes nuevas (campo `r:2`, añadidas al final de cada lista; 76 ocultas por gemas). El probador admite hasta 12 mejores por tipo y planta. Las antiguas y sus votos no cambian de número.

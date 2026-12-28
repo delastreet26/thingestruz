@@ -3155,10 +3155,10 @@ function openVar(){ const q=VAR.votes, c=varCount();
   modal('<h2>🧪 Probar variantes</h2><p class="sub">Elige qué plantas quieres ver. ❤️ '+c.k+' · ✖ '+c.d+' ya votadas.</p>'+
     '<label class="sub">Desde la planta <input id="vFrom" type="number" min="1" max="199" value="1" style="width:64px;font:inherit;color:#fff;background:#120d24;border:3px solid var(--line);border-radius:8px;padding:4px"> hasta <input id="vTo" type="number" min="1" max="199" value="30" style="width:64px;font:inherit;color:#fff;background:#120d24;border:3px solid var(--line);border-radius:8px;padding:4px"></label>'+
     '<p class="sub">Tipos: <label><input type="checkbox" id="vB" checked> b más difícil</label> <label><input type="checkbox" id="vC" checked> c giro</label> <label><input type="checkbox" id="vM" checked> m pieza nueva</label></p>'+
-    '<label class="sub">Mejores por tipo y planta <input id="vK" type="number" min="1" max="6" value="2" style="width:50px;font:inherit;color:#fff;background:#120d24;border:3px solid var(--line);border-radius:8px;padding:4px"></label>'+
+    '<label class="sub">Mejores por tipo y planta <input id="vK" type="number" min="1" max="12" value="2" style="width:50px;font:inherit;color:#fff;background:#120d24;border:3px solid var(--line);border-radius:8px;padding:4px"></label>'+
     '<p class="sub"><label><input type="checkbox" id="vNew" checked> Solo las que no he votado</label></p>'+
     '<div class="btnrow"><button type="button" data-a="close">Cerrar</button><button type="button" class="primary" data-a="start">Empezar</button></div>',
-    {close:()=>{},start:async()=>{ const g=id=>document.getElementById(id); const from=Math.max(1,+g('vFrom').value||1), to=Math.min(199,+g('vTo').value||30), per=Math.max(1,Math.min(6,+g('vK').value||2));
+    {close:()=>{},start:async()=>{ const g=id=>document.getElementById(id); const from=Math.max(1,+g('vFrom').value||1), to=Math.min(199,+g('vTo').value||30), per=Math.max(1,Math.min(12,+g("vK").value||2));
       const kinds=['b','c','m'].filter(k=>g('v'+k.toUpperCase()).checked), onlyNew=g('vNew').checked; toast('Cargando variantes…');
       const list=[]; for(let n=from;n<=to;n++){ const d=await varLoad(n); if(!d) continue; for(const k of kinds) (d[k]||[]).slice(0,per).forEach((v,j)=>{ const id=n+k+(j+1); if(v.bad||(onlyNew&&VAR.votes[id]!=null)) return; list.push({id,n,k,name:d.name,map:v.map,sol:v.sol,len:v.len}); }); }
       if(!list.length){ toast('No hay variantes con esos filtros (o ya las has votado todas)'); return; }
