@@ -1,0 +1,63 @@
+{
+ "nota": "Niveles de bosque (talar árboles) en espera (29-dic-2026): fuera de la torre hasta tener ideas para una zona entera. Zona 24 «EL BOSQUE» ya preparada en el código.",
+ "niveles": [
+  {
+   "id": "F1",
+   "name": "Primer árbol",
+   "tip": "Camina contra el árbol: cae hacia el agua y te hace un puente.",
+   "en": {
+    "name": "First Tree",
+    "tip": "Walk into the tree: it falls toward the water and makes you a bridge."
+   },
+   "map": [
+    "S.t~.E"
+   ],
+   "sol": "111111",
+   "len": 6,
+   "aha": 60,
+   "zone": 24,
+   "mecanicas": "talar árboles"
+  },
+  {
+   "id": "F2",
+   "name": "Un lado u otro",
+   "tip": "El árbol cae al lado contrario del que lo empujas: según desde dónde lo tales, el puente va a un sitio u otro.",
+   "en": {
+    "name": "One Side or the Other",
+    "tip": "The tree falls away from you: depending on where you fell it from, the bridge goes to one place or another."
+   },
+   "map": [
+    "E...",
+    ".t~.",
+    ".~..",
+    ".S.."
+   ],
+   "sol": "300111221000333",
+   "len": 15,
+   "aha": 60,
+   "zone": 24,
+   "mecanicas": "talar árboles"
+  },
+  {
+   "id": "F3",
+   "name": "Dos árboles",
+   "tip": "Cada árbol se tala una sola vez: piensa desde qué lado.",
+   "en": {
+    "name": "Two Trees",
+    "tip": "Each tree is felled only once: think about which side."
+   },
+   "map": [
+    "#~...",
+    "..~t.",
+    ".E#..",
+    "..~tS",
+    "~...#"
+   ],
+   "sol": "30030332122233030012",
+   "len": 20,
+   "aha": 60,
+   "zone": 24,
+   "mecanicas": "talar árboles"
+  }
+ ]
+}

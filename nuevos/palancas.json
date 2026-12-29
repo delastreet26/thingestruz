@@ -3,10 +3,10 @@
  "niveles": [
   {
    "id": "P1",
-   "name": "Interruptor doble",
+   "name": "Dos palancas, un rayo",
    "tip": "Dos palancas, un solo rayo: la segunda deshace lo que hace la primera.",
    "en": {
-    "name": "Double Switch",
+    "name": "Two Levers, One Beam",
     "tip": "Two levers, one beam: the second undoes what the first does."
    },
    "map": [
@@ -93,5 +93,6 @@
    "zone": 16,
    "mecanicas": "palancas numeradas + rayo"
   }
- ]
+ ],
+ "en_la_torre": true
 }

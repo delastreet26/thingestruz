@@ -63,5 +63,6 @@
    "zone": 15,
    "mecanicas": "vagoneta + botón de color"
   }
- ]
+ ],
+ "en_la_torre": true
 }
