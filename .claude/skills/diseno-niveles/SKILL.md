@@ -67,4 +67,4 @@ Primera tanda: 11–27 pasos. Zonas medias: 20–30. Jefes de zona: 30–40. Un 
 - `node review.js nivel.json`: revisión completa de un nivel editado a mano (solución única, gemas, piezas que sobran). Las gemas obligatorias se permiten en algunos casos (decisión del dueño, 28-dic-2026): avisar de ellas, pero no quitarlas por sistema.
 
 ## Forma del tablero (regla del dueño)
-Niveles nuevos pensados para el móvil en vertical: máximo 6-7 columnas y crecer hacia abajo (hasta 8-9 filas); evitar apaisados (más de 7 columnas). Dos pisos de 5×3 o 5×4 son ideales; tres pisos solo si son muy bajos. Un nivel más ancho que alto es un defecto a señalar.
+Sin límite duro: el motor ajusta el tablero a la pantalla del móvil (ancho y alto). Preferir niveles verticales (más filas que columnas, 5-8 columnas) porque llenan mejor la pantalla; dos pisos apilados también. Vigilar que la casilla no baje de ~30 px (≈ 10×10 u 8×16). Un nivel apaisado se ve más pequeño: señalarlo como defecto menor.
