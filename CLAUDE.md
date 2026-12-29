@@ -180,3 +180,9 @@ Fecha provisional de lanzamiento 18-ene-2027; el desbloqueo diario queda APAGADO
 - Se probó antes un tronco rodante de 2 casillas (empujar de lado, como un tubo): era un bloque de hielo que no resbala, sin idea nueva; se descartó. El dueño pidió probar la tala.
 - Zona 22 (plantas -221…): paleta de bosque (hierba verde, agua azul); fondo y música aún copias de la zona 11.
 - Generador: `tools/logwalk.js` (W, H, NL = árboles, NW = casillas de agua, PV = prob. de hueco; exige que la solución tale todos los árboles y cruce un puente). -221 «Primer árbol» es la prueba (20 pasos, solución única).
+
+## Forma de los niveles nuevos (regla del dueño, 29-dic-2026)
+- Se juega en móvil en vertical: el área de juego mide ~325×417 px, casi cuadrada. El tamaño de la casilla lo manda la dimensión que más aprieta (`layout()`): 5×5 ≈ 53 px, 4×7 ≈ 48, 6×5/6×6/6×8 ≈ 43, 7×8 ≈ 37, 9×5 y 9×9 ≈ 32, 10×10 ≈ 27.
+- **Niveles nuevos: máximo 6-7 columnas y crecer hacia abajo (hasta 8-9 filas).** Evitar apaisados (más de 7 columnas): se ven pequeños. Hoy hay 96 niveles más anchos que altos y 9 de 9×5; pueden rotarse más adelante, pero rotar cambia ventiladores/rayos/flechas: rehacer solo con revisión y `fullplay.js`.
+- **Varios pisos son ideales en vertical:** dos pisos de 5×3 o 5×4 (5×7 o 5×9) dan casillas de 40-48 px. Tres pisos ya son demasiado altos (5×11 ≈ 30 px) salvo pisos de 2-3 filas.
+- Al configurar generadores (`bigdesign.js`, `liftwalk.js`, `twofloor.js`, `logwalk.js`, `newlevel.js`…) usar anchos de 4-6 y más filas que columnas. Los niveles de ascensores y de escotillas ya cumplen; «Rascacielos» (3 pisos) conviene bajarlo a dos.

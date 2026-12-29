@@ -65,3 +65,6 @@ Primera tanda: 11–27 pasos. Zonas medias: 20–30. Jefes de zona: 30–40. Un 
 - Agente revisor: `.claude/agents/revisor-niveles.md`.
 - `node minarrows.js A [B] [--fix]`: flechas redundantes (quita cada flecha y mira si la solución única es la misma). Una flecha que no cierra ningún camino falso se quita; `bigwalk.js` con `prune:true,minArrows:N` ya genera niveles con flechas imprescindibles. Aviso del dueño (28-dic): «muchas flechas no sirven pues solo hay un camino».
 - `node review.js nivel.json`: revisión completa de un nivel editado a mano (solución única, gemas, piezas que sobran). Las gemas obligatorias se permiten en algunos casos (decisión del dueño, 28-dic-2026): avisar de ellas, pero no quitarlas por sistema.
+
+## Forma del tablero (regla del dueño)
+Niveles nuevos pensados para el móvil en vertical: máximo 6-7 columnas y crecer hacia abajo (hasta 8-9 filas); evitar apaisados (más de 7 columnas). Dos pisos de 5×3 o 5×4 son ideales; tres pisos solo si son muy bajos. Un nivel más ancho que alto es un defecto a señalar.

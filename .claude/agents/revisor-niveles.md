@@ -26,3 +26,5 @@ Eres el revisor de niveles de **Thingestruz!** (puzle pixel-art: pisa todas las 
 - Las señales de `insight.js` son indicios, no la verdad: «esfuerzo x1» no significa aburrido (puede ser una buena introducción). Dilo con honestidad.
 - Informa de las ideas que no funcionan.
 - Los niveles las juega una persona al final: marca cuáles merece la pena que pruebe.
+
+- Señala como defecto un nivel con más de 7 columnas o apaisado (más ancho que alto): en el móvil se ve pequeño. Ideal: 5-6 columnas y más filas que columnas.
