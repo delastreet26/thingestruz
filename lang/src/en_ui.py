@@ -207,8 +207,8 @@ D = {
 "Pared de hielo":"Ice Wall","El primer bloque que muevas decide si podrás mover los demás.":"The first block you move decides whether you can move the others.",
 "Desvío":"Detour","Para abrir el paso hay que ir a un sitio al que no volverás.":"To open the way you have to go somewhere you won't come back from.",
 "Pared de hielo II":"Ice Wall II",
-"Árboles caídos":"Fallen trees","Camina contra el tronco para girarlo un cuarto de vuelta. Cuando su copa apunta al agua, el árbol cae, flota y ya puedes cruzar por encima. El sitio donde estaba queda como una baldosa más.":"Walk into the trunk to turn it a quarter turn. When its crown points at the water, the tree falls in, floats, and you can cross over it. The spot where it stood becomes one more tile.","EL BOSQUE":"THE FOREST",
-"Primer tronco":"First Log","Un árbol caído es un puente que aún no ha caído: mira hacia dónde cae.":"A fallen tree is a bridge that hasn't fallen yet: look where it falls.",
+"Troncos rodantes":"Rolling logs","Un tronco ocupa dos casillas. Empújalo de lado y rueda un paso, como un tubo; a lo largo no se mueve. Si rueda sobre dos casillas de agua, se queda flotando y ya puedes cruzar. Las casillas donde estaba hay que pisarlas igualmente.":"A log covers two tiles. Push it from the side and it rolls one step, like a tube; it won't budge lengthwise. If it rolls onto two water tiles it stays afloat and you can cross. The tiles it covered still have to be stepped on.","EL BOSQUE":"THE FOREST","Un tronco solo rueda de lado: empújalo desde un costado.":"A log only rolls sideways: push it from the side.","El tronco no puede rodar ahí: necesita dos casillas libres (o dos de agua).":"The log can't roll there: it needs two free tiles (or two water tiles).",
+"Primer tronco":"First Log","Un tronco rueda de lado como un tubo: empújalo hasta el agua y haz tu puente.":"A log rolls sideways like a tube: push it into the water and build your bridge.",
 # ---- misc ----
 "Cargando…":"Loading…",
 }
