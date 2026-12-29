@@ -1,0 +1,36 @@
+{
+ "nota": "Niveles con palancas numeradas (29-dic-2026). Aún NO están en la torre.",
+ "niveles": [
+  {
+   "id": "P1",
+   "name": "Interruptor doble",
+   "tip": "Dos palancas, un solo rayo: la segunda deshace lo que hace la primera.",
+   "en": {
+    "name": "Double Switch",
+    "tip": "Two levers, one beam: the second undoes what the first does."
+   },
+   "map": [
+    "..SKK",
+    "..Z..",
+    "..#..",
+    ".E#..",
+    ".....",
+    "....."
+   ],
+   "extra": {
+    "em": [
+     "Rx"
+    ],
+    "lever": [
+     "1",
+     "2"
+    ]
+   },
+   "sol": "1332123222111100003222330",
+   "len": 25,
+   "aha": 70,
+   "zone": 16,
+   "mecanicas": "dos palancas numeradas + rayo (interruptor conmutado)"
+  }
+ ]
+}

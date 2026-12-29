@@ -20,4 +20,4 @@ function analyze(map,cap=300000){
       fr=nx; if(seen.size>2e6) break; } }
   return {sols,solsAll,dead,states:memo.size,aborted,shortest,shortestAll,gems:L.gemsTotal};
 }
-module.exports={analyze,parseLevel,tryMove};
+module.exports={analyze,parseLevel,tryMove,winds,beams,grpOn,remaining};

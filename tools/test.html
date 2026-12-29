@@ -212,6 +212,9 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
 .edHead button{padding:8px 10px;font-size:13px}
 .edSize{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .edSize button{padding:4px 12px;font-size:16px;box-shadow:0 2px 0 var(--line)}
+.edEdge{flex-wrap:wrap;gap:2px}
+.edEdge span{display:inline-flex;gap:2px;align-items:center;margin:0 2px;font-size:14px}
+.edEdge button{padding:3px 7px;font-size:14px}
 .edSize b{font-family:var(--pix);font-size:11px;color:var(--fg);min-width:22px;text-align:center;font-weight:400}
 #edGrid{display:grid;gap:2px;margin:0 auto;touch-action:none;background:var(--line);border:3px solid var(--line);border-radius:8px}
 .edCell{position:relative;display:flex;align-items:center;justify-content:center;background:#d9c3a0;color:#2a1a00;font-size:20px;line-height:1;border-radius:3px;overflow:hidden}
@@ -310,6 +313,11 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
     <div class="edSize">Ancho <button type="button" data-s="w-">−</button><b id="edW">5</b><button type="button" data-s="w+">+</button>
       &nbsp; Alto <button type="button" data-s="h-">−</button><b id="edH">5</b><button type="button" data-s="h+">+</button>
       &nbsp; Pisos <button type="button" data-s="p-">−</button><b id="edP">1</b><button type="button" data-s="p+">+</button></div>
+    <div class="edSize edEdge" title="Añadir o quitar una fila o columna por ese lado">
+      <span>↑ <button type="button" data-e="T+">+</button><button type="button" data-e="T-">−</button></span>
+      <span>↓ <button type="button" data-e="B+">+</button><button type="button" data-e="B-">−</button></span>
+      <span>← <button type="button" data-e="L+">+</button><button type="button" data-e="L-">−</button></span>
+      <span>→ <button type="button" data-e="R+">+</button><button type="button" data-e="R-">−</button></span></div>
     <div class="edTools"><div class="edCats" id="edCats"></div><div class="edPal" id="edPal"></div><div class="edOpts" id="edOpts"></div></div>
     <div id="edGrid"></div>
     <div class="edMsg" id="edMsg">Elige una pieza y toca las casillas. Toca otra vez un rayo, ventilador o flecha para girarlo.</div>
@@ -658,7 +666,7 @@ const REQ=new Set([T.FLOOR,T.FIRE,T.LOCK,T.CHEST,T.SWITCH,T.GATE,T.ARROW]);
 const ARROWS={'^':0,'>':1,'v':2,'<':3};
 function parseLevel(def){
   const rows=def.map, H=rows.length, W=Math.max(...rows.map(r=>r.length));
-  const type=new Uint8Array(W*H), r=new Uint8Array(W*H), grp=new Uint8Array(W*H), adir=new Int8Array(W*H).fill(-1), ice=[], em=[], fn=[], pp=[], pq=[], jn=[], fg=[], lg=[];
+  const type=new Uint8Array(W*H), r=new Uint8Array(W*H), grp=new Uint8Array(W*H), adir=new Int8Array(W*H).fill(-1), ice=[], em=[], fn=[], pp=[], pq=[], jn=[], fg=[], lg=[], lvl=[];
   let start=-1, exit=-1, gemsTotal=0;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     const ch=rows[y][x]||'#', i=y*W+x;
@@ -678,7 +686,7 @@ function parseLevel(def){
       // raft: a little boat floating on the water. Step on it from the shore and every move over water takes it along;
       // step off onto land and it stays where it is. It is not a tile: it never needs stepping.
       case 'b': type[i]=T.RAFT; break;
-      case 'K': type[i]=T.LEVER; break;
+      case 'K': type[i]=T.LEVER; lvl.push(i); break;
       case 'Z': type[i]=T.EMIT; em.push(i); break;
       case '=': type[i]=T.ICEFLOOR; break;
       case 'V': type[i]=T.FAN; fn.push(i); break;
@@ -710,11 +718,12 @@ function parseLevel(def){
     }
   }
   // emitters: def.em lists "<dir><group>" for each Z in reading order (dir URDL, group 0/1 = lever side, 2 = always on)
-  const ems=em.map((i,k)=>{const c=(def.em||[])[k]||'R2';return {i,d:'URDL'.indexOf(c[0]),g:+c[1]};});
+  const lvbit={}; lvl.forEach((i,k)=>{ const q=+((def.lever||[])[k]||0); lvbit[i]=q>=1&&q<=4?1<<q:1; });
+  const ems=em.map((i,k)=>{const c=(def.em||[])[k]||'R2';return {i,d:'URDL'.indexOf(c[0]),g:/\d/.test(c[1])?+c[1]:c[1]};});
   // fans: def.fan lists "<dir><group>" for each V in reading order (group 0/1 = lever side, 2 = always, B = only while a beam hits it)
   // a third char '*' makes the fan turnable: walking into it turns it 90° clockwise (its heading lives in r[i])
   // a third char 'w' puts it on wheels: walking into it pushes it, and it slides like an ice block (wheeled fans don't turn)
-  const fans=fn.map((i,k)=>{const c=(def.fan||[])[k]||'R2';const f={i,d:'URDL'.indexOf(c[0]),g:c[1]==='B'?'B':+c[1],rot:c[2]==='*',wh:c[2]==='w'}; if(f.rot) r[i]=f.d; return f;});
+  const fans=fn.map((i,k)=>{const c=(def.fan||[])[k]||'R2';const f={i,d:'URDL'.indexOf(c[0]),g:/\d/.test(c[1])?+c[1]:c[1],rot:c[2]==='*',wh:c[2]==='w'}; if(f.rot) r[i]=f.d; return f;});
   // junctions: def.jn lists "<stem><branch A><branch B>" (URDL) for each J in reading order; the lever picks the branch
   const jspec={}; jn.forEach((i,k)=>{ const c=(def.jn||[])[k]||'LRD'; jspec[i]=[...c].map(ch=>'URDL'.indexOf(ch)); });
   // rail links: a rail joins its rail neighbours; a junction only its three arms
@@ -729,7 +738,7 @@ function parseLevel(def){
       // a lift shaft links a tile with the same tile of the floor below
       const j=(tops[f+1]+y)*W+x; if((type[i]===T.LIFT||type[i]===T.SHAFT)&&j<W*H&&(type[j]===T.LIFT||type[j]===T.SHAFT)&&lift[i]===undefined&&lift[j]===undefined){ lift[i]=j; lift[j]=i; } } }
   const bst={}; for(let i=0;i<W*H;i++) if(type[i]===T.BUTTON) for(let d=0;d<4;d++){ const j=at(i,d); if(j>=0&&(type[j]===T.CART||type[j]===T.DOCK)){bst[i]=j;break;} }
-  const Lv={W,H,start,exit,grp,adir,ems,fans,gemsTotal,fg:fg.length?fg:null,def,twin,ppair,sep:sep.size?sep:null,below,lift,jspec,rn,bst,init:{p:start,type,r,ice,keys:0,sw:false,ph:0,gems:0,win:false}};
+  const Lv={W,H,start,exit,lvbit,grp,adir,ems,fans,gemsTotal,fg:fg.length?fg:null,def,twin,ppair,sep:sep.size?sep:null,below,lift,jspec,rn,bst,init:{p:start,type,r,ice,keys:0,sw:false,ph:0,gems:0,win:false}};
   // wheeled fans move, so every state carries where each fan stands (fp) and the tile under each wheeled fan (fu: [type,r]).
   // A wheeled fan starts on an unstepped floor tile, like an ice block.
   if(fans.some(f=>f.wh)){ Lv.init.fp=fans.map(f=>f.i); Lv.init.fu=fans.map(f=>f.wh?[T.FLOOR,1]:null); }
@@ -742,10 +751,18 @@ const fanAt=(L,s,k)=>s.fp?s.fp[k]:L.fans[k].i;
 function remaining(s){let n=0;for(let i=0;i<s.r.length;i++) if(s.r[i]>0&&REQ.has(s.type[i])&&s.ice.indexOf(i)<0) n++; return n;}
 // beams: each emitter shoots a ray until a pillar, lever, emitter, gate, lock, chest, ice block or the edge
 const BEAM_STOP=new Set([T.PILLAR,T.LEVER,T.EMIT,T.GATE,T.LOCK,T.CHEST,T.FAN,T.LIFT,T.SHAFT,T.CART,T.BUTTON,T.MIRROR,T.LOG]);
+// lever bits in s.ph: bit 0 = the classic lever (groups A=0 / B=1); bits 1..4 = numbered levers 1..4.
+// Group codes of beams and fans: 0/1 follow the classic lever, 2 always, p/q/r/s on while lever 1..4 is at rest, P/Q/R/S on once it is pulled,
+// x = on while levers 1 and 2 are in the SAME position (a two-way switch), X = on while they differ.
+function grpOn(g,ph){
+  if(g===2) return true; if(g===0||g===1) return (ph&1)===g;
+  const i='pqrs'.indexOf(g); if(i>=0) return !(ph>>(i+1)&1); const j='PQRS'.indexOf(g); if(j>=0) return !!(ph>>(j+1)&1);
+  if(g==='x') return (ph>>1&1)===(ph>>2&1); if(g==='X') return (ph>>1&1)!==(ph>>2&1); return false;
+}
 function beams(L,s,all){
   const out=[];
   for(const e of L.ems){
-    const on=e.g===2||e.g===s.ph; if(!on&&!all) continue;
+    const on=grpOn(e.g,s.ph); if(!on&&!all) continue;
     // a mirror bends the ray 90°; hit = the cell that stopped it (a fan there is powered)
     const cells=[], dirs=[], mir=[], seen=new Set(); let c=e.i, d=e.d, hit=-1;
     for(let g=0;g<96;g++){ const i=nxt(L,c,d); if(i<0||i===e.i) break;
@@ -759,7 +776,7 @@ function beams(L,s,all){
 // wind: each running fan blows along a line until a pillar, device, gate, ice block or the edge
 function fanOn(L,s,f,at){
   if(f.g==='B'){ for(const b of beams(L,s)) if(b.hit===at) return true; return false; }
-  return f.g===2||f.g===s.ph;
+  return grpOn(f.g,s.ph);
 }
 function winds(L,s,all){
   const out=[];
@@ -845,7 +862,7 @@ function cartRun(L,s,st,empty){
     if(!empty&&zapped(L,s,cur)) return {cells,end:'shock'};
     if(t===T.DOCK) return {cells,end:'dock'};
     const back=(d+2)%4; let nd;
-    if(t===T.JUNC){ const [stem,b0,b1]=L.jspec[cur]; nd= back===stem ? (s.ph?b1:b0) : stem; }
+    if(t===T.JUNC){ const [stem,b0,b1]=L.jspec[cur]; nd= back===stem ? ((s.ph&1)?b1:b0) : stem; }
     else{ const o=L.rn[cur].filter(q=>q!==back); nd=o.length?o[0]:-1; }
     if(nd<0) return {cells,end:'fall'};
     d=nd; cur=go(cur,nd);
@@ -890,8 +907,8 @@ function tryMove0(L,s,d){
     ev.push({k:'mirror',i:ni}); settle(L,n,ev); shock(L,n,ev); return {s:n,ev};
   }
   if(n.type[ni]===T.LEVER){
-    n.ph=1-n.ph;
-    ev.push({k:'lever',i:ni}); settle(L,n,ev); shock(L,n,ev); return {s:n,ev};
+    n.ph^=(L.lvbit[ni]||1);
+    ev.push({k:'lever',i:ni,bit:L.lvbit[ni]||1}); settle(L,n,ev); shock(L,n,ev); return {s:n,ev};
   }
   if(n.type[ni]===T.FAN){ const fk=L.fans.findIndex((f,k)=>fanAt(L,n,k)===ni), f=L.fans[fk];
     if(f&&f.rot){ n.r[ni]=(n.r[ni]+1)%4; ev.push({k:'rotate',i:ni}); settle(L,n,ev); shock(L,n,ev); return {s:n,ev}; }
@@ -1068,6 +1085,8 @@ BIOMES.push(Object.assign({},BIOMES[11],{name:'EL ANEXO'}));
 BIOMES.push({name:'EL BOSQUE', stage:'#0c2217', top:'#86c957',hi:'#c9f08a',side:'#4c8a3a',sideD:'#2f5a26',crack:'#5c9b45',pressed:'#6aa94a',dbl:'#e8c14a'}); // zone 22: green grass, blue water // zone 21: the big-map portal floors
 const WARM_TILES={top:'#f2c27a',hi:'#ffe6b8',side:'#b9783e',sideD:'#6e4220',crack:'#a8703a',pressed:'#d9a35e',dbl:'#ff8f4d'};
 const GROUP=['#4be3ff','#ffb03b','#ff4d6a'];
+const LEVCOL=['#6dff8a','#ff7bd5','#ffe14b','#b48cff']; // numbered levers 1..4
+function gcol(g){ if(typeof g==='number') return GROUP[g]; const i='pqrs'.indexOf(g), j='PQRS'.indexOf(g); if(i>=0) return LEVCOL[i]; if(j>=0) return LEVCOL[j]; return g==='x'||g==='X'?'#ffffff':GROUP[2]; }
 const off=document.createElement('canvas'); let o=off.getContext('2d');
 function P(x,y,w,h,c){o.fillStyle=c;o.fillRect(x|0,y|0,w,h);}
 function spr(x,y,rows,pal,flip){
@@ -1260,9 +1279,9 @@ function drawRail(x,y,t,i,ty,cart){
     if(cart) drawCart(x,y);
     return;
   }
-  if(ty===T.JUNC){ const [stem,b0,b1]=L.jspec[i], on=S.ph?b1:b0, off=S.ph?b0:b1;
+  if(ty===T.JUNC){ const [stem,b0,b1]=L.jspec[i], on=(S.ph&1)?b1:b0, off=(S.ph&1)?b0:b1;
     railArm(x,y,off,'#4a4563','#3a2a1c'); railArm(x,y,stem,'#c3ccd9','#5a3e26'); railArm(x,y,on,'#c3ccd9','#5a3e26');
-    P(x+6,y+6,4,4,'#1c1730'); P(x+7,y+7,2,2,GROUP[S.ph]); return; }
+    P(x+6,y+6,4,4,'#1c1730'); P(x+7,y+7,2,2,GROUP[S.ph&1]); return; }
   for(const d of arms) railArm(x,y,d,'#c3ccd9','#5a3e26');
   if(!arms.length) railArm(x,y,1,'#c3ccd9','#5a3e26');
 }
@@ -1285,13 +1304,14 @@ function drawExit(x,y,t,open){
     for(let k=0;k<7;k++){P(x+4+k,y+4+k,1,1,'#4b321d');P(x+11-k,y+4+k,1,1,'#4b321d');}
   }
 }
-function drawLever(x,y,ph){
+function drawLever(x,y,ph,id){
   P(x+4,y+11,8,3,'#4a4563'); P(x+4,y+11,8,1,'#6c6687');
   for(let k=0;k<6;k++){const sx=ph===0? x+8-Math.floor(k/2): x+7+Math.floor(k/2); P(sx,y+10-k,1,1,'#c9c3e0');}
-  const kx=ph===0? x+4: x+9; P(kx,y+2,3,3,GROUP[ph]); P(kx,y+2,1,1,'#ffffff');
+  const kx=ph===0? x+4: x+9; P(kx,y+2,3,3,id>0?LEVCOL[id-1]:GROUP[ph]); P(kx,y+2,1,1,'#ffffff');
+  for(let k=0;k<id;k++){ P(x+4+k*3,y+14,2,2,LEVCOL[id-1]); } // pips on the base: which numbered lever it is
 }
 function drawEmitter(x,y,d,g,on,t){
-  const c=GROUP[g];
+  const c=gcol(g);
   P(x+2,y-3,12,16,'#3a3552'); P(x+2,y-3,12,3,'#6f6892'); P(x+2,y-3,12,1,'#9a93bd');
   P(x+3,y,1,12,'#544d73'); P(x+13,y,1,12,'#221e35'); P(x+2,y+13,12,1,'#15121f');
   // lens on the side it fires to
@@ -1329,7 +1349,7 @@ function drawWind(w,t){
   o.globalAlpha=1;
 }
 function drawBeam(b,t){
-  const c=GROUP[b.g]; let horiz;
+  const c=gcol(b.g); let horiz;
   if(!b.on){ // faint dotted preview
     o.globalAlpha=.45;
     for(const [q,i] of b.cells.entries()){const X=(i%L.W)*CELL, Y=((i/L.W)|0)*CELL; horiz=b.dirs[q]===1||b.dirs[q]===3;
@@ -1803,7 +1823,7 @@ function playEvents(prev,ev){
     if(e.k==='gem'){burst(e.i,['#5ef2c5','#ffffff'],22);sfx('gem');shake=2;}
     if(e.k==='gate') flashes.push({i:e.i,t0:t});
     if(e.k==='switch'){sfx('switch');shake=5;}
-    if(e.k==='lever'){sfx('lever');shake=3;burst(e.i,[GROUP[S.ph],'#ffffff'],10);}
+    if(e.k==='lever'){sfx('lever');shake=3;burst(e.i,[(e.bit&&e.bit>1)?LEVCOL[Math.log2(e.bit)-1]:GROUP[S.ph&1],'#ffffff'],10);}
     if(e.k==='treefell'){ sfx('fall'); shake=3; burst(e.i,['#8fd45a','#3f8a33','#c88b4a'],14); burst(e.a,['#bfe9ff','#4f8fe0','#ffffff'],14); if(S.type[e.b]===T.LOGF) burst(e.b,['#bfe9ff','#4f8fe0','#ffffff'],10); }
     if(e.k==='cartsend'){sfx('lever');setTimeout(()=>sfx('cart'),60);ghosts.push({path:e.path,t0:t,dur:150+(e.path.length-1)*95,lost:e.lost});}
     if(e.k==='win'){const w=anim?Math.max(120,anim.t0+anim.dur-t):120; falling={t0:t+w};sfx('fall');}
@@ -2001,9 +2021,9 @@ const ED_TOOLS=[
   {c:'.',n:'Suelo',e:''},{c:'2',n:'Doble',e:'2'},{c:'#',n:'Agujero',e:''},{c:'S',n:'Inicio',e:'🙂'},{c:'E',n:'Meta',e:'🚪'},
   {c:'X',n:'Pilar',e:'🗿'},{c:'t',n:'Árbol',e:'🌲'},{c:'$',n:'Escondida',e:'💎'},{c:'h',n:'En hielo',e:'💎'},{c:'R',n:'En la vía',e:'💎'},{c:'I',n:'Hielo',e:'🧊'},{c:'=',n:'Pista',e:'❄️'},{c:'F',n:'Fuego',e:'🔥'},
   {c:'~',n:'Agua',e:'🌊'},{c:'b',n:'Balsa',e:'🛶'},{c:'C',n:'Cofre',e:'🗝️'},{c:'L',n:'Candado',e:'🔒'},{c:'o',n:'Interruptor',e:'🔘'},{c:'G',n:'Compuerta',e:'🚧'},
-  {c:'K',n:'Palanca',e:'🕹️'},{c:'Z',n:'Rayo',e:'⚡',dir:1,grp:[['0','A'],['1','B'],['2','Siempre']]},
-  {c:'V',n:'Ventilador',e:'🌀',dir:1,grp:[['0','A'],['1','B'],['2','Siempre'],['B','Con rayo']],rot:1},
-  {c:'W',n:'Con ruedas',e:'🛞',dir:1,grp:[['0','A'],['1','B'],['2','Siempre'],['B','Con rayo']]},
+  {c:'K',n:'Palanca',e:'🕹️',lv:1,grp:[['0','Clásica'],['1','Nº 1'],['2','Nº 2'],['3','Nº 3'],['4','Nº 4']],grpLabel:'Palanca:'},{c:'Z',n:'Rayo',e:'⚡',dir:1,grp:[['0','A'],['1','B'],['2','Siempre'],['p','1 en reposo'],['P','1 tirada'],['q','2 en reposo'],['Q','2 tirada'],['x','1 y 2 iguales'],['X','1 y 2 distintas']]},
+  {c:'V',n:'Ventilador',e:'🌀',dir:1,grp:[['0','A'],['1','B'],['2','Siempre'],['B','Con rayo'],['p','1 en reposo'],['P','1 tirada'],['q','2 en reposo'],['Q','2 tirada'],['x','1 y 2 iguales'],['X','1 y 2 distintas']],rot:1},
+  {c:'W',n:'Con ruedas',e:'🛞',dir:1,grp:[['0','A'],['1','B'],['2','Siempre'],['B','Con rayo'],['p','1 en reposo'],['P','1 tirada'],['q','2 en reposo'],['Q','2 tirada'],['x','1 y 2 iguales'],['X','1 y 2 distintas']]},
   {c:'A',n:'Flecha',e:'',dir:1},{c:'P',n:'Portal 1',e:'🟣'},{c:'Q',n:'Portal 2',e:'🟠'},{c:'T',n:'Escotilla',e:'🕳️'},
   {c:'Y',n:'Ascensor',e:'🛗'},{c:'y',n:'Hueco',e:'⬛'},
   {c:'U',n:'Vagoneta',e:'🛒'},{c:'B',n:'Botón vía',e:'🔴'},{c:'u',n:'Estación',e:'🚏'},{c:'r',n:'Vía',e:'🛤️'},
@@ -2022,10 +2042,10 @@ const ED_TIPS={'.':'Hay que pisarla una vez.','2':'Hay que pisarla dos veces.','
   'U':'Estación con vagoneta. Camina contra ella para subir.','B':'Pegado a una estación: manda la vagoneta vacía.','u':'Estación vacía: final de vía.','r':'Vía: une estaciones, pasa sobre el vacío.','J':'Aguja: la palanca elige la rama A o B.',
   'P':'Portal morado: van de dos en dos.','Q':'Portal naranja: van de dos en dos.','T':'Escotilla: caes al piso de abajo.','Y':'Ascensor con la cabina en este piso.','y':'Hueco del ascensor: la cabina está en el otro piso.'};
 const ED_BG={'t':'#8ccf5a','g':'#0b0817','h':'#bfe9ff','R':'#3a2a1c','.':'#d9c3a0','2':'#ffb84d','#':'#0b0817','$':'#2a2148','=':'#bfe9ff','~':'#4f8fe0','b':'#8a5a2e','X':'#6c6687','T':'#8a8f99','Y':'#a9b3c2','y':'#2a2436','U':'#8a7d70','u':'#8a7d70','r':'#3a2a1c','J':'#3a2a1c','-':'#231b40'};
-const ARW='↑→↓←', ARCH='^>v<', GRPL={'0':'A','1':'B','2':'∞','B':'⚡','T':'┳','R':'├','L':'┤'};
+const ARW='↑→↓←', ARCH='^>v<', GRPL={'0':'A','1':'B','2':'∞','B':'⚡','p':'1↑','P':'1↓','q':'2↑','Q':'2↓','x':'1=2','X':'1≠2','T':'┳','R':'├','L':'┤'};
 // junction arms from the editor: the stem side (d) and the shape; branch A runs with the lever at A, branch B at B
 function jArms(d,g){ const tr=(d+2)%4, rt=(tr+1)%4, lf=(tr+3)%4; return g==='R'?[d,tr,rt]:g==='L'?[d,tr,lf]:[d,lf,rt]; }
-let ED={w:5,h:5,cells:null,tool:'.',grp:'2',rot:false,name:'',tip:'',biome:0};
+let ED={w:5,h:5,cells:null,tool:'.',grp:'2',lv:'0',rot:false,name:'',tip:'',biome:0};
 const edCell=c=>({c,d:1,g:'2',rot:false});
 function edBlank(w,h){ const a=[]; for(let y=0;y<h;y++){a.push([]);for(let x=0;x<w;x++)a[y].push(edCell('.'));} return a; }
 try{ const raw=localStorage.getItem(ED_STORE); if(raw) Object.assign(ED,JSON.parse(raw)); }catch(e){}
@@ -2039,31 +2059,32 @@ function edSnap(){ const rp=document.getElementById('edReport'); if(rp&&!rp.hidd
 function edRestore(from,to){ if(!from.length) return false; to.push(JSON.stringify({w:ED.w,h:ED.h,cells:ED.cells})); const o=JSON.parse(from.pop()); ED.w=o.w; ED.h=o.h; ED.cells=o.cells; edSave(); edDraw(); return true; }
 function edResize(w,h){
   edSnap();
-  w=Math.max(2,Math.min(9,w)); h=Math.max(2,Math.min(26,h));
+  w=Math.max(2,Math.min(14,w)); h=Math.max(2,Math.min(40,h));
   const a=edBlank(w,h);
   for(let y=0;y<Math.min(h,ED.h);y++)for(let x=0;x<Math.min(w,ED.w);x++) a[y][x]=ED.cells[y][x];
   for(let y=0;y<h;y++) if(a[y].some(c=>c.c==='-')&&a[y].some(c=>c.c!=='-')) a[y]=a[y].map(()=>edCell('-'));
   ED.w=w; ED.h=h; ED.cells=a; edSave(); edDraw();
 }
 function edToDef(){
-  const map=[], em=[], fan=[], jn=[];
+  const map=[], em=[], fan=[], jn=[], lever=[];
   for(let y=0;y<ED.h;y++){ let r='';
     for(let x=0;x<ED.w;x++){ const k=ED.cells[y][x];
       if(k.c==='A') r+=ARCH[k.d];
-      else{ r+=k.c; if(k.c==='Z') em.push('URDL'[k.d]+k.g); if(k.c==='V') fan.push('URDL'[k.d]+k.g+(k.rot?'*':'')); if(k.c==='J') jn.push(jArms(k.d,k.g).map(q=>'URDL'[q]).join(''));
+      else{ r+=k.c; if(k.c==='K') lever.push(/^[1-4]$/.test(k.g)?k.g:'0'); if(k.c==='Z') em.push('URDL'[k.d]+k.g); if(k.c==='V') fan.push('URDL'[k.d]+k.g+(k.rot?'*':'')); if(k.c==='J') jn.push(jArms(k.d,k.g).map(q=>'URDL'[q]).join(''));
         if(k.c==='W'){ r=r.slice(0,-1)+'V'; fan.push('URDL'[k.d]+k.g+'w'); } } }
     map.push(r); }
   const def={name:(ED.name||'').trim()||'Mi nivel',tip:(ED.tip||'').trim(),map};
-  if(em.length) def.em=em; if(fan.length) def.fan=fan; if(jn.length) def.jn=jn; def.par=30;
+  if(em.length) def.em=em; if(lever.some(v=>v!=='0')) def.lever=lever; if(fan.length) def.fan=fan; if(jn.length) def.jn=jn; def.par=30;
   if(ED.solve&&ED.solve.key===edKey(def)&&ED.solve.steps) def.par=Math.round(ED.solve.steps*1.25)*2;
   return def;
 }
 function edFromDef(def){
   if(ED.cells) edSnap();
-  const map=def.map, h=map.length, w=Math.max(...map.map(r=>r.length)); let ei=0, fi=0, ji=0;
+  const map=def.map, h=map.length, w=Math.max(...map.map(r=>r.length)); let ei=0, fi=0, ji=0, li=0;
   ED.w=w; ED.h=h; ED.cells=edBlank(w,h); ED.name=def.name||''; ED.tip=def.tip||'';
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){ let ch=map[y][x]||'#'; const k=edCell(ch);
     const ai=ARCH.indexOf(ch); if(ai>=0){k.c='A';k.d=ai;}
+    if(ch==='K'){ k.g=String((def.lever||[])[li++]||'0'); }
     if(ch==='Z'){ const s=(def.em||[])[ei++]||'R2'; k.d='URDL'.indexOf(s[0]); k.g=s[1]||'2'; }
     if(ch==='J'){ const a=[...((def.jn||[])[ji++]||'LRD')].map(c=>'URDL'.indexOf(c)); k.d=a[0]; const tr=(a[0]+2)%4; k.g=a[1]===tr?(a[2]===(tr+1)%4?'R':'L'):'T'; }
     if(ch==='V'){ const s=(def.fan||[])[fi++]||'R2'; k.d='URDL'.indexOf(s[0]); k.g=s[1]||'2'; k.rot=s[2]==='*'; if(s[2]==='w') k.c='W'; }
@@ -2079,7 +2100,7 @@ function edCheck(){
   if(n('Q')&&n('Q')!==2) return 'Los portales van de dos en dos (🟠 tiene '+n('Q')+').';
   // a lever only changes beams and fans set to A or B (and junctions): with everything on «Siempre» it does nothing
   if(n('K')&&!n('J')){ const gs=[...(def.em||[]).map(e=>String(e).slice(1,2)),...(def.fan||[]).map(e=>String(e).slice(1,2))];
-    if(!gs.some(g=>g==='0'||g==='1')) return 'La palanca 🕹️ no cambia nada: ningún rayo ni ventilador está en A o B (ahora están en «Siempre»). Elige A o B arriba y toca el rayo para cambiarlo.'; }
+    if(!gs.some(g=>'01pqrsPQRSxX'.includes(g))) return 'La palanca 🕹️ no cambia nada: ningún rayo ni ventilador está en A o B (ahora están en «Siempre»). Elige A o B arriba y toca el rayo para cambiarlo.'; }
   if(n('T')&&!n('-')) return 'Las escotillas necesitan un piso debajo: sube «Pisos» a 2.';
   if(n('Y')||n('y')){ if(!n('-')) return 'Los ascensores unen dos pisos: sube «Pisos» a 2.';
     try{ const L=parseLevel(def), ty=L.init.type; let car=0, bad=0;
@@ -2115,15 +2136,16 @@ function edPaint(x,y,tap){
   if(c.c===ED.tool&&t.dir){ if(!tap) return;
     const same=(!t.grp||c.g===ED.grp)&&(!t.rot||c.rot===ED.rot);
     if(same) c.d=(c.d+1)%4; else{ c.g=ED.grp; c.rot=ED.rot; } }
+  else if(c.c===ED.tool&&t.lv){ if(!tap) return; c.g=ED.lv; }
   else{ if(c.c===ED.tool) return;
     // only one start and one exit: moving it is easier than hunting the old one
     if(ED.tool==='S'||ED.tool==='E') for(const row of ED.cells) for(const o of row) if(o.c===ED.tool) o.c='.';
     // removing or replacing a lift also clears its partner on the other floor
     if(c.c==='Y'||c.c==='y'){ const m=edLiftMate(x,y); if(m){ const mc=ED.cells[m[1]][m[0]]; if(mc.c==='Y'||mc.c==='y') mc.c='.'; } }
-    c.c=ED.tool; c.d=1; c.g=t.grp?(t.grp.some(g=>g[0]===ED.grp)?ED.grp:t.grp.some(g=>g[0]==='2')?'2':t.grp[0][0]):'2'; c.rot=!!(t.rot&&ED.rot);
+    c.c=ED.tool; c.d=1; c.g=t.lv?(ED.lv||'0'):t.grp?(t.grp.some(g=>g[0]===ED.grp)?ED.grp:t.grp.some(g=>g[0]==='2')?'2':t.grp[0][0]):'2'; c.rot=!!(t.rot&&ED.rot);
     if(ED.tool==='Y'||ED.tool==='y'){ const m=edLiftMate(x,y); if(m){ const mc=ED.cells[m[1]][m[0]]; mc.c=ED.tool==='Y'?'y':'Y'; mc.d=1; } edMsg(ED.tool==='Y'?'Ascensor puesto: el hueco ⬛ se ha creado solo en el otro piso.':'Hueco puesto: la cabina 🛗 se ha creado sola en el otro piso.','ok'); } }
   if(ED.tool==='K'||ED.tool==='Z'||ED.tool==='V'){ const all=ED.cells.flat(), hasK=all.some(o=>o.c==='K'), cg=all.filter(o=>o.c==='Z'||o.c==='V');
-    if(hasK&&cg.length&&!cg.some(o=>o.g==='0'||o.g==='1')) edMsg('Ojo: la palanca solo cambia los rayos o ventiladores en A o B. Ahora todos están en «Siempre». Elige A o B arriba y toca el rayo para cambiarlo.','bad'); }
+    if(hasK&&cg.length&&!cg.some(o=>'01pqrsPQRSxX'.includes(o.g))) edMsg('Ojo: la palanca solo cambia los rayos o ventiladores en A o B. Ahora todos están en «Siempre». Elige A o B arriba y toca el rayo para cambiarlo.','bad'); }
   edSave(); edDraw();
 }
 function edDraw(){
@@ -2145,6 +2167,7 @@ function edDraw(){
     else d.textContent=t.e;
     if(k.c==='Z'||k.c==='V'||k.c==='J'){ const a=document.createElement('span'); a.className='dir'; a.textContent=ARW[k.d]; d.appendChild(a);
       const b=document.createElement('span'); b.className='grp'; b.textContent=(GRPL[k.g]||'')+(k.rot?'⟳':''); d.appendChild(b); }
+    if(k.c==='K'&&k.g&&k.g!=='2'&&k.g!=='0'){ const b=document.createElement('span'); b.className='grp'; b.textContent='Nº'+k.g; d.appendChild(b); }
     g.appendChild(d); }
   const cats=$('edCats'); if(!cats.childElementCount){ for(const [id,lbl] of ED_CATS){ const b=document.createElement('button'); b.type='button'; b.dataset.cat=id; b.textContent=lbl;
       b.onclick=()=>{ b.scrollIntoView({inline:'nearest',block:'nearest'}); ED.cat=id; const first=ED_TOOLS.find(t=>ED_CATS.find(c=>c[0]===id)[2].includes(t.c)); if(first) ED.tool=first.c; edSave(); edDraw(); }; cats.appendChild(b); } }
@@ -2158,8 +2181,8 @@ function edDraw(){
   pal.querySelectorAll('button').forEach(b=>{ b.classList.toggle('on',b.dataset.c===ED.tool); b.hidden=!catSet.includes(b.dataset.c); });
   const t=ED_TOOLS.find(t=>t.c===ED.tool), o=$('edOpts'); o.innerHTML='';
   if(t&&t.grp){ o.append(t.grpLabel||'Se enciende:');
-    for(const [v,l] of t.grp){ const b=document.createElement('button'); b.type='button'; b.textContent=l; b.classList.toggle('on',ED.grp===v);
-      b.onclick=()=>{ED.grp=v; edSave(); edDraw();}; o.appendChild(b); }
+    for(const [v,l] of t.grp){ const b=document.createElement('button'); b.type='button'; b.textContent=l; b.classList.toggle('on',(t.lv?ED.lv:ED.grp)===v);
+      b.onclick=()=>{ if(t.lv) ED.lv=v; else ED.grp=v; edSave(); edDraw();}; o.appendChild(b); }
     if(t.rot){ const b=document.createElement('button'); b.type='button'; b.textContent='⟳ Giratorio'; b.classList.toggle('on',ED.rot);
       b.onclick=()=>{ED.rot=!ED.rot; edSave(); edDraw();}; o.appendChild(b); } }
   if(t&&t.dir&&!t.grp) o.append('Toca otra vez la flecha para girarla.');
@@ -2196,6 +2219,31 @@ function edFloors(dir){
 document.querySelectorAll('.edSize [data-s]').forEach(b=>b.onclick=()=>{ const s=b.dataset.s;
   if(s==='p+'||s==='p-') return edFloors(s==='p+'?1:-1);
   edResize(ED.w+(s==='w+'?1:s==='w-'?-1:0),ED.h+(s==='h+'?1:s==='h-'?-1:0)); });
+// add or remove a row/column on any side. With several floors a row is added/removed on EVERY floor, so lifts and hatches (same relative cell on the next floor) stay paired.
+let edEdgeWarn=0;
+function edEdge(side,dl){
+  const isSep=r=>r.every(c=>c.c==='-'), W=ED.w;
+  const floors=[]; let cur=null; ED.cells.forEach((r,y)=>{ if(isSep(r)){cur=null;} else { if(!cur){cur={a:y,b:y};floors.push(cur);} cur.b=y; } });
+  const pieces=cs=>cs.some(c=>c.c!=='.'&&c.c!=='-');
+  if(side==='L'||side==='R'){
+    if(dl>0){ if(W>=14){edMsg('Ya no caben más columnas (14).');return;} edSnap();
+      ED.cells.forEach(r=>{ const c=edCell(isSep(r)?'-':'.'); if(side==='L') r.unshift(c); else r.push(c); }); ED.w++; }
+    else { if(W<=2){edMsg('Mínimo 2 columnas.');return;} const x=side==='L'?0:W-1;
+      if(ED.cells.some(r=>pieces([r[x]]))&&Date.now()-edEdgeWarn>4000){ edEdgeWarn=Date.now(); edMsg('Esa columna tiene piezas. Pulsa − otra vez para borrarla.'); return; }
+      edEdgeWarn=0; edSnap(); ED.cells.forEach(r=>{ if(side==='L') r.shift(); else r.pop(); }); ED.w--; }
+  } else {
+    const hts=floors.map(f=>f.b-f.a+1);
+    if(dl>0){ if(ED.cells.length+floors.length>40){edMsg('Ya no caben más filas.');return;} edSnap();
+      for(let i=floors.length-1;i>=0;i--){ const f=floors[i], row=edBlank(W,1)[0]; ED.cells.splice(side==='T'?f.a:f.b+1,0,row); } }
+    else { if(Math.min(...hts)<=1){edMsg('Un piso no puede quedarse sin filas.');return;}
+      const rows=floors.map(f=>side==='T'?f.a:f.b);
+      if(rows.some(y=>pieces(ED.cells[y]))&&Date.now()-edEdgeWarn>4000){ edEdgeWarn=Date.now(); edMsg('Esa fila tiene piezas. Pulsa − otra vez para borrarla.'); return; }
+      edEdgeWarn=0; edSnap(); for(let i=rows.length-1;i>=0;i--) ED.cells.splice(rows[i],1); }
+    ED.h=ED.cells.length;
+  }
+  edSave(); edDraw(); edMsg(dl>0?'Añadido.':'Quitado.');
+}
+document.querySelectorAll('.edEdge [data-e]').forEach(b=>b.onclick=()=>edEdge(b.dataset.e[0],b.dataset.e[1]==='+'?1:-1));
 $('edName').oninput=e=>{ED.name=e.target.value;edSave();};
 $('edTip').oninput=e=>{ED.tip=e.target.value;edSave();};
 $('edBack').onclick=()=>{show('map');renderMap();};
@@ -2319,7 +2367,7 @@ $('edBankSave').onclick=async()=>{
   const err=edCheck(); if(err){edMsg(err,'bad');return;}
   if(!BANK){bankOff();return;}
   const def=edToDef(), k=edKey(def), now=new Date().toISOString();
-  const row={name:def.name,tip:def.tip||'',map:def.map,em:def.em||[],fan:def.fan||[],jn:def.jn||[],par:def.par,updatedAt:now,
+  const row={name:def.name,tip:def.tip||'',map:def.map,em:def.em||[],fan:def.fan||[],jn:def.jn||[],lever:def.lever||[],par:def.par,updatedAt:now,
     probado:ED.wonKey===k, soluciones:ED.solve&&ED.solve.key===k?ED.solve.sols:null, pasos:ED.solve&&ED.solve.key===k?ED.solve.steps:null};
   edMsg('Guardando…');
   try{
@@ -2343,7 +2391,7 @@ $('edBank').onclick=async()=>{
       <small style="color:var(--muted)">${escH(BANK_STATE[v.estado]||v.estado||'')}${v.planta?' · planta '+escH(v.planta):''}${v.probado?' · superado':''}${v.pasos?' · '+escH(v.pasos)+' pasos':''}</small>
       ${v.notaClaude?`<small style="color:var(--gold)">Claude: ${escH(v.notaClaude)}</small>`:''}
       <div class="btnrow"><button type="button" data-o="1" style="padding:6px;font-size:13px">Abrir</button><button type="button" data-x="1" style="padding:6px;font-size:13px">Borrar</button></div>`;
-    row.querySelector('[data-o]').onclick=()=>{ closeModal(); edFromDef({name:v.name,tip:v.tip,map:m,em:v.em,fan:v.fan,jn:v.jn}); ED.bankId=d.id; ED.biome=0; edSave(); edMsg('Abierto del banco. Al guardar se actualiza el mismo nivel.'); };
+    row.querySelector('[data-o]').onclick=()=>{ closeModal(); edFromDef({name:v.name,tip:v.tip,map:m,em:v.em,fan:v.fan,jn:v.jn,lever:v.lever}); ED.bankId=d.id; ED.biome=0; edSave(); edMsg('Abierto del banco. Al guardar se actualiza el mismo nivel.'); };
     row.querySelector('[data-x]').onclick=async e=>{ const b=e.currentTarget; if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='¿Seguro?'; return; }
       try{ await BANK.doc('banco/'+d.id).delete(); row.remove(); if(ED.bankId===d.id){ED.bankId=null;edSave();} }catch(err){ b.textContent='Error'; } };
     list.appendChild(row); }
@@ -2443,9 +2491,9 @@ function layout(){
   cv.width=Math.max(1,Math.round(r.width*dpr)); cv.height=Math.max(1,Math.round(r.height*dpr));
   if(!L) return;
   off.width=L.W*CELL+PADX*2; off.height=L.H*CELL+PADT+PADB;
-  const pad=8*dpr;
+  const pad=4*dpr; // fit the board to the stage: whichever of width or height is tighter decides; quarter-pixel steps keep it crisp while filling the screen
   const s=Math.min((cv.width-pad*2)/off.width,(cv.height-pad*2)/off.height);
-  scale=s>=2?Math.floor(s):s;
+  scale=s>=2?Math.floor(s*4)/4:s;
   bx=Math.round((cv.width-off.width*scale)/2); by=Math.round((cv.height-off.height*scale)/2);
 }
 window.addEventListener('resize',()=>{layout(); if(!$('mapScreen').hidden) drawPath(); if(!$('editScreen').hidden) edDraw();});
@@ -2472,7 +2520,7 @@ function draw(t){
       if(ty===T.PILLAR){drawPillar(X,Y);continue;}
       if(ty===T.WATER){drawWater(X,Y,t,i);continue;}
       if(ty===T.RAFT){drawWater(X,Y,t,i); if(!(anim&&anim.sail&&anim.to===i)) drawRaft(X,Y,t,i); continue;}
-      if(ty===T.LEVER){drawLever(X,Y,S.ph);continue;}
+      if(ty===T.LEVER){ const lb=L.lvbit[i]||1, id=lb>1?Math.log2(lb)-1+1:0; drawLever(X,Y,(S.ph&lb)?1:0,lb>1?Math.log2(lb):0);continue;}
       if(ty===T.LOG){ slab(X,Y,B.top,B.hi,B.side,B.sideD); drawLog(X,Y,0,t); continue; }
       if(ty===T.LOGF){ drawWater(X,Y,t,i); drawLogFloat(X,Y,S.r[i],t,i); continue; }
       if(ty===T.MIRROR){drawMirror(X,Y,S.r[i]);continue;}
