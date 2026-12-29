@@ -1,7 +1,7 @@
 // «Señales de ajá» de una planta, medidas jugándola:  node insight.js A [B]
 // No mide si el nivel es bonito: mide lo que se parece a una idea que hay que descubrir (el plan obvio falla, hay pasos que parecen mala idea, caminos señuelo…).
 const fs=require('fs');const {parseLevel,tryMove}=require('./core.js');const {rnd}=require('./genr.js');
-const NEUT={X:'#','2':'.',V:'#','~':'#','=':'.',b:'#',K:'#',C:'.',L:'.',o:'.',G:'.',F:'.',I:'.',U:'u',B:'.',Z:'#',M:'#',N:'#',P:'#',Q:'#',T:'.','^':'.','>':'.','v':'.','<':'.'};
+const NEUT={t:'#',X:'#','2':'.',V:'#','~':'#','=':'.',b:'#',K:'#',C:'.',L:'.',o:'.',G:'.',F:'.',I:'.',U:'u',B:'.',Z:'#',M:'#',N:'#',P:'#',Q:'#',T:'.','^':'.','>':'.','v':'.','<':'.'};
 const key=s=>s.p+'|'+s.keys+'|'+s.ph+'|'+s.gems+'|'+s.ice.join(',')+'|'+s.sw+'|'+(s.fp?s.fp.join(',')+JSON.stringify(s.fu):'')+'|'+Buffer.from(s.r).toString('latin1')+Buffer.from(s.type).toString('latin1');
 function shortest(def){const L=parseLevel(def);const seen=new Set([key(L.init)]);let fr=[[L.init,[]]];while(fr.length){const nx=[];for(const [s,p] of fr)for(let d=0;d<4;d++){const r=tryMove(L,s,d);if(!r||r.s.dead)continue;if(r.s.win)return p.concat(d);const k=key(r.s);if(seen.has(k))continue;seen.add(k);if(seen.size>200000)return null;nx.push([r.s,p.concat(d)]);}fr=nx;}return null;}
 function decorative(def,base){const out=[];for(const ch of new Set(def.map.join(''))){if(NEUT[ch]==null)continue;const d=Object.assign({},def,{map:def.map.map(r=>r.split(ch).join(NEUT[ch]))});let p;try{p=shortest(d);}catch(e){continue;}if(p&&p.join('')===base.join(''))out.push(ch);}return out;}

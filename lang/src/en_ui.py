@@ -207,6 +207,8 @@ D = {
 "Pared de hielo":"Ice Wall","El primer bloque que muevas decide si podrás mover los demás.":"The first block you move decides whether you can move the others.",
 "Desvío":"Detour","Para abrir el paso hay que ir a un sitio al que no volverás.":"To open the way you have to go somewhere you won't come back from.",
 "Pared de hielo II":"Ice Wall II",
+"Árboles caídos":"Fallen trees","Camina contra el tronco para girarlo un cuarto de vuelta. Cuando su copa apunta al agua, el árbol cae, flota y ya puedes cruzar por encima. El sitio donde estaba queda como una baldosa más.":"Walk into the trunk to turn it a quarter turn. When its crown points at the water, the tree falls in, floats, and you can cross over it. The spot where it stood becomes one more tile.","EL BOSQUE":"THE FOREST",
+"Primer tronco":"First Log","Un árbol caído es un puente que aún no ha caído: mira hacia dónde cae.":"A fallen tree is a bridge that hasn't fallen yet: look where it falls.",
 # ---- misc ----
 "Cargando…":"Loading…",
 }
