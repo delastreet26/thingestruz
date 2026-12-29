@@ -31,6 +31,67 @@
    "aha": 70,
    "zone": 16,
    "mecanicas": "dos palancas numeradas + rayo (interruptor conmutado)"
+  },
+  {
+   "id": "P2",
+   "name": "Una luz, dos interruptores",
+   "tip": "Una palanca apaga el rayo y la otra lo vuelve a encender: prueba cuál hace qué.",
+   "en": {
+    "name": "One Light, Two Switches",
+    "tip": "One lever turns the beam off and the other turns it back on: find out which does what."
+   },
+   "map": [
+    ".E...",
+    ".....",
+    "K#K..",
+    "SZ...",
+    "....."
+   ],
+   "extra": {
+    "em": [
+     "Rx"
+    ],
+    "lever": [
+     "1",
+     "2"
+    ]
+   },
+   "sol": "021101210030103323301",
+   "len": 21,
+   "aha": 56,
+   "zone": 16,
+   "mecanicas": "palancas numeradas + rayo"
+  },
+  {
+   "id": "P3",
+   "name": "Cada palanca, su rayo",
+   "tip": "La palanca 1 maneja un rayo y la 2, el otro: mira los puntitos de la base.",
+   "en": {
+    "name": "Each Lever, Its Beam",
+    "tip": "Lever 1 runs one beam and lever 2 the other: look at the dots on the base."
+   },
+   "map": [
+    "ZK...",
+    "Z....",
+    "K.S..",
+    ".....",
+    ".E..#"
+   ],
+   "extra": {
+    "em": [
+     "Rp",
+     "Rq"
+    ],
+    "lever": [
+     "1",
+     "2"
+    ]
+   },
+   "sol": "33010112321232303321",
+   "len": 20,
+   "aha": 70,
+   "zone": 16,
+   "mecanicas": "palancas numeradas + rayo"
   }
  ]
 }

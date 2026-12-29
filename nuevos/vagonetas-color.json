@@ -1,0 +1,67 @@
+{
+ "nota": "Vagonetas con botón de color lejos de su estación (29-dic-2026). Aún NO están en la torre.",
+ "niveles": [
+  {
+   "id": "VC1",
+   "name": "Botón de color",
+   "tip": "El botón azul maneja la estación azul, aunque esté lejos de la vía.",
+   "en": {
+    "name": "Colour Button",
+    "tip": "The blue button works the blue station, even far from the track."
+   },
+   "map": [
+    "#....",
+    "U..S.",
+    "r..#.",
+    "r.E..",
+    "r.B..",
+    "u.#.."
+   ],
+   "extra": {
+    "btn": [
+     "1"
+    ],
+    "stn": [
+     "0",
+     "1"
+    ]
+   },
+   "sol": "3232212310111222223003",
+   "len": 22,
+   "aha": 52,
+   "zone": 15,
+   "mecanicas": "vagoneta + botón de color"
+  },
+  {
+   "id": "VC2",
+   "name": "Botón lejano",
+   "tip": "La vagoneta no se mueve sola: busca el botón del color de su estación.",
+   "en": {
+    "name": "Far Button",
+    "tip": "The cart won't move by itself: find the button with your station's colour."
+   },
+   "map": [
+    "U.S..",
+    "r#...",
+    "r#E..",
+    "r....",
+    "u....",
+    "....B"
+   ],
+   "extra": {
+    "btn": [
+     "1"
+    ],
+    "stn": [
+     "0",
+     "1"
+    ]
+   },
+   "sol": "3321001221010301003232",
+   "len": 22,
+   "aha": 90,
+   "zone": 15,
+   "mecanicas": "vagoneta + botón de color"
+  }
+ ]
+}
