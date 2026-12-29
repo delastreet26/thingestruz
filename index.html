@@ -212,6 +212,9 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
 .edHead button{padding:8px 10px;font-size:13px}
 .edSize{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .edSize button{padding:4px 12px;font-size:16px;box-shadow:0 2px 0 var(--line)}
+.edEdge{flex-wrap:wrap;gap:2px}
+.edEdge span{display:inline-flex;gap:2px;align-items:center;margin:0 2px;font-size:14px}
+.edEdge button{padding:3px 7px;font-size:14px}
 .edSize b{font-family:var(--pix);font-size:11px;color:var(--fg);min-width:22px;text-align:center;font-weight:400}
 #edGrid{display:grid;gap:2px;margin:0 auto;touch-action:none;background:var(--line);border:3px solid var(--line);border-radius:8px}
 .edCell{position:relative;display:flex;align-items:center;justify-content:center;background:#d9c3a0;color:#2a1a00;font-size:20px;line-height:1;border-radius:3px;overflow:hidden}
@@ -310,6 +313,11 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
     <div class="edSize">Ancho <button type="button" data-s="w-">−</button><b id="edW">5</b><button type="button" data-s="w+">+</button>
       &nbsp; Alto <button type="button" data-s="h-">−</button><b id="edH">5</b><button type="button" data-s="h+">+</button>
       &nbsp; Pisos <button type="button" data-s="p-">−</button><b id="edP">1</b><button type="button" data-s="p+">+</button></div>
+    <div class="edSize edEdge" title="Añadir o quitar una fila o columna por ese lado">
+      <span>↑ <button type="button" data-e="T+">+</button><button type="button" data-e="T-">−</button></span>
+      <span>↓ <button type="button" data-e="B+">+</button><button type="button" data-e="B-">−</button></span>
+      <span>← <button type="button" data-e="L+">+</button><button type="button" data-e="L-">−</button></span>
+      <span>→ <button type="button" data-e="R+">+</button><button type="button" data-e="R-">−</button></span></div>
     <div class="edTools"><div class="edCats" id="edCats"></div><div class="edPal" id="edPal"></div><div class="edOpts" id="edOpts"></div></div>
     <div id="edGrid"></div>
     <div class="edMsg" id="edMsg">Elige una pieza y toca las casillas. Toca otra vez un rayo, ventilador o flecha para girarlo.</div>
@@ -2039,7 +2047,7 @@ function edSnap(){ const rp=document.getElementById('edReport'); if(rp&&!rp.hidd
 function edRestore(from,to){ if(!from.length) return false; to.push(JSON.stringify({w:ED.w,h:ED.h,cells:ED.cells})); const o=JSON.parse(from.pop()); ED.w=o.w; ED.h=o.h; ED.cells=o.cells; edSave(); edDraw(); return true; }
 function edResize(w,h){
   edSnap();
-  w=Math.max(2,Math.min(9,w)); h=Math.max(2,Math.min(26,h));
+  w=Math.max(2,Math.min(14,w)); h=Math.max(2,Math.min(40,h));
   const a=edBlank(w,h);
   for(let y=0;y<Math.min(h,ED.h);y++)for(let x=0;x<Math.min(w,ED.w);x++) a[y][x]=ED.cells[y][x];
   for(let y=0;y<h;y++) if(a[y].some(c=>c.c==='-')&&a[y].some(c=>c.c!=='-')) a[y]=a[y].map(()=>edCell('-'));
@@ -2196,6 +2204,31 @@ function edFloors(dir){
 document.querySelectorAll('.edSize [data-s]').forEach(b=>b.onclick=()=>{ const s=b.dataset.s;
   if(s==='p+'||s==='p-') return edFloors(s==='p+'?1:-1);
   edResize(ED.w+(s==='w+'?1:s==='w-'?-1:0),ED.h+(s==='h+'?1:s==='h-'?-1:0)); });
+// add or remove a row/column on any side. With several floors a row is added/removed on EVERY floor, so lifts and hatches (same relative cell on the next floor) stay paired.
+let edEdgeWarn=0;
+function edEdge(side,dl){
+  const isSep=r=>r.every(c=>c.c==='-'), W=ED.w;
+  const floors=[]; let cur=null; ED.cells.forEach((r,y)=>{ if(isSep(r)){cur=null;} else { if(!cur){cur={a:y,b:y};floors.push(cur);} cur.b=y; } });
+  const pieces=cs=>cs.some(c=>c.c!=='.'&&c.c!=='-');
+  if(side==='L'||side==='R'){
+    if(dl>0){ if(W>=14){edMsg('Ya no caben más columnas (14).');return;} edSnap();
+      ED.cells.forEach(r=>{ const c=edCell(isSep(r)?'-':'.'); if(side==='L') r.unshift(c); else r.push(c); }); ED.w++; }
+    else { if(W<=2){edMsg('Mínimo 2 columnas.');return;} const x=side==='L'?0:W-1;
+      if(ED.cells.some(r=>pieces([r[x]]))&&Date.now()-edEdgeWarn>4000){ edEdgeWarn=Date.now(); edMsg('Esa columna tiene piezas. Pulsa − otra vez para borrarla.'); return; }
+      edEdgeWarn=0; edSnap(); ED.cells.forEach(r=>{ if(side==='L') r.shift(); else r.pop(); }); ED.w--; }
+  } else {
+    const hts=floors.map(f=>f.b-f.a+1);
+    if(dl>0){ if(ED.cells.length+floors.length>40){edMsg('Ya no caben más filas.');return;} edSnap();
+      for(let i=floors.length-1;i>=0;i--){ const f=floors[i], row=edBlank(W,1)[0]; ED.cells.splice(side==='T'?f.a:f.b+1,0,row); } }
+    else { if(Math.min(...hts)<=1){edMsg('Un piso no puede quedarse sin filas.');return;}
+      const rows=floors.map(f=>side==='T'?f.a:f.b);
+      if(rows.some(y=>pieces(ED.cells[y]))&&Date.now()-edEdgeWarn>4000){ edEdgeWarn=Date.now(); edMsg('Esa fila tiene piezas. Pulsa − otra vez para borrarla.'); return; }
+      edEdgeWarn=0; edSnap(); for(let i=rows.length-1;i>=0;i--) ED.cells.splice(rows[i],1); }
+    ED.h=ED.cells.length;
+  }
+  edSave(); edDraw(); edMsg(dl>0?'Añadido.':'Quitado.');
+}
+document.querySelectorAll('.edEdge [data-e]').forEach(b=>b.onclick=()=>edEdge(b.dataset.e[0],b.dataset.e[1]==='+'?1:-1));
 $('edName').oninput=e=>{ED.name=e.target.value;edSave();};
 $('edTip').oninput=e=>{ED.tip=e.target.value;edSave();};
 $('edBack').onclick=()=>{show('map');renderMap();};
