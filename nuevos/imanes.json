@@ -1,0 +1,71 @@
+{
+ "nota": "Prototipo de imanes (30-dic-2026): bloque imán @, baldosa azul a (atrae), baldosa roja e (repele). Aún NO están en la torre.",
+ "niveles": [
+  {
+   "id": "IM1",
+   "name": "Atraído",
+   "tip": "Una baldosa azul y un imán al otro lado del hueco: deja que te atraiga.",
+   "en": {
+    "name": "Pulled",
+    "tip": "A blue tile and a magnet across the gap: let it pull you."
+   },
+   "map": [
+    "#.E.@",
+    "#.#..",
+    "#.a..",
+    "..#S.",
+    ".....",
+    "....."
+   ],
+   "sol": "2330322111100003233003",
+   "len": 22,
+   "aha": 84,
+   "zone": 25,
+   "mecanicas": "imán + baldosas de polaridad"
+  },
+  {
+   "id": "IM2",
+   "name": "Repelido",
+   "tip": "La baldosa roja te lanza lejos del imán: elige desde dónde.",
+   "en": {
+    "name": "Repelled",
+    "tip": "The red tile throws you away from the magnet: choose where from."
+   },
+   "map": [
+    "#....",
+    "....E",
+    ".#@.S",
+    ".#e..",
+    ".....",
+    "#..##"
+   ],
+   "sol": "321233030300010121012",
+   "len": 21,
+   "aha": 71,
+   "zone": 25,
+   "mecanicas": "imán + baldosas de polaridad"
+  },
+  {
+   "id": "IM3",
+   "name": "Dos polaridades",
+   "tip": "El orden de las baldosas azul y roja decide a dónde vuelas.",
+   "en": {
+    "name": "Two Polarities",
+    "tip": "The order of the blue and red tiles decides where you fly."
+   },
+   "map": [
+    "..#.E",
+    ".e...",
+    ".....",
+    "@....",
+    "..S..",
+    "....a"
+   ],
+   "sol": "1123333100300121223010301",
+   "len": 25,
+   "aha": 90,
+   "zone": 25,
+   "mecanicas": "imán + baldosas de polaridad"
+  }
+ ]
+}

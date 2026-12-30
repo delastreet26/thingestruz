@@ -446,6 +446,8 @@ window.TZ_PACK={d:{
 "El botón azul maneja la estación azul, aunque esté lejos de la vía.": "The blue button works the blue station, even far from the track.",
 "Botón lejano": "Far Button",
 "La vagoneta no se mueve sola: busca el botón del color de su estación.": "The cart won't move by itself: find the button with your station's colour.",
+"Imanes": "Magnets",
+"Al pisar una baldosa azul quedas atraído; al pisar una roja, repelido. Si estás en la fila o columna de un imán, vuelas hacia él (azul) o te alejas de él (rojo), por encima de huecos y agua. Al chocar con el imán o una pared vuelves a ser neutral. Un rayo en el camino te electrocuta, y el imán gana al viento.": "Step on a blue tile and you are pulled; on a red one, pushed away. If you are in a magnet's row or column you fly toward it (blue) or away from it (red), over holes and water. Hitting the magnet or a wall makes you neutral again. A beam in the way zaps you, and the magnet beats the wind.",
 "Cargando…": "Loading…",
 "Primer paso": "First Step",
 "Desliza el dedo por cualquier parte de la pantalla: el muñeco irá hacia allí. Pisa todas las baldosas y baja.": "Swipe anywhere on the screen and your character goes that way. Step on every tile and go down.",

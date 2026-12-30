@@ -20,6 +20,7 @@ Quien juega lo hace desde el móvil. Calidad antes que cantidad. Todo nivel se c
 `.` baldosa · `S` inicio · `E` salida · `#` hueco (vacío) · `2` baldosa doble · `X` pilar · `=` suelo de hielo · `I` bloque de hielo · `F` fuego · `~` agua · `b` balsa
 `C` cofre (llave) · `L` candado · `o` interruptor · `G` compuerta · `K` palanca · `Z` emisor de rayo · `M`/`N` espejo · `V` ventilador · `P`/`Q` portales
 `T` escotilla · `Y`/`y` ascensor/hueco · `r`/`J` vía/aguja · `U`/`u` vagoneta/estación · `B` botón de vía · `^ > v <` flechas
+`@` imán · `a` baldosa azul (atrae) · `e` baldosa roja (repele) · `t` árbol (en espera)
 `$` gema escondida en hueco · `h` gema sobre hielo · `R` gema sobre vía. Hay campos extra (`em`, `fan`, `jn`…) para rayos, ventiladores y agujas.
 Cada nivel: `{"name","tip","map":[...],"par":N}` en `const LEVELS` (un JSON por línea). **Los nombres deben ser únicos** (las partidas se guardan por nombre). Las pistas viven en `const SOLS`.
 
