@@ -1,0 +1,160 @@
+{
+ "nota": "Mezclas de mecánicas ya existentes (30-dic-2026), con tools/levgen.js. Aún NO están en la torre. No salió: espejos con ventilador y palanca.",
+ "niveles": [
+  {
+   "id": "X1",
+   "name": "Portal y palanca",
+   "tip": "El portal te lleva donde la palanca aún no llega: piensa cuándo cruzarlo.",
+   "en": {
+    "name": "Portal and Lever",
+    "tip": "The portal takes you where the lever cannot reach yet: think when to cross it."
+   },
+   "map": [
+    "...#K",
+    ".E...",
+    "P.S..",
+    "Z....",
+    "..P..",
+    "....."
+   ],
+   "extra": {
+    "em": [
+     "Dp"
+    ],
+    "lever": [
+     "1"
+    ]
+   },
+   "sol": "1010222230033033211001123",
+   "len": 25,
+   "aha": 85,
+   "zone": 23,
+   "mecanicas": "m1"
+  },
+  {
+   "id": "X2",
+   "name": "Palancas sobre hielo",
+   "tip": "Dos palancas, un rayo y suelo que resbala: cuenta dónde frenas.",
+   "en": {
+    "name": "Levers on Ice",
+    "tip": "Two levers, one beam and slippery floor: count where you stop."
+   },
+   "map": [
+    "..KS=",
+    "...==",
+    ".....",
+    "K....",
+    "#.Z..",
+    "E=..."
+   ],
+   "extra": {
+    "em": [
+     "Ux"
+    ],
+    "lever": [
+     "1",
+     "2"
+    ]
+   },
+   "sol": "32122230030030322122213",
+   "len": 23,
+   "aha": 90,
+   "zone": 23,
+   "mecanicas": "m2"
+  },
+  {
+   "id": "X3",
+   "name": "Cerradura y viento",
+   "tip": "El viento se enciende o se apaga con dos palancas, y la llave decide el orden.",
+   "en": {
+    "name": "Lock and Wind",
+    "tip": "The wind turns on or off with two levers, and the key decides the order."
+   },
+   "map": [
+    "C.L.#",
+    ".....",
+    "K.S..",
+    "E.K..",
+    ".V...",
+    "....."
+   ],
+   "extra": {
+    "fan": [
+     "Ux"
+    ],
+    "lever": [
+     "1",
+     "2"
+    ]
+   },
+   "sol": "232132211012123212230323300",
+   "len": 27,
+   "aha": 61,
+   "zone": 23,
+   "mecanicas": "m4"
+  },
+  {
+   "id": "X4",
+   "name": "La balsa y el rayo",
+   "tip": "Una balsa para cruzar y un rayo que hay que apagar antes.",
+   "en": {
+    "name": "The Raft and the Beam",
+    "tip": "A raft to cross and a beam you have to switch off first."
+   },
+   "map": [
+    "~...K",
+    "b...#",
+    "~...~",
+    ".SZ..",
+    "..#..",
+    ".....",
+    ".E..."
+   ],
+   "extra": {
+    "em": [
+     "Lp"
+    ],
+    "lever": [
+     "1"
+    ]
+   },
+   "sol": "221211030103030101332321322221",
+   "len": 30,
+   "aha": 86,
+   "zone": 23,
+   "mecanicas": "m5"
+  },
+  {
+   "id": "X5",
+   "name": "Dos rayos y un bloque",
+   "tip": "Cada palanca apaga un rayo y el bloque de hielo cierra el agua.",
+   "en": {
+    "name": "Two Beams and a Block",
+    "tip": "Each lever turns off a beam and the ice block fills the water."
+   },
+   "map": [
+    "...#Z",
+    "E#...",
+    "K.I.~",
+    "K....",
+    "..#..",
+    "S...Z"
+   ],
+   "extra": {
+    "em": [
+     "Up",
+     "Uq"
+    ],
+    "lever": [
+     "1",
+     "2"
+    ]
+   },
+   "sol": "00121101033301110330332",
+   "len": 23,
+   "aha": 57,
+   "zone": 23,
+   "mecanicas": "m6"
+  }
+ ]
+}

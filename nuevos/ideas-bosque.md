@@ -14,3 +14,23 @@ Reglas actuales: un árbol `t` se tala al caminar contra él; cae hacia el lado 
 10. **Bosque con viento.** Un ventilador empuja al jugador por encima del tronco flotante. *Ajá:* usar el viento para cruzar sin talar el último árbol.
 
 Mecánica futura posible: que un árbol también pueda caer sobre suelo y desaparecer del camino (abrir paso), o árboles que arden con el fuego.
+
+---
+## Diseño propuesto: la antorcha (idea del dueño, 30-dic-2026)
+
+**Regla.** Tres piezas nuevas:
+- **Antorcha** `f` (casilla con una antorcha apagada en el suelo): al pisarla la coges. Solo puedes llevar una, y sigue contando como baldosa.
+- **Brasero** `H` (fuego que NO mata): es un obstáculo, como un pilar. Caminas contra él con la antorcha apagada y se enciende. Sin antorcha no pasa nada.
+- **Árbol con antorcha encendida:** caminas contra el árbol y arde: desaparece y su casilla queda como baldosa por pisar. Es el segundo uso del árbol (el primero es talarlo hacia el agua). La antorcha se gasta.
+
+**Por qué mola.** El árbol deja de ser solo un puente: puede ser un obstáculo que hay que quemar para abrir un pasillo, o un puente que hay que conservar. La decisión nueva es *qué hacer con cada árbol*: talarlo (puente), quemarlo (paso) o dejarlo (si no hace falta). La antorcha es un recurso limitado: un brasero puede encenderla otra vez si hay uno cerca.
+
+**Detalles a decidir.**
+- La antorcha encendida podría apagarse en el agua (ya no se puede cruzar un puente sin quemar el árbol).
+- ¿Quema también hielo, cofres o rayos? De momento no: se queda solo con árboles.
+- Como solo lo llevas tú, el estado cabe en la máscara de palancas (`ph`, bits 5 y 6): no rompe las pruebas ni las partidas guardadas.
+- Dibujo: antorcha y brasero de 12×12; una llama pequeña sobre el personaje cuando la lleva encendida.
+
+**Niveles posibles.** Árbol que tapa la salida y brasero al otro lado; dos árboles, una sola antorcha (cuál quemar y cuál talar); brasero detrás de un puente; antorcha + candado; antorcha + hielo para apagar o conservar.
+
+**Recomendación.** Es una buena mecánica y sencilla de enseñar. La implementaría después de la próxima tanda de niveles: el motor ya tiene la base (obstáculos, estado compartido, eventos), y lo más trabajoso es el dibujo y el editor, no la regla.
