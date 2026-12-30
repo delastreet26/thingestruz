@@ -212,6 +212,7 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
 .edHead button{padding:8px 10px;font-size:13px}
 .edSize{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .edSize button{padding:4px 12px;font-size:16px;box-shadow:0 2px 0 var(--line)}
+.edXform button{padding:4px 10px;font-size:13px}
 .edEdge{flex-wrap:wrap;gap:2px}
 .edEdge span{display:inline-flex;gap:2px;align-items:center;margin:0 2px;font-size:14px}
 .edEdge button{padding:3px 7px;font-size:14px}
@@ -313,6 +314,7 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
     <div class="edSize">Ancho <button type="button" data-s="w-">−</button><b id="edW">5</b><button type="button" data-s="w+">+</button>
       &nbsp; Alto <button type="button" data-s="h-">−</button><b id="edH">5</b><button type="button" data-s="h+">+</button>
       &nbsp; Pisos <button type="button" data-s="p-">−</button><b id="edP">1</b><button type="button" data-s="p+">+</button></div>
+    <div class="edSize edXform" title="Girar o voltear todo el tablero">Tablero: <button type="button" data-x="rot">⟳ Girar</button><button type="button" data-x="fh">↔ Voltear</button><button type="button" data-x="fv">↕ Voltear</button></div>
     <div class="edSize edEdge" title="Añadir o quitar una fila o columna por ese lado">
       <span>↑ <button type="button" data-e="T+">+</button><button type="button" data-e="T-">−</button></span>
       <span>↓ <button type="button" data-e="B+">+</button><button type="button" data-e="B-">−</button></span>
@@ -2049,7 +2051,7 @@ const ED_TOOLS=[
   {c:'M',n:'Espejo ╱',e:'╱'},{c:'N',n:'Espejo ╲',e:'╲'},
   {c:'J',n:'Aguja',e:'🔀',dir:1,grp:[['T','Izq/dcha'],['R','Recta/dcha'],['L','Recta/izq']],grpLabel:'Ramas (A/B):'},
 ];
-const ED_CATS=[['base','Básico','.2#SEXA'],['gemas','Gemas','$hR'],['hielo','Hielo y agua','I=F~bt'],['llaves','Llaves','CLoG'],['luz','Electricidad','KZMN'],['viento','Viento','VW'],['vias','Vías','UBurJ'],['saltos','Portales y pisos','PQTYy']];
+const ED_CATS=[['base','Básico','.2#SEXA'],['gemas','Gemas','$hR'],['hielo','Hielo y agua','I=F~bt'],['llaves','Llaves','CLoG'],['luz','Electricidad','KZMN'],['viento','Viento','VW'],['vias','Vías','UBurJK'],['saltos','Portales y pisos','PQTYy']];
 const ED_TIPS={'.':'Hay que pisarla una vez.','2':'Hay que pisarla dos veces.','#':'Vacío: no se puede pisar.','S':'Donde empieza el personaje.','E':'La trampilla de salida: se abre al pisarlo todo.',
   'X':'No se pisa. Para el hielo, el rayo y el viento.','$':'Gema escondida en un hueco (opcional): se coge pisándola.','g':'Gema flotando sobre el vacío: solo se coge pasando por encima con el viento.','h':'Gema sobre el suelo de hielo: se coge al resbalar por encima.','R':'Gema sobre la vía: se coge pasando en vagoneta.','A':'Solo se cruza en su sentido. Toca otra vez para girarla.',
   't':'Árbol: camina contra él y cae hacia el otro lado. Hace de puente si detrás hay agua (1.ª casilla) y agua u orilla (2.ª).',
@@ -2242,6 +2244,26 @@ function edFloors(dir){
 document.querySelectorAll('.edSize [data-s]').forEach(b=>b.onclick=()=>{ const s=b.dataset.s;
   if(s==='p+'||s==='p-') return edFloors(s==='p+'?1:-1);
   edResize(ED.w+(s==='w+'?1:s==='w-'?-1:0),ED.h+(s==='h+'?1:s==='h-'?-1:0)); });
+// rotate the board a quarter turn clockwise or flip it. Directions turn with it (beams, fans, arrows, junctions) and the two mirror slopes swap.
+// With several floors only the left-right flip is allowed (a rotation would turn the floors into columns, and an up-down flip would reorder them).
+function edTransform(kind){
+  const isSep=r=>r.every(c=>c.c==='-'); const multi=ED.cells.some(isSep);
+  if(multi&&kind!=='fh'){ edMsg('Con varios pisos solo se puede voltear de izquierda a derecha ↔.','bad'); return; }
+  if(kind!=='rot'&&ED.cells.some(r=>r.some(c=>c.c==='V'||c.c==='W'||c.c==='J'))){ edMsg('Con ventiladores o agujas solo se puede girar ⟳ (un espejo cambiaría el sentido de giro y el orden de las ramas).','bad'); return; }
+  edSnap(); const W=ED.w,H=ED.h; const g=ED.cells;
+  const dmap=kind==='rot'?d=>(d+1)%4: kind==='fh'?d=>d===1?3:d===3?1:d : d=>d===0?2:d===2?0:d;
+  const fix=c=>{ const k=Object.assign({},c);
+    if(typeof k.d==='number'&&'ZVWJA'.includes(k.c)) k.d=dmap(k.d);
+    if(k.c==='M') k.c='N'; else if(k.c==='N') k.c='M';
+    if(k.c==='J'&&kind!=='rot') k.g=k.g==='R'?'L':k.g==='L'?'R':k.g;
+    return k; };
+  let a;
+  if(kind==='rot'){ a=Array.from({length:W},()=>Array(H)); for(let y=0;y<H;y++)for(let x=0;x<W;x++) a[x][H-1-y]=fix(g[y][x]); ED.w=H; ED.h=W; }
+  else if(kind==='fh'){ a=g.map(r=>r.slice().reverse().map(fix)); }
+  else a=g.slice().reverse().map(r=>r.map(fix));
+  ED.cells=a; ED.solve=null; edSave(); edDraw(); edMsg('Tablero '+(kind==='rot'?'girado':'volteado')+'. Pruébalo: las flechas, rayos y ventiladores también han girado.','ok');
+}
+document.querySelectorAll('.edXform [data-x]').forEach(b=>b.onclick=()=>edTransform(b.dataset.x));
 // add or remove a row/column on any side. With several floors a row is added/removed on EVERY floor, so lifts and hatches (same relative cell on the next floor) stay paired.
 let edEdgeWarn=0;
 function edEdge(side,dl){
@@ -2290,12 +2312,21 @@ function edAnalyze(def,cap){
   return {sols:path?Math.max(1,sols):0,path,states:memo.size};
 }
 // the analysis I run on every level: solvable? unique? does every piece matter? how hard?
-const ED_NEUTRAL={U:'u',I:'.',K:'.',b:'~'};
+const ED_NEUTRAL={U:'u',I:'.',b:'~'}; // everything else becomes a hole (a lever, beam or mirror replaced by floor would add a tile and look needed)
 function edStrip(def,ch){ const d=JSON.parse(JSON.stringify(def));
   if(ch==='A') d.map=d.map.map(r=>r.replace(/[\^><v]/g,'#'));
   else d.map=d.map.map(r=>r.split(ch).join(ED_NEUTRAL[ch]||'#'));
-  if(ch==='Z') delete d.em; if(ch==='V') delete d.fan; if(ch==='J') delete d.jn;
+  if(ch==='Z') delete d.em; if(ch==='V') delete d.fan; if(ch==='J') delete d.jn; if(ch==='K') delete d.lever;
   return d; }
+// how many different shortest ways are there? (1 = a single solution, the goal)
+function edShortest(def,cap){ let L; try{ L=parseLevel(def); }catch(e){ return null; }
+  const seen=new Set([stKey(L.init)]); let fr=new Map([[stKey(L.init),[L.init,1]]]);
+  for(let depth=1;fr.size&&depth<120;depth++){ const nx=new Map(); let wins=0;
+    for(const [,[st,n]] of fr) for(let d=0;d<4;d++){ const r=tryMove(L,st,d); if(!r||r.s.dead) continue; if(r.s.win){ wins+=n; continue; }
+      const kk=stKey(r.s); if(seen.has(kk)) continue; const e=nx.get(kk); if(e) e[1]+=n; else nx.set(kk,[r.s,n]); if(seen.size+nx.size>cap) return {cap:true}; }
+    if(wins) return {count:wins,len:depth};
+    for(const k of nx.keys()) seen.add(k); fr=nx; }
+  return null; }
 function edBfs(def,cap,allGems){ let L; try{ L=parseLevel(def); }catch(e){ return 'err'; } const k=s0=>stKey(s0);
   const seen=new Set([k(L.init)]); let fr=[[L.init,0]];
   while(fr.length){ const nx=[]; for(const [st,n] of fr) for(let d=0;d<4;d++){ const r=tryMove(L,st,d); if(!r||r.s.dead) continue; if(r.s.win){ if(!allGems||r.s.gems===L.gemsTotal) return n+1; continue; }
@@ -2319,6 +2350,7 @@ $('edSolve').onclick=()=>{ const err=edCheck(); if(err){edMsg(err,'bad');return;
     const def2=edToDef(); const rows=[];
     rows.push(r.sols===1?'<div class="ok">✓ Solución única. ¡Así me gustan!</div>':`<div class="warn">• Tiene ${r.sols>=1000?'más de mil':r.sols} soluciones. Si quieres que sea más ingenioso, cierra los caminos alternativos.</div>`);
     rows.push(`<div>👣 Solución más corta: <b>${r.path.length} pasos</b> · par para las estrellas: ${def2.par}</div>`);
+    try{ const sh=edShortest(def,200000); if(sh&&sh.count) rows.push(sh.count===1?'<div class="ok">✓ Un único camino de longitud mínima.</div>':`<div class="warn">• Hay <b>${sh.count}</b> caminos igual de cortos (${sh.len} pasos). Con uno solo el nivel es más limpio: cierra los equivalentes.</div>`); }catch(e){}
     const nGem=(defG.map.join('').match(/[$ghR]/g)||[]).length;
     if(nGem){ const gL=edBfs(defG,250000,true); let free=0;
       try{ const L2=parseLevel(defG); let st=L2.init; for(const ch of r.path){ const q=tryMove(L2,st,ARW.indexOf(ch)); if(!q) break; st=q.s; } free=st.gems; }catch(e){}
