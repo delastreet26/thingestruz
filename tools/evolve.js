@@ -20,8 +20,10 @@ function mutate(g){ const n={grid:g.grid.map(r=>r.slice()),attrs:Object.assign({
     else if(op===8){ const ks=Object.keys(n.attrs).filter(q=>/^[URDL][pqrsPQRSxX012]/.test(String(n.attrs[q]))); if(ks.length){ const q=ks[rint(ks.length)],v=String(n.attrs[q]); const gs=[...new Set(ks.map(z=>String(n.attrs[z])[1]))]; n.attrs[q]=v[0]+gs[rint(gs.length)]+v.slice(2); } }
     else { const ks=Object.keys(n.attrs).filter(q=>/^[1-4]$/.test(String(n.attrs[q]))); if(ks.length>1){ const a=ks[rint(ks.length)],b=ks[rint(ks.length)],t=n.attrs[a]; n.attrs[a]=n.attrs[b]; n.attrs[b]=t; } } }
   return n; }
+function minRemain(L){ const {tryMove,remaining}=require('./core.js'); const key=s=>s.p+'|'+s.keys+'|'+s.ph+'|'+s.gems+'|'+s.ice.join(',')+'|'+s.sw+'|'+Buffer.from(s.r).toString('latin1')+Buffer.from(s.type).toString('latin1');
+  const seen=new Set([key(L.init)]); let fr=[L.init],best=remaining(L.init); for(let depth=0;fr.length&&depth<80&&seen.size<40000;depth++){ const nx=[]; for(const st of fr) for(let d=0;d<4;d++){ const r=tryMove(L,st,d); if(!r||r.s.dead) continue; const k=key(r.s); if(seen.has(k)) continue; seen.add(k); const rem=remaining(r.s); if(rem<best) best=rem; nx.push(r.s); } fr=nx; } return best; }
 function cost(def){ let L; try{ L=parseLevel(def); }catch(e){ return {c:1e7}; } if(L.start<0||L.exit<0) return {c:1e7}; if(typeof zapped==='function'&&zapped(L,L.init,L.start)) return {c:1e6};
-  const ns=nshort(def,90000); if(!ns) return {c:1e5}; let c=0; if(ns.count!==1) c+=300+Math.min(ns.count,500)/2; const lo=MINL-ns.len,hi=ns.len-MAXL; if(lo>0) c+=40*lo; if(hi>0) c+=40*hi;
+  const ns=nshort(def,90000); if(!ns) return {c:1e4+25*minRemain(L)}; let c=0; if(ns.count!==1) c+=300+Math.min(ns.count,500)/2; const lo=MINL-ns.len,hi=ns.len-MAXL; if(lo>0) c+=40*lo; if(hi>0) c+=40*hi;
   if(c>0) return {c,len:ns.len};
   const fl=audit(def).length+auditInst(def).length; c+=120*fl; const ins=insight(def); if(!ins) return {c:1e5};
   c+=Math.max(0,AHA-ins.aha)+12*Math.max(0,TRAPS-(ins.trapSteps||0))+Math.max(0,EFFORT-(ins.effortRatio||0))/3+(ins.randomWin>0.5?40:0);
@@ -30,7 +32,7 @@ const t0=Date.now(),found=[],tpl=base;let cur=toGrid(base),curC=cost(base),it=0,
 const b0=curC;console.log('planta',TAG,base.name,'inicio: coste',Math.round(b0.c),'pasos',b0.len,'piezas que no aportan',b0.fl);
 while(Date.now()-t0<SEC*1000&&found.length<2){ it++; const cand=mutate(cur); const d=toDef(cand,tpl); const r=cost(d);
   if(r.c<best.c){ best=r; best.d=d; if(process.env.DEBUG) console.log('mejor',Math.round(r.c),JSON.stringify({len:r.len,fl:r.fl,aha:r.aha,traps:r.traps,effort:r.effort,azar:r.azar})); }
-  { const T=+process.env.TEMP||25; const dlt=r.c-curC.c; if(dlt<=0||(r.c<1e4&&Math.random()<Math.exp(-dlt/T))){ cur=cand; curC=r; } }
+  { const T=+process.env.TEMP||25; const dlt=r.c-curC.c; if(dlt<=0||(r.c<1e6&&Math.random()<Math.exp(-dlt/T))){ cur=cand; curC=r; } }
   if(r.c===0&&!found.some(f=>f.map.join('')===d.map.join(''))){ found.push(d); fs.writeFileSync('/tmp/ev_'+TAG+'.json',JSON.stringify(found.map(x=>Object.assign({},x,{_len:r.len,_aha:r.aha,_traps:r.traps,_effort:r.effort}))));cur=toGrid(base);curC=cost(base);restarts++; }
-  if(it%400===0&&curC.c>=1e5){ cur=toGrid(base); curC=cost(base); } }
+  if(it%4000===0&&curC.c>=1e6){ cur=toGrid(base); curC=cost(base); } }
 console.log('planta',TAG,'iteraciones',it,'encontrados',found.length);for(const f of found.slice(0,1))console.log(f.map.join('\n'));

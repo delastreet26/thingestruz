@@ -514,6 +514,8 @@ window.TZ_PACK={d:{
 "Dos vías y dos vagonetas: elige bien cuál tomar primero.": "Two tracks and two carts: choose which to take first.",
 "Palanca sobre hielo": "Lever on Ice",
 "Cuenta dónde frenas antes de tirar de la palanca.": "Count where you stop before you pull the lever.",
+"Palancas cruzadas": "Crossed Levers",
+"Un rayo obedece a las dos palancas a la vez; el otro, solo a una.": "One beam obeys both levers at once; the other, only one.",
 "Cargando…": "Loading…",
 "Primer paso": "First Step",
 "Desliza el dedo por cualquier parte de la pantalla: el muñeco irá hacia allí. Pisa todas las baldosas y baja.": "Swipe anywhere on the screen and your character goes that way. Step on every tile and go down.",
