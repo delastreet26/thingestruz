@@ -1,6 +1,6 @@
 // niveles con palancas numeradas, rayos/ventiladores por grupo y piezas sueltas. Configuraciones en levgen.json:  CFG=l1 node levgen.js [segundos]
 // cfg: {w,h,floors?,nk (palancas),em:[grupos de rayos],fan:[grupos de ventiladores],pieces:"MIF",minl,maxl,aha,pv}
-const fs=require('fs'),path=require('path');const {parseLevel}=require('./core.js');const {nshort,solveInfo}=require('./genr.js');const {insight}=require('./insight.js');
+const fs=require('fs'),path=require('path');const {parseLevel}=require('./core.js');const {nshort,solveInfo}=require('./genr.js');const {insight}=require('./insight.js');const {audit}=require('./auditlib.js');const {auditInst}=require('./instaudit.js');
 const C=JSON.parse(fs.readFileSync(path.resolve(__dirname,'levgen.json'),'utf8'))[process.env.CFG];if(!C){console.log('configuración desconocida');process.exit(1);}
 const SEC=+process.argv[2]||200,W=C.w,floors=C.floors||[C.h],NK=C.nk===undefined?2:C.nk,PV=C.pv===undefined?.1:C.pv;
 const rows=[];floors.forEach((n,i)=>{for(let k=0;k<n;k++)rows.push(i);if(i<floors.length-1)rows.push(-1);});const H=rows.length;
@@ -22,6 +22,6 @@ while(Date.now()-t0<SEC*1000){tries++;const m=Array.from({length:H},(_,y)=>Array
   const def={name:'n',map};if(NK)def.lever=Array.from({length:NK},(_,i)=>String(i+1));if(emL.length)def.em=emL;if(fanL.length)def.fan=fanL;
   let L;try{L=parseLevel(def);}catch(e){continue;}if(L.start<0||L.exit<0)continue;if(typeof zapped==='function'&&zapped(L,L.init,L.start))continue;
   const ns=nshort(def,150000);if(!ns||ns.count!==1||ns.len<(C.minl||10)||ns.len>(C.maxl||34))continue;uniq++;
-  const ins=insight(def);if(!ins||ins.decorative.some(c=>!(C.ignore||'').includes(c))||ins.randomWin>1||ins.aha<(C.aha||45)||(ins.trapSteps||0)<(C.traps||0))continue;const inf=solveInfo(def,150000);
+  const ins=insight(def);if(!ins||ins.decorative.some(c=>!(C.ignore||'').includes(c))||ins.randomWin>1||ins.aha<(C.aha||45)||(ins.trapSteps||0)<(C.traps||0)||(ins.effortRatio||0)<(C.effort||0))continue;const inf=solveInfo(def,150000);if(C.audit!==false&&(audit(def).length||auditInst(def).length))continue;
   out.push({map,lever:def.lever,em:def.em,fan:def.fan,len:ns.len,aha:ins.aha,azar:ins.randomWin,sol:inf&&inf.path});out.sort((a,b)=>b.aha-a.aha||a.len-b.len);fs.writeFileSync('/tmp/lg_'+process.env.CFG+'.json',JSON.stringify(out.slice(0,8),null,1));}
 console.log(process.env.CFG,'intentos',tries,'únicos',uniq,'aceptados',out.length);for(const v of out.slice(0,2))console.log(v.map.join('\n'),'\nem',JSON.stringify(v.em),'fan',JSON.stringify(v.fan),'pasos',v.len,'ajá',v.aha,'azar',v.azar+'%\n');
