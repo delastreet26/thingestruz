@@ -29,6 +29,7 @@ while(Date.now()-t0<SEC*1000){ const r0=Math.random(); const kind=r0<.45?'b':(r0
   const d=Object.assign({},def,{map}); let L; try{L=parseLevel(d);}catch(e){continue;} if(L.start<0||L.exit<0||L.gemsTotal!==g0) continue;
   const ns=nshort(d,60000); if(!ns||ns.count!==1) continue;
   if(kind==='b'&&(ns.len<base.len*1.1||ns.len>base.len*1.8)) continue; if((kind==='c'||kind==='m')&&(ns.len<base.len*.8||ns.len>base.len*1.5)) continue;
+  { const Lz=parseLevel(d); if(Lz.start>=0&&zapped(Lz,Lz.init,Lz.start)) continue; } // never start inside a beam
   const ins=insight(d); if(!ins) continue; if(g0){ const ga=allGems(d); if(!ga) continue; if(!canSkipGems(d)) continue; } if(ins.decorative.some(c=>c!=='X')) continue; if(kind==='m'&&ins.decorative.some(c=>ADD.includes(c))) continue;
   if(kind==='b'&&!(ins.aha>=base.aha&&ins.effortRatio>=base.effortRatio*1.3)) continue;
   const sol=shortest(d).join('');

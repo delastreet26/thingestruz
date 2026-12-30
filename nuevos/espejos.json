@@ -25,7 +25,9 @@
    "len": 20,
    "aha": 72,
    "zone": 19,
-   "mecanicas": "espejo + rayo"
+   "mecanicas": "espejo + rayo",
+   "bad": 1,
+   "why": "el personaje empieza dentro de un rayo"
   },
   {
    "id": "M2",
@@ -77,7 +79,9 @@
    "len": 19,
    "aha": 61,
    "zone": 19,
-   "mecanicas": "tres espejos + rayo"
+   "mecanicas": "tres espejos + rayo",
+   "bad": 1,
+   "why": "el personaje empieza dentro de un rayo"
   },
   {
    "id": "M4",
