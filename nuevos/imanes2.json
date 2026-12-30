@@ -1,0 +1,218 @@
+{
+ "nota": "Imanes originales y mezclas (30-dic-2026). Ya están en la torre (zona 25).",
+ "en_la_torre": true,
+ "niveles": [
+  {
+   "id": "IM11",
+   "name": "El anillo",
+   "tip": "Un imán en el centro y baldosas de color por todas partes.",
+   "en": {
+    "name": "Magnet Ring",
+    "tip": "A magnet in the middle and coloured tiles everywhere."
+   },
+   "map": [
+    "S..a.",
+    "e..e.",
+    ".e@..",
+    "e...#",
+    "a.e.E"
+   ],
+   "extra": {},
+   "len": 20,
+   "aha": 87
+  },
+  {
+   "id": "IM12",
+   "name": "Cruce de campos",
+   "tip": "Dos imanes: manda el que está más cerca de ti.",
+   "en": {
+    "name": "Crossing Fields",
+    "tip": "Two magnets: the one closer to you rules."
+   },
+   "map": [
+    "...S@",
+    "....@",
+    ".....",
+    "a....",
+    "..e.E"
+   ],
+   "extra": {},
+   "len": 20,
+   "aha": 90
+  },
+  {
+   "id": "IM13",
+   "name": "Portal y campo",
+   "tip": "Un portal puede dejarte dentro de un campo.",
+   "en": {
+    "name": "Portal and Field",
+    "tip": "A portal can drop you inside a field."
+   },
+   "map": [
+    "E...@",
+    "P.#..",
+    "...P.",
+    ".....",
+    "#a...",
+    "#S..."
+   ],
+   "extra": {},
+   "len": 22,
+   "aha": 90
+  },
+  {
+   "id": "IM14",
+   "name": "El otro piso",
+   "tip": "Una escotilla junto al imán te deja caer al piso de abajo.",
+   "en": {
+    "name": "The Other Floor",
+    "tip": "A hatch next to the magnet drops you to the floor below."
+   },
+   "map": [
+    "SaT@#",
+    "..a..",
+    ".....",
+    "-----",
+    "##...",
+    ".....",
+    "..E.."
+   ],
+   "extra": {},
+   "len": 23,
+   "aha": 70
+  },
+  {
+   "id": "IM15",
+   "name": "Imán y viento",
+   "tip": "El imán gana al viento mientras actúa.",
+   "en": {
+    "name": "Magnet and Wind",
+    "tip": "The magnet beats the wind while it acts."
+   },
+   "map": [
+    ".a..S",
+    ".....",
+    "E....",
+    "..V.@",
+    "..#e.",
+    "....."
+   ],
+   "extra": {
+    "fan": [
+     "D2"
+    ]
+   },
+   "len": 24,
+   "aha": 90
+  },
+  {
+   "id": "IM16",
+   "name": "El peaje del rayo",
+   "tip": "Un rayo en el carril del vuelo te electrocuta: la palanca lo apaga.",
+   "en": {
+    "name": "The Beam Toll",
+    "tip": "A beam in the flight lane zaps you: the lever switches it off."
+   },
+   "map": [
+    "E@..Z",
+    "....a",
+    "S#...",
+    "e....",
+    ".....",
+    "....K"
+   ],
+   "extra": {
+    "em": [
+     "Dp"
+    ],
+    "lever": [
+     "1"
+    ]
+   },
+   "len": 24,
+   "aha": 90
+  },
+  {
+   "id": "IM17",
+   "name": "Interruptor al vuelo",
+   "tip": "Aterrizar sobre un interruptor lo pulsa.",
+   "en": {
+    "name": "Switch in Flight",
+    "tip": "Landing on a switch presses it."
+   },
+   "map": [
+    "#....",
+    ".....",
+    "...E@",
+    "#.G..",
+    ".oS..",
+    "a...."
+   ],
+   "extra": {},
+   "len": 25,
+   "aha": 88
+  },
+  {
+   "id": "IM18",
+   "name": "Imán y cerradura",
+   "tip": "Un candado corta el campo hasta que lo abres.",
+   "en": {
+    "name": "Magnet and Lock",
+    "tip": "A lock cuts the field until you open it."
+   },
+   "map": [
+    ".Sa.L",
+    ".....",
+    "..e..",
+    "..C..",
+    ".....",
+    "..@E."
+   ],
+   "extra": {},
+   "len": 26,
+   "aha": 90
+  },
+  {
+   "id": "IM19",
+   "name": "Laberinto magnético",
+   "tip": "Varios imanes y baldosas de color: una cadena de vuelos.",
+   "en": {
+    "name": "Magnetic Maze",
+    "tip": "Several magnets and coloured tiles: a chain of flights."
+   },
+   "map": [
+    "#...a",
+    ".a...",
+    ".S.#.",
+    "...e@",
+    ".....",
+    "...#.",
+    "@..E."
+   ],
+   "extra": {},
+   "len": 27,
+   "aha": 86
+  },
+  {
+   "id": "IM20",
+   "name": "Tirachinas",
+   "tip": "Una baldosa roja pegada al imán relanza a quien aterriza en ella.",
+   "en": {
+    "name": "Slingshot",
+    "tip": "A red tile next to the magnet relaunches whoever lands on it."
+   },
+   "map": [
+    "..@..",
+    "..ea.",
+    ".a..a",
+    "a....",
+    "aa.a.",
+    "a.X..",
+    "SX#.E"
+   ],
+   "extra": {},
+   "len": 28,
+   "aha": 89
+  }
+ ]
+}

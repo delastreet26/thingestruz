@@ -20,7 +20,7 @@ while(Date.now()-t0<SEC*1000){tries++;const m=Array.from({length:H},(_,y)=>Array
   // read order -> lists
   const emL=[],fanL=[];let ei=0,fi=0;for(const r of map)for(const c of r){if(c==='Z')emL.push('URDL'[rint(4)]+(C.em||[])[ei++]);if(c==='V')fanL.push('URDL'[rint(4)]+(C.fan||[])[fi++]);}
   const def={name:'n',map};if(NK)def.lever=Array.from({length:NK},(_,i)=>String(i+1));if(emL.length)def.em=emL;if(fanL.length)def.fan=fanL;
-  let L;try{L=parseLevel(def);}catch(e){continue;}if(L.start<0||L.exit<0)continue;
+  let L;try{L=parseLevel(def);}catch(e){continue;}if(L.start<0||L.exit<0)continue;if(typeof zapped==='function'&&zapped(L,L.init,L.start))continue;
   const ns=nshort(def,150000);if(!ns||ns.count!==1||ns.len<(C.minl||10)||ns.len>(C.maxl||34))continue;uniq++;
   const ins=insight(def);if(!ins||ins.decorative.some(c=>!(C.ignore||'').includes(c))||ins.randomWin>1||ins.aha<(C.aha||45)||(ins.trapSteps||0)<(C.traps||0))continue;const inf=solveInfo(def,150000);
   out.push({map,lever:def.lever,em:def.em,fan:def.fan,len:ns.len,aha:ins.aha,azar:ins.randomWin,sol:inf&&inf.path});out.sort((a,b)=>b.aha-a.aha||a.len-b.len);fs.writeFileSync('/tmp/lg_'+process.env.CFG+'.json',JSON.stringify(out.slice(0,8),null,1));}

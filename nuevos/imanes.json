@@ -216,5 +216,6 @@
    "zone": 25,
    "mecanicas": "imán"
   }
- ]
+ ],
+ "en_la_torre": true
 }
