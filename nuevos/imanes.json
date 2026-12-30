@@ -1,27 +1,26 @@
 {
- "nota": "Prototipo de imanes (30-dic-2026): bloque imán @, baldosa azul a (atrae), baldosa roja e (repele). Aún NO están en la torre.",
+ "nota": "Escalera de imanes (30-dic-2026): tableros pequeños, de fácil a complicado, una idea por nivel (ver nuevos/ideas-imanes.md). Aún NO están en la torre.",
  "niveles": [
   {
    "id": "IM1",
    "name": "Atraído",
-   "tip": "Una baldosa azul y un imán al otro lado del hueco: deja que te atraiga.",
+   "tip": "Una baldosa azul y un imán: deja que te atraiga.",
    "en": {
     "name": "Pulled",
-    "tip": "A blue tile and a magnet across the gap: let it pull you."
+    "tip": "A blue tile and a magnet: let it pull you."
    },
    "map": [
-    "#.E.@",
-    "#.#..",
-    "#.a..",
-    "..#S.",
-    ".....",
-    "....."
+    "####",
+    "S..@",
+    "...#",
+    ".a.E",
+    "...."
    ],
-   "sol": "2330322111100003233003",
-   "len": 22,
-   "aha": 84,
+   "sol": "222100022210",
+   "len": 12,
+   "aha": 57,
    "zone": 25,
-   "mecanicas": "imán + baldosas de polaridad"
+   "mecanicas": "imán"
   },
   {
    "id": "IM2",
@@ -32,40 +31,190 @@
     "tip": "The red tile throws you away from the magnet: choose where from."
    },
    "map": [
-    "#....",
-    "....E",
-    ".#@.S",
-    ".#e..",
-    ".....",
-    "#..##"
+    "E.e.",
+    "....",
+    "#...",
+    "S...",
+    "#@##"
    ],
-   "sol": "321233030300010121012",
-   "len": 21,
-   "aha": 71,
+   "sol": "1110003223230",
+   "len": 13,
+   "aha": 63,
    "zone": 25,
-   "mecanicas": "imán + baldosas de polaridad"
+   "mecanicas": "imán"
   },
   {
    "id": "IM3",
-   "name": "Dos polaridades",
-   "tip": "El orden de las baldosas azul y roja decide a dónde vuelas.",
+   "name": "Azul y roja",
+   "tip": "Dos polaridades: piensa en qué orden pisarlas.",
    "en": {
-    "name": "Two Polarities",
-    "tip": "The order of the blue and red tiles decides where you fly."
+    "name": "Blue and Red",
+    "tip": "Two polarities: think about the order to step on them."
    },
    "map": [
-    "..#.E",
-    ".e...",
-    ".....",
-    "@....",
-    "..S..",
-    "....a"
+    "...#",
+    ".a..",
+    "S...",
+    "#...",
+    "E.e@"
    ],
-   "sol": "1123333100300121223010301",
-   "len": 25,
+   "sol": "10301121032321",
+   "len": 14,
+   "aha": 73,
+   "zone": 25,
+   "mecanicas": "imán"
+  },
+  {
+   "id": "IM4",
+   "name": "Dos azules",
+   "tip": "Dos baldosas azules y un solo imán: elige cuál pisar primero.",
+   "en": {
+    "name": "Two Blues",
+    "tip": "Two blue tiles and one magnet: choose which to step on first."
+   },
+   "map": [
+    "...#",
+    ".a..",
+    "....",
+    "...#",
+    ".S##",
+    ".aE@"
+   ],
+   "sol": "0101030332123222",
+   "len": 16,
+   "aha": 66,
+   "zone": 25,
+   "mecanicas": "imán"
+  },
+  {
+   "id": "IM5",
+   "name": "Imán y doble",
+   "tip": "Una baldosa doble y un imán: piensa cuándo pisarla.",
+   "en": {
+    "name": "Magnet and Double",
+    "tip": "A double tile and a magnet: think when to step on it."
+   },
+   "map": [
+    "##..",
+    "....",
+    "E...",
+    "S..e",
+    "a.2.",
+    "..@#"
+   ],
+   "sol": "220103011223123332",
+   "len": 18,
+   "aha": 78,
+   "zone": 25,
+   "mecanicas": "imán"
+  },
+  {
+   "id": "IM6",
+   "name": "El pilar",
+   "tip": "Un pilar corta el campo del imán.",
+   "en": {
+    "name": "The Pillar",
+    "tip": "A pillar cuts the magnet field."
+   },
+   "map": [
+    "@.e.X",
+    ".....",
+    ".....",
+    "..#ES",
+    "#.a.."
+   ],
+   "sol": "233303211030121232",
+   "len": 18,
+   "aha": 59,
+   "zone": 25,
+   "mecanicas": "imán"
+  },
+  {
+   "id": "IM7",
+   "name": "El escudo de hielo",
+   "tip": "Un bloque de hielo en la línea corta el campo del imán.",
+   "en": {
+    "name": "The Ice Shield",
+    "tip": "An ice block in the line cuts the magnet field."
+   },
+   "map": [
+    "#....",
+    "....a",
+    "..SI.",
+    "....E",
+    "...e@"
+   ],
+   "sol": "3221012000101210122",
+   "len": 19,
    "aha": 90,
    "zone": 25,
-   "mecanicas": "imán + baldosas de polaridad"
+   "mecanicas": "imán"
+  },
+  {
+   "id": "IM8",
+   "name": "Dos imanes",
+   "tip": "Dos imanes, dos campos: elige por cuál volar.",
+   "en": {
+    "name": "Two Magnets",
+    "tip": "Two magnets, two fields: choose which one to fly along."
+   },
+   "map": [
+    "...@E",
+    ".e...",
+    "...#.",
+    ".a.#.",
+    "..S..",
+    "..#.@"
+   ],
+   "sol": "3230011033003211010000",
+   "len": 22,
+   "aha": 87,
+   "zone": 25,
+   "mecanicas": "imán"
+  },
+  {
+   "id": "IM9",
+   "name": "Imán y hielo",
+   "tip": "Hielo y campo del imán: cuenta dónde frenas.",
+   "en": {
+    "name": "Magnet and Ice",
+    "tip": "Ice and a magnet field: count where you stop."
+   },
+   "map": [
+    "=@ES.",
+    "#..ea",
+    ".....",
+    "=.#..",
+    ".....",
+    "....."
+   ],
+   "sol": "2230330012212110301000",
+   "len": 22,
+   "aha": 90,
+   "zone": 25,
+   "mecanicas": "imán"
+  },
+  {
+   "id": "IM10",
+   "name": "Cuatro polaridades",
+   "tip": "Cada aterrizaje prepara el siguiente vuelo.",
+   "en": {
+    "name": "Four Polarities",
+    "tip": "Each landing sets up the next flight."
+   },
+   "map": [
+    "..@..",
+    ".....",
+    "....a",
+    "a.@..",
+    "E.e..",
+    "....S"
+   ],
+   "sol": "301030100232300322221330",
+   "len": 24,
+   "aha": 90,
+   "zone": 25,
+   "mecanicas": "imán"
   }
  ]
 }
