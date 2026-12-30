@@ -1,0 +1,10 @@
+{"name": "Espejo con palanca", "tip": "Un espejo, un rayo y una palanca: piensa qué tienes que mover primero.", "map": ["#..##", ".....", "EK...", "#S#..", "#...Z", "#..#M"], "em": ["Dp"], "lever": ["1"]}
+{"name": "Botón de color", "tip": "El botón azul maneja la estación azul, aunque esté lejos de la vía.", "map": ["#....", "U..S.", "r..#.", "r.E..", "r.B..", "u.#.."], "btn": ["1"], "stn": ["0", "1"]}
+{"name": "Dos pisos, una palanca", "tip": "La palanca de arriba cambia lo que pasa abajo.", "map": [".....", ".#KT.", ".S#..", "-----", ".....", ".....", "..ZE."], "em": ["Rp"], "lever": ["1"]}
+{"name": "Viento con mando", "tip": "El viento solo sopla cuando tiras de la palanca: prepara antes el bloque.", "map": [".....", ".FV..", ".I...", ".....", "..K..", ".S#.E"], "fan": ["LP"], "lever": ["1"]}
+{"name": "Un rayo, un interruptor", "tip": "Piensa antes de tirar de la palanca.", "map": ["..SK#", "..Z..", "..#..", ".E#..", ".....", "....."], "em": ["Rx"], "lever": ["1"]}
+{"name": "Llave y palanca", "tip": "Primero piensa qué abre el candado y qué apaga el rayo.", "map": ["....L", ".....", ".C.ZK", ".....", ".E...", "...S."], "em": ["Up"], "lever": ["1"]}
+{"name": "Vagoneta bajo el rayo", "tip": "Palanca, rayo, vagoneta y botón: piensa qué va primero.", "map": ["K....", "Z.S#.", "..U..", "..r..", "..r..", "..u..", "..E.."], "em": ["Dp"], "lever": ["1"]}
+{"name": "Dos rayos y un bloque", "tip": "Cada palanca apaga un rayo y el bloque de hielo cierra el agua.", "map": ["...#Z", "EI..#", "K...~", "K....", "..#..", "S...Z"], "em": ["Lp", "Uq"], "lever": ["1", "2"]}
+{"name": "Cerradura y viento", "tip": "El viento se enciende o se apaga con dos palancas, y la llave decide el orden.", "map": ["C.L.#", ".....", "K.S..", "E.K..", ".V...", "....."], "fan": ["Ux"], "lever": ["1", "2"]}
+{"name": "La balsa y el rayo", "tip": "Una balsa para cruzar y un rayo que hay que apagar antes.", "map": [".....", ".SZ~.", "K...b", "....~", "..E~.", ".....", "....."], "em": ["Up"], "lever": ["1"]}
