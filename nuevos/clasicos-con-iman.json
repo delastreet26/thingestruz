@@ -1,0 +1,201 @@
+{
+ "nota": "Clásicos con imán (31-dic-2026): niveles de las 199 primeras plantas con un imán y baldosas de polaridad (o una baldosa doble o un pilar) añadidos, comprobados con la auditoría por pieza. Ya están en la torre (zonas 27 y 28).",
+ "en_la_torre": true,
+ "niveles": [
+  {
+   "id": "C1",
+   "base": "-14 Cruce helado",
+   "añade": "@2",
+   "name": "Cruce helado con imán",
+   "tip": "El clásico «Cruce helado», ahora con un imán y una baldosa doble.",
+   "en": {
+    "name": "Frozen Crossing with a Magnet",
+    "tip": "The classic “Frozen Crossing”, now with a magnet and a double tile."
+   },
+   "map": [
+    ".=..E",
+    "@=2..",
+    "====S",
+    ".=...",
+    ".=..#"
+   ],
+   "len": 18,
+   "aha": 81,
+   "baseLen": 15,
+   "baseAha": 66
+  },
+  {
+   "id": "C2",
+   "base": "-114 Vuelta obligada",
+   "añade": "@aea",
+   "name": "Vuelta obligada con imán",
+   "tip": "El clásico «Vuelta obligada», ahora con un imán y baldosas de polaridad.",
+   "en": {
+    "name": "Forced Return with a Magnet",
+    "tip": "The classic “Forced Return”, now with a magnet and polarity tiles."
+   },
+   "map": [
+    "S..a..",
+    ".P.e..",
+    "...a2P",
+    "..@#.E"
+   ],
+   "len": 20,
+   "aha": 84,
+   "baseLen": 18,
+   "baseAha": 59
+  },
+  {
+   "id": "C3",
+   "base": "-20 Cámara frigorífica",
+   "añade": "@e",
+   "name": "Cámara frigorífica con imán",
+   "tip": "El clásico «Cámara frigorífica», ahora con un imán y una baldosa roja.",
+   "en": {
+    "name": "Cold Storage with a Magnet",
+    "tip": "The classic “Cold Storage”, now with a magnet and a red tile."
+   },
+   "map": [
+    "e=.$EF",
+    "===$@I",
+    ".=....",
+    "..S.I.",
+    "......"
+   ],
+   "len": 24,
+   "aha": 86,
+   "baseLen": 22,
+   "baseAha": 59
+  },
+  {
+   "id": "C4",
+   "base": "-152 Otra vez al andén",
+   "añade": "@ae",
+   "name": "Otra vez al andén con imán",
+   "tip": "El clásico «Otra vez al andén», ahora con un imán y baldosas azul y roja.",
+   "en": {
+    "name": "Back to the Platform with a Magnet",
+    "tip": "The classic “Back to the Platform”, now with a magnet and blue and red tiles."
+   },
+   "map": [
+    "S...#E.##",
+    "..BUrru##",
+    "@...##.##",
+    "#.eurrUa#",
+    "#...#####"
+   ],
+   "len": 23,
+   "aha": 75,
+   "baseLen": 19,
+   "baseAha": 62
+  },
+  {
+   "id": "C5",
+   "base": "-29 Inundación",
+   "añade": "@a",
+   "name": "Inundación con imán",
+   "tip": "El clásico «Inundación», ahora con un imán y una baldosa azul.",
+   "en": {
+    "name": "Flood with a Magnet",
+    "tip": "The classic “Flood”, now with a magnet and a blue tile."
+   },
+   "map": [
+    "...a.",
+    "I$$E.",
+    "~@..S",
+    ".L...",
+    ".....",
+    "..C.."
+   ],
+   "len": 28,
+   "aha": 82,
+   "baseLen": 26,
+   "baseAha": 67
+  },
+  {
+   "id": "C6",
+   "base": "-149 Andén helado",
+   "añade": "@aX",
+   "name": "Andén helado con imán",
+   "tip": "El clásico «Andén helado», ahora con un imán, una baldosa azul y un pilar.",
+   "en": {
+    "name": "Frozen Platform with a Magnet",
+    "tip": "The classic “Frozen Platform”, now with a magnet, a blue tile and a pillar."
+   },
+   "map": [
+    "S...@=..#",
+    "..#.#=...",
+    "###Uru=..",
+    "E...#..X.",
+    "#####===a"
+   ],
+   "len": 27,
+   "aha": 82,
+   "baseLen": 25,
+   "baseAha": 80
+  },
+  {
+   "id": "C7",
+   "base": "-188 Cruce con atajo",
+   "añade": "@e",
+   "name": "Cruce con atajo con imán",
+   "tip": "El clásico «Cruce con atajo», ahora con un imán y una baldosa roja.",
+   "en": {
+    "name": "Shortcut Crossing with a Magnet",
+    "tip": "The classic “Shortcut Crossing”, now with a magnet and a red tile."
+   },
+   "map": [
+    "S.P~...",
+    "...b@..",
+    "...~#P.",
+    "..e~..E"
+   ],
+   "len": 27,
+   "aha": 88,
+   "baseLen": 25,
+   "baseAha": 89
+  },
+  {
+   "id": "C8",
+   "base": "-180 Archipiélago",
+   "añade": "@ae",
+   "name": "Archipiélago con imán",
+   "tip": "El clásico «Archipiélago», ahora con un imán y baldosas azul y roja.",
+   "en": {
+    "name": "Archipelago with a Magnet",
+    "tip": "The classic “Archipelago”, now with a magnet and blue and red tiles."
+   },
+   "map": [
+    "S#@~..~...",
+    "...be.b.#E",
+    "...~a.~###"
+   ],
+   "len": 30,
+   "aha": 84,
+   "baseLen": 24,
+   "baseAha": 62
+  },
+  {
+   "id": "C9",
+   "base": "-189 Dos barcas",
+   "añade": "@ee",
+   "name": "Dos barcas con imán",
+   "tip": "El clásico «Dos barcas», ahora con un imán y dos baldosas rojas.",
+   "en": {
+    "name": "Two Rafts with a Magnet",
+    "tip": "The classic “Two Rafts”, now with a magnet and two red tiles."
+   },
+   "map": [
+    "S.@~#..",
+    "...be..",
+    ".##~~..",
+    "...be..",
+    "...~#.E"
+   ],
+   "len": 37,
+   "aha": 90,
+   "baseLen": 28,
+   "baseAha": 57
+  }
+ ]
+}
