@@ -10,7 +10,7 @@ const { audit } = require('./auditlib.js');
 const html = fs.readFileSync(path.resolve(__dirname, '../index.html'), 'utf8');
 const LEVELS = eval(html.match(/const LEVELS = (\[[\s\S]*?\]);\n\/\/ LOGIC CORE/)[1]);
 const F = +process.env.FLOOR, base = LEVELS[F - 1], SEC = +process.argv[2] || 150;
-const PACKS = [['@', 'a'], ['@', 'e'], ['@', 'a', 'e'], ['@', 'a', 'a'], ['@', 'e', 'e'], ['@', 'a', 'e', 'a'], ['@', '2'], ['@', 'a', 'X']];
+const PACKS = [['@', 'a'], ['@', 'e'], ['@', 'a', 'e'], ['@', 'a', 'a'], ['@', 'e', 'e'], ['@', 'a', 'e', 'a'], ['@', '2'], ['@', 'a', 'X'], ['o', 'G'], ['C', 'L'], ['P', 'P'], ['o', 'G', '2'], ['P', 'P', '2']].concat(process.env.MAGONLY ? [] : []);
 const free = [];
 base.map.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (r[x] === '.' || r[x] === '#') free.push({ x, y }); });
 const n0 = nshort(base, 300000), b0 = insight(base);

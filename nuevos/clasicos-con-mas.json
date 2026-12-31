@@ -1,0 +1,229 @@
+{
+ "nota": "Clásicos con interruptor, llave, portales o imán (31-dic-2026), tercera pasada. Ya están en la torre (zonas 28 y 29).",
+ "en_la_torre": true,
+ "niveles": [
+  {
+   "id": "D1",
+   "base": "-4 Dos pisadas",
+   "añade": "oG2",
+   "name": "Dos pisadas con interruptor",
+   "tip": "El clásico «Dos pisadas», ahora con un interruptor, una compuerta y una baldosa doble.",
+   "en": {
+    "name": "The Crossroads with a Switch",
+    "tip": "The classic “The Crossroads”, now with a switch, a gate and a double tile."
+   },
+   "map": [
+    "S..#",
+    ".2..",
+    ".2..",
+    "G.oE"
+   ],
+   "len": 16,
+   "aha": 80,
+   "baseLen": 14,
+   "baseAha": 66
+  },
+  {
+   "id": "D2",
+   "base": "-136 Vía muerta",
+   "añade": "PP2",
+   "name": "Vía muerta con portales",
+   "tip": "El clásico «Vía muerta», ahora con dos portales y una baldosa doble.",
+   "en": {
+    "name": "Dead Track with Portals",
+    "tip": "The classic “Dead Track”, now with two portals and a double tile."
+   },
+   "map": [
+    "S..#P2u.P",
+    ".....#r##",
+    "..K.UrJ##",
+    "..E..#r##",
+    "Z#...####"
+   ],
+   "len": 24,
+   "aha": 79,
+   "baseLen": 22,
+   "baseAha": 67
+  },
+  {
+   "id": "D3",
+   "base": "-41 Brisa",
+   "añade": "oG2",
+   "name": "Brisa con interruptor",
+   "tip": "El clásico «Brisa», ahora con un interruptor, una compuerta y una baldosa doble.",
+   "en": {
+    "name": "Breeze with a Switch",
+    "tip": "The classic “Breeze”, now with a switch, a gate and a double tile."
+   },
+   "map": [
+    "V.G.E",
+    ".....",
+    "2....",
+    "..S.o"
+   ],
+   "len": 17,
+   "aha": 79,
+   "baseLen": 14,
+   "baseAha": 40
+  },
+  {
+   "id": "D4",
+   "base": "-103 Hielo por el portal",
+   "añade": "CL",
+   "name": "Hielo por el portal con llave",
+   "tip": "El clásico «Hielo por el portal», ahora con una llave y un candado.",
+   "en": {
+    "name": "Ice Through the Portal with a Key",
+    "tip": "The classic “Ice Through the Portal”, now with a key and a lock."
+   },
+   "map": [
+    "S...#..",
+    "P.I.C..",
+    "....LFP",
+    "....#.E"
+   ],
+   "len": 23,
+   "aha": 79,
+   "baseLen": 21,
+   "baseAha": 69
+  },
+  {
+   "id": "D5",
+   "base": "-132 Dos vías",
+   "añade": "oG2",
+   "name": "Dos vías con interruptor",
+   "tip": "El clásico «Dos vías», ahora con un interruptor, una compuerta y una baldosa doble.",
+   "en": {
+    "name": "Two Tracks with a Switch",
+    "tip": "The classic “Two Tracks”, now with a switch, a gate and a double tile."
+   },
+   "map": [
+    "S...###..",
+    "#..Uru#..",
+    "###G#.#..",
+    "###2#.#..",
+    "##.urU...",
+    "#####o..E"
+   ],
+   "len": 31,
+   "aha": 79,
+   "baseLen": 25,
+   "baseAha": 56
+  },
+  {
+   "id": "D6",
+   "base": "-21 La llave olvidada",
+   "añade": "oG2",
+   "name": "La llave olvidada con interruptor",
+   "tip": "El clásico «La llave olvidada», ahora con un interruptor, una compuerta y una baldosa doble.",
+   "en": {
+    "name": "The Forgotten Key with a Switch",
+    "tip": "The classic “The Forgotten Key”, now with a switch, a gate and a double tile."
+   },
+   "map": [
+    ".C..",
+    "..2G",
+    ".So.",
+    "..L.",
+    "....",
+    "#E##"
+   ],
+   "len": 21,
+   "aha": 90,
+   "baseLen": 19,
+   "baseAha": 72
+  },
+  {
+   "id": "D7",
+   "base": "-24 Archivo muerto",
+   "añade": "oG2",
+   "name": "Archivo muerto con interruptor",
+   "tip": "El clásico «Archivo muerto», ahora con un interruptor, una compuerta y una baldosa doble.",
+   "en": {
+    "name": "Dead Archive with a Switch",
+    "tip": "The classic “Dead Archive”, now with a switch, a gate and a double tile."
+   },
+   "map": [
+    "$...E",
+    "$.oL.",
+    "#.2..",
+    "G2C..",
+    "S...#"
+   ],
+   "len": 22,
+   "aha": 89,
+   "baseLen": 20,
+   "baseAha": 46
+  },
+  {
+   "id": "D8",
+   "base": "-187 Barca de ida, tren de vuelta",
+   "añade": "@ee",
+   "name": "Barca de ida, tren de vuelta con imán",
+   "tip": "El clásico «Barca de ida, tren de vuelta», ahora con un imán y dos baldosas rojas.",
+   "en": {
+    "name": "Boat Out, Train Back with a Magnet",
+    "tip": "The classic “Boat Out, Train Back”, now with a magnet and two red tiles."
+   },
+   "map": [
+    "S#.~.e.#",
+    "...be...",
+    "#@#~....",
+    "..E###..",
+    "urrrrrrU"
+   ],
+   "len": 26,
+   "aha": 87,
+   "baseLen": 24,
+   "baseAha": 74
+  },
+  {
+   "id": "D9",
+   "base": "-40 Deshielo",
+   "añade": "@a",
+   "name": "Deshielo con imán",
+   "tip": "El clásico «Deshielo», ahora con un imán y una baldosa azul.",
+   "en": {
+    "name": "Thaw with a Magnet",
+    "tip": "The classic “Thaw”, now with a magnet and a blue tile."
+   },
+   "map": [
+    "F..I..",
+    "......",
+    "EX..a.",
+    "##S...",
+    "#$.2I.",
+    "@$..~."
+   ],
+   "len": 31,
+   "aha": 90,
+   "baseLen": 29,
+   "baseAha": 90
+  },
+  {
+   "id": "D10",
+   "base": "-55 Viaje redondo",
+   "añade": "oG",
+   "name": "Viaje redondo con interruptor",
+   "tip": "El clásico «Viaje redondo», ahora con un interruptor y una compuerta.",
+   "en": {
+    "name": "Round Trip Portal with a Switch",
+    "tip": "The classic “Round Trip Portal”, now with a switch and a gate."
+   },
+   "map": [
+    "...S#",
+    "..P.V",
+    "....#",
+    "oG###",
+    ".....",
+    ".X.P.",
+    ".....",
+    "....E"
+   ],
+   "len": 29,
+   "aha": 90,
+   "baseLen": 27,
+   "baseAha": 90
+  }
+ ]
+}
