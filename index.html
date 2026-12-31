@@ -1808,7 +1808,7 @@ function addVarBranch(row,i,nx){
     const b=document.createElement('button'); b.type='button'; b.className='vsq '+q.state; b.style.left=x; b.setAttribute('aria-label','Variante '+v.k+' de la planta '+floorLabel(i));
     b.innerHTML=v.k+(q.state==='lock'?'<span class="k">🔒</span>':q.state==='done'?'<span class="k">★</span>':''); b.onclick=()=>varCard(i,v.k); row.appendChild(b);
     const t=document.createElement('div'); t.className='vrq '+(q.state==='done'?'done':q.state==='open'?'open':q.afford?'afford':''); t.style.left=x;
-    t.textContent=q.state==='done'?'superada':q.label; row.appendChild(t); });
+    t.textContent=q.state==='done'?'★'.repeat(q.done.stars)+'☆'.repeat(3-q.done.stars):q.label; row.appendChild(t); });
 }
 function varCard(i,k){
   const v=varsOf(i).find(q=>q.k===k); if(!v) return; const q=varStatus(i,k), r=q.r, base=LEVELS[i];
@@ -1837,9 +1837,15 @@ function varPlayWin(){
   save.vdone=save.vdone||{}; save.vdone[key]={stars:Math.max(prev?prev.stars:0,stars),best:prev&&prev.best!=null?Math.min(prev.best,moves):moves};
   const d=today(); if(save.lastWinDay!==d){save.streak=(save.lastWinDay===d-1?save.streak:0)+1;save.lastWinDay=d;} save.best=Math.max(save.best|0,save.streak|0);
   persist();
-  modal('<h2>Variante superada</h2><div class="stars" id="starRow"><span>⭐</span><span>⭐</span><span>⭐</span></div><p class="sub"><span>Planta '+floorLabel(i)+'</span> · '+k+'</p><p class="sub">'+moves+' pasos</p>'
+  const rows=[['Superar la variante',true],['Sin usar «Atrás»',s2],[L.gemsTotal?'Todas las gemas ('+S.gems+'/'+L.gemsTotal+')':'A la primera, sin reiniciar',s3]];
+  if(hintsUsed) rows.push(['Sin pistas (con pista, máximo 2 ⭐)',false]);
+  const best=save.vdone[key].best, nv=varsOf(i), nxt=nv[nv.findIndex(q=>q.k===k)+1], nq=nxt&&varStatus(i,nxt.k);
+  modal('<h2>Variante superada</h2><div class="stars" id="starRow"><span>⭐</span><span>⭐</span><span>⭐</span></div>'
+    +'<div class="starlist">'+rows.map(r=>'<span class="'+(r[1]?'ok':'no')+'">'+(r[1]?'★':'☆')+'</span><span>'+r[0]+'</span>').join('')+'</div>'
+    +'<p class="sub"><span>Planta '+floorLabel(i)+'</span> · '+k+' · '+moves+' pasos'+(prev?' · mejor: '+best+' pasos':'')+'</p>'
+    +(nq&&nq.met?'<button type="button" class="cta" data-a="nextv">Siguiente variante: '+nxt.k+'</button>':'')
     +'<div class="btn3"><button type="button" data-a="retry">Repetir</button><button type="button" class="primary" data-a="map">Mapa</button></div>',
-    {retry:()=>startVariant(i,k),map:()=>{show('map');renderMap();}});
+    {nextv:()=>startVariant(i,nxt.k),retry:()=>startVariant(i,k),map:()=>{show('map');renderMap();}});
   [...document.querySelectorAll('#starRow span')].forEach((el,n)=>{ if(n<stars) setTimeout(()=>{el.classList.add('on');sfx('star'+n);},250+n*280); });
 }
 function drawPath(){
