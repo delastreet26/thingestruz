@@ -1,0 +1,138 @@
+{
+ "nota": "Variantes mejoradas de niveles ya creados (31-dic-2026): se añade una pieza o una pareja de piezas y se comprueba con la auditoría por pieza. Ya están en la torre (zona 27).",
+ "en_la_torre": true,
+ "niveles": [
+  {
+   "id": "R1",
+   "base": "Palanca sobre hielo",
+   "añade": "2",
+   "name": "Palanca sobre hielo con doble",
+   "tip": "Cuenta dónde frenas y no olvides la baldosa doble.",
+   "en": {
+    "name": "Lever on Ice With a Double",
+    "tip": "Count where you stop, and do not forget the double tile."
+   },
+   "map": [
+    "..KS=",
+    "...==",
+    ".....",
+    "#....",
+    "#.Z..",
+    "E=2.."
+   ],
+   "len": 25,
+   "aha": 85,
+   "effort": 54
+  },
+  {
+   "id": "R2",
+   "base": "Dos imanes",
+   "añade": "oG",
+   "name": "Dos imanes y compuerta",
+   "tip": "Un interruptor abre la compuerta: ¿cuándo te conviene pisarlo?",
+   "en": {
+    "name": "Two Magnets and a Gate",
+    "tip": "A switch opens the gate: when is it best to step on it?"
+   },
+   "map": [
+    "...@E",
+    ".e...",
+    "...G.",
+    ".a.o.",
+    "..S..",
+    "..#.@"
+   ],
+   "len": 24,
+   "aha": 88,
+   "effort": 929
+  },
+  {
+   "id": "R3",
+   "base": "Imán y hielo",
+   "añade": "PP",
+   "name": "Imán, hielo y portales",
+   "tip": "Imán, hielo y un par de portales: piensa por dónde entrar.",
+   "en": {
+    "name": "Magnet, Ice and Portals",
+    "tip": "Magnet, ice and a pair of portals: think where to enter."
+   },
+   "map": [
+    "=@ES.",
+    "P..ea",
+    ".....",
+    "=.#..",
+    ".....",
+    ".P..."
+   ],
+   "len": 24,
+   "aha": 88,
+   "effort": 81
+  },
+  {
+   "id": "R4",
+   "base": "Portal y campo",
+   "añade": "CL",
+   "name": "Portal, campo y llave",
+   "tip": "La llave abre el candado: ¿antes o después del vuelo?",
+   "en": {
+    "name": "Portal, Field and Key",
+    "tip": "The key opens the lock: before or after the flight?"
+   },
+   "map": [
+    "E...@",
+    "P.#..",
+    "...P.",
+    "..C..",
+    "La...",
+    "#S..."
+   ],
+   "len": 24,
+   "aha": 90,
+   "effort": 176
+  },
+  {
+   "id": "R5",
+   "base": "El peaje del rayo",
+   "añade": "2",
+   "name": "El peaje con doble",
+   "tip": "Una baldosa doble, un rayo y un imán.",
+   "en": {
+    "name": "The Toll With a Double",
+    "tip": "A double tile, a beam and a magnet."
+   },
+   "map": [
+    "E@..Z",
+    "..2.a",
+    "S#...",
+    "e....",
+    ".....",
+    "....K"
+   ],
+   "len": 26,
+   "aha": 90,
+   "effort": 289
+  },
+  {
+   "id": "R6",
+   "base": "Imán y cerradura",
+   "añade": "2",
+   "name": "Imán, cerradura y doble",
+   "tip": "Una baldosa doble se suma a la llave y al candado.",
+   "en": {
+    "name": "Magnet, Lock and Double",
+    "tip": "A double tile joins the key and the lock."
+   },
+   "map": [
+    ".Sa.L",
+    "2....",
+    "..e..",
+    "..C..",
+    ".....",
+    "..@E."
+   ],
+   "len": 29,
+   "aha": 90,
+   "effort": 601
+  }
+ ]
+}

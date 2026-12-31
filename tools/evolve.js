@@ -3,7 +3,9 @@
 const fs=require('fs'),path=require('path');const {parseLevel}=require('./core.js');const {nshort,solveInfo}=require('./genr.js');const {insight}=require('./insight.js');const {audit}=require('./auditlib.js');const {auditInst}=require('./instaudit.js');
 const html=fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8');const LEVELS=eval(html.match(/const LEVELS = (\[[\s\S]*?\]);\n\/\/ LOGIC CORE/)[1]);
 const base=process.env.FILE?JSON.parse(fs.readFileSync(process.env.FILE,'utf8')):LEVELS[+process.env.FLOOR-1];const TAG=process.env.FLOOR||path.basename(process.env.FILE||'x','.json');
-const SEC=+process.argv[2]||240,MINL=+process.env.MINL||0,MAXL=+process.env.MAXL||99,AHA=+process.env.AHA||60,TRAPS=+process.env.TRAPS||7,EFFORT=+process.env.EFFORT||12;
+let SEC=+process.argv[2]||240,MINL=+process.env.MINL||0,MAXL=+process.env.MAXL||99,AHA=+process.env.AHA||60,TRAPS=+process.env.TRAPS||7,EFFORT=+process.env.EFFORT||12;
+// AUTO=1: variante MEJORADA de un nivel bueno: más larga, y al menos igual de ingeniosa
+if(process.env.AUTO){ const bi=insight(base), bn=nshort(base,300000); MINL=bn.len+2; MAXL=bn.len+12; AHA=Math.min(bi.aha,82); TRAPS=Math.max(6,bi.trapSteps-1); EFFORT=Math.min(60,Math.max(8,bi.effortRatio*0.6)); }
 const ARR={Z:'em',V:'fan',K:'lever',B:'btn',U:'stn',u:'stn',J:'jn'};const FIXED=new Set('-YyTPQ'.split('')); // pisos, ascensores, escotillas y portales no se mueven
 const MOVABLE=new Set('ZKVMNB@aeIFLCoG2=XU'.split('').filter(c=>c!=='U'));
 const rint=n=>Math.random()*n|0;
