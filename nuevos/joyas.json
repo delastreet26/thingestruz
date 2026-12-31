@@ -1,0 +1,229 @@
+{
+ "nota": "Las joyas (31-dic-2026): niveles constructivos con auditoría por pieza. Ya están en la torre (zona 26).",
+ "en_la_torre": true,
+ "niveles": [
+  {
+   "id": "J1",
+   "name": "Llave y ascensor",
+   "tip": "La llave está en otro piso: piensa cuándo subir y cuándo bajar.",
+   "en": {
+    "name": "Key and Elevator",
+    "tip": "The key is on another floor: think when to go up and when to go down."
+   },
+   "map": [
+    "###.S",
+    "E##.#",
+    "....#",
+    "..Y.#",
+    "-----",
+    "#...#",
+    "#..L.",
+    "#.C..",
+    "#.y.#"
+   ],
+   "len": 25,
+   "aha": 87,
+   "zone": 26
+  },
+  {
+   "id": "J2",
+   "name": "Interruptor y ascensor",
+   "tip": "El interruptor abre la compuerta: ¿en qué piso quieres estar al pisarlo?",
+   "en": {
+    "name": "Switch and Elevator",
+    "tip": "The switch opens the gate: which floor do you want to be on when you step on it?"
+   },
+   "map": [
+    "#..##",
+    "...E#",
+    "...S#",
+    "..Y.#",
+    "-----",
+    "###G.",
+    "##...",
+    "#.o..",
+    "#.y.#"
+   ],
+   "len": 25,
+   "aha": 90,
+   "zone": 26
+  },
+  {
+   "id": "J3",
+   "name": "Ascensor y portal",
+   "tip": "Un portal en cada piso y un ascensor entre ellos.",
+   "en": {
+    "name": "Elevator and Portal",
+    "tip": "A portal on each floor and an elevator between them."
+   },
+   "map": [
+    "....P",
+    "S..##",
+    "#....",
+    "#.Y..",
+    "-----",
+    "P.###",
+    "..E##",
+    "...##",
+    "..y.#"
+   ],
+   "len": 25,
+   "aha": 90,
+   "zone": 26
+  },
+  {
+   "id": "J4",
+   "name": "El único ascensor",
+   "tip": "Solo hay un ascensor: úsalo en el momento justo.",
+   "en": {
+    "name": "The Only Elevator",
+    "tip": "There is only one elevator: use it at the right moment."
+   },
+   "map": [
+    ".....",
+    ".....",
+    ".#..S",
+    "..Y##",
+    "-----",
+    "###..",
+    "###..",
+    "###..",
+    "#.y.E"
+   ],
+   "len": 27,
+   "aha": 88,
+   "zone": 26
+  },
+  {
+   "id": "J5",
+   "name": "Un ascensor por sentido",
+   "tip": "Un ascensor te sube y otro te baja: piensa cuándo usar cada uno.",
+   "en": {
+    "name": "One Elevator Each Way",
+    "tip": "One elevator takes you up and another down: think when to use each."
+   },
+   "map": [
+    "#...#",
+    "#.S..",
+    "#Y.y.",
+    "#....",
+    "-----",
+    "..E##",
+    ".####",
+    ".y.Y.",
+    "....."
+   ],
+   "len": 27,
+   "aha": 90,
+   "zone": 26
+  },
+  {
+   "id": "J6",
+   "name": "Reloj de arena",
+   "tip": "Un portal une las dos mitades del tablero.",
+   "en": {
+    "name": "Hourglass",
+    "tip": "A portal joins the two halves of the board."
+   },
+   "map": [
+    "....####",
+    "....####",
+    "##S.####",
+    "###P####",
+    "####P###",
+    ".....#E#",
+    "........",
+    "..#....."
+   ],
+   "len": 30,
+   "aha": 90,
+   "zone": 26
+  },
+  {
+   "id": "J7",
+   "name": "Dos pares de portales",
+   "tip": "Dos colores de portal: cada uno te lleva a un sitio distinto.",
+   "en": {
+    "name": "Two Pairs of Portals",
+    "tip": "Two portal colours: each takes you somewhere different."
+   },
+   "map": [
+    "E..#...",
+    "#..#...",
+    "#.P#Q2S",
+    "#######",
+    "#.Q#P..",
+    "...#...",
+    "......."
+   ],
+   "len": 30,
+   "aha": 90,
+   "zone": 26
+  },
+  {
+   "id": "J8",
+   "name": "Llave del otro lado",
+   "tip": "La llave y el candado están a lados distintos del portal.",
+   "en": {
+    "name": "Key From the Other Side",
+    "tip": "The key and the lock are on different sides of the portal."
+   },
+   "map": [
+    "..######",
+    "...E####",
+    "...P####",
+    ".C.##.S#",
+    ".#..#..#",
+    "....#P.#",
+    "....####",
+    "##L.####"
+   ],
+   "len": 29,
+   "aha": 90,
+   "zone": 26
+  },
+  {
+   "id": "J9",
+   "name": "Caracol de portales",
+   "tip": "Las flechas y los portales dibujan el camino: sigue el orden.",
+   "en": {
+    "name": "Portal Spiral",
+    "tip": "Arrows and portals draw the path: follow the order."
+   },
+   "map": [
+    "S.>..>.",
+    ".......",
+    "v.P...v",
+    ".#.....",
+    ".##.P.#",
+    ".##..##",
+    "E######"
+   ],
+   "len": 32,
+   "aha": 90,
+   "zone": 26
+  },
+  {
+   "id": "J10",
+   "name": "El atajo",
+   "tip": "El portal es un atajo, pero no siempre te conviene.",
+   "en": {
+    "name": "The Shortcut",
+    "tip": "The portal is a shortcut, but it does not always pay off."
+   },
+   "map": [
+    "########",
+    "######..",
+    "###.....",
+    "#E#P....",
+    "....P#.#",
+    ".S.....#",
+    "....#.##",
+    "..#...##"
+   ],
+   "len": 33,
+   "aha": 90,
+   "zone": 26
+  }
+ ]
+}

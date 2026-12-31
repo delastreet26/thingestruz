@@ -42,7 +42,7 @@ while(Date.now()-t0<SEC*1000){ tries++; const g=walk(); if(!g) continue; walks++
   const def={name:'n',map}; let L; try{L=parseLevel(def);}catch(e){continue;}
   const ns=nshort(def,300000); if(!ns||ns.count!==1||ns.len<(CF.min||14)||ns.len>(CF.max||46)) continue; uniq++;
   const inf=solveInfo(def,300000); if(!inf||!inf.path) continue;
-  const ins=insight(def); if(!ins||ins.decorative.some(c=>!(CF.ignore||'').includes(c))||ins.randomWin>1||ins.aha<(CF.aha||55)) continue;
+  const ins=insight(def); if(!ins||ins.decorative.some(c=>!(CF.ignore||'').includes(c))||ins.randomWin>1||ins.aha<(CF.aha||55)) continue; { const {auditInst}=require('./instaudit.js'); const bad=auditInst(def,undefined,true).filter(x=>/NO APORTA/.test(x)); if(bad.length) continue; }
   out.push({map,len:ns.len,aha:ins.aha,effort:ins.effortRatio,azar:ins.randomWin,trampas:ins.trapSteps,sol:inf.path});
   out.sort((a,b)=>b.aha-a.aha||b.len-a.len); fs.writeFileSync('/tmp/lw_'+process.env.CFG+'.json',JSON.stringify(out.slice(0,6),null,1)); }
 console.log(process.env.CFG,'intentos',tries,'recorridos',walks,'únicos en rango',uniq,'| aceptados',out.length);

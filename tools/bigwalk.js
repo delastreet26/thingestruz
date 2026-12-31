@@ -38,7 +38,7 @@ while(Date.now()-t0<SEC*1000){ tries++; const g=walk(); if(!g) continue; walks++
     const m2=cur.map(r=>r.join('')); if(m2.join('').split('').filter(c=>'^>v<'.includes(c)).length<(CF.minArrows||3)) continue; def=Object.assign({name:'n'},{map:m2}); map=m2; }
   const ns=nshort(def,250000); if(!ns||ns.count!==1||ns.len<(CF.min||20)||ns.len>(CF.max||44)) continue; uniq++;
   const inf=solveInfo(def,250000); if(!inf||!inf.path) continue; if(CF.portalUsed!==false&&!evKinds(def,inf.path).has('portal')) continue;
-  const ins=insight(def); if(!ins||ins.decorative.length||ins.randomWin>1||ins.aha<(CF.aha||70)) continue;
+  const ins=insight(def); if(!ins||ins.decorative.length||ins.randomWin>1||ins.aha<(CF.aha||70)) continue; { const {auditInst}=require('./instaudit.js'); const bad=auditInst(def,undefined,true).filter(x=>/NO APORTA/.test(x)); if(bad.length) continue; }
   out.push({map,len:ns.len,aha:ins.aha,effort:ins.effortRatio,azar:ins.randomWin,trampas:ins.trapSteps,sol:inf.path});
   out.sort((a,b)=>b.aha-a.aha||b.len-a.len); fs.writeFileSync('/tmp/bw_'+process.env.CFG+'.json',JSON.stringify(out.slice(0,6),null,1)); }
 console.log(process.env.CFG,'intentos',tries,'recorridos',walks,'únicos en rango',uniq,'| aceptados',out.length);
