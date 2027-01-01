@@ -1609,3 +1609,11 @@
 233 llave
 233 interruptor
 233 palanca
+233 viento
+233 portal
+233 flechas
+233 iman
+233 espejo
+234 doble
+234 hielo
+234 bloque
