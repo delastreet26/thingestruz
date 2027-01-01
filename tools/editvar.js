@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
   await p.screenshot({ path: '/tmp/editvar_taller.png' });
   await p.evaluate(() => { document.getElementById('edCopy').click(); }); await p.waitForTimeout(400);
   const txt = await p.evaluate(() => navigator.clipboard.readText().catch(() => '')); let j = null; try { j = JSON.parse(txt); } catch (e) {}
-  o.texto = j && { name: j.name, filas: j.map.length, em: !!j.em, fan: !!j.fan };
+  o.texto = j && { src: j.src, name: j.name, filas: j.map.length, em: !!j.em, fan: !!j.fan };
   await p.evaluate(() => { openEditor && 0; }); // planta normal
   await p.evaluate(() => { show('map'); startLevel(5); closeModal(); playing = true; }); await p.waitForTimeout(400); await p.click('#bEditLv'); await p.waitForTimeout(400);
   o.plantaNormal = await p.evaluate(() => ED && ED.name);
