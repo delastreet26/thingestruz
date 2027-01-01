@@ -155,6 +155,7 @@ button.chip.snd.off::after{content:'';position:absolute;left:8px;right:8px;top:5
 .node.done{background:var(--u2)}
 .node.cur{background:var(--coral);color:#1b0d06;animation:pulse 1.2s ease-in-out infinite}
 .node.locked{background:var(--u7);color:var(--u6);opacity:1}
+.achList{max-height:52vh;overflow:auto;text-align:left}.ach{display:flex;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid #22294a;opacity:.7}.ach.ok{opacity:1}.ach .ai{font-size:24px;width:32px;text-align:center}.ach .at{flex:1;display:flex;flex-direction:column;gap:2px;font-size:14px}.ach small{color:var(--muted);font-size:11px}.ach i{display:block;height:5px;border-radius:3px;background:#0b0817;overflow:hidden}.ach u{display:block;height:100%;background:#5ef2c5}.ach .an{font-size:12px;color:var(--muted);min-width:34px;text-align:right}.ach.ok .an{color:#5ef2c5;font-size:16px}
 .infoRow{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13px;margin:8px 0}.infoRow input{width:22px;height:22px;flex:none;margin-top:2px}
 .updBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:80;background:#1d1636;border:3px solid #f6c94c;border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;font-size:14px}.updBar button{background:#f6c94c;color:#221;border:0;border-radius:8px;padding:8px 12px;font-weight:700}
 #fbKind{width:100%;padding:8px;border-radius:8px;margin:6px 0;background:var(--u2);color:inherit;border:2px solid #0b0817}
@@ -287,6 +288,7 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
         <div class="chip">💎 <b id="cGems">0</b></div>
         <button class="chip" id="bLang" type="button" aria-label="Idioma">🌐 <span id="langCode" data-notr></span></button>
         <button class="chip" id="bSave" type="button" aria-label="Copia de tu partida">💾 Partida</button>
+        <button class="chip" id="bAch" type="button" aria-label="Logros">🏅 Logros</button>
         <button class="chip" id="bInfo" type="button" aria-label="Información y privacidad">ℹ️ Info</button>
         <button class="chip installChip" id="bInstall" type="button" aria-label="Añadir a la pantalla de inicio">📲 Icono</button>
         <button class="chip" id="bEdit" type="button" aria-label="Crear niveles">✏️ Crear</button>
@@ -1844,7 +1846,7 @@ function startVariant(i,k){
 function varPlayWin(){
   const {i,k,key}=VP, s2=undos===0, s3=L.gemsTotal?S.gems===L.gemsTotal:attempts===1;
   const stars=Math.min(hintsUsed?2:3,1+(s2?1:0)+(s3?1:0)), prev=(save.vdone||{})[key];
-  save.vdone=save.vdone||{}; save.vdone[key]={stars:Math.max(prev?prev.stars:0,stars),best:prev&&prev.best!=null?Math.min(prev.best,moves):moves};
+  setTimeout(achCheck,80); save.vdone=save.vdone||{}; save.vdone[key]={stars:Math.max(prev?prev.stars:0,stars),best:prev&&prev.best!=null?Math.min(prev.best,moves):moves};
   const d=today(); if(save.lastWinDay!==d){save.streak=(save.lastWinDay===d-1?save.streak:0)+1;save.lastWinDay=d;} save.best=Math.max(save.best|0,save.streak|0);
   persist();
   const rows=[['Superar la variante',true],['Sin usar «Atrás»',s2],[L.gemsTotal?'Todas las gemas ('+S.gems+'/'+L.gemsTotal+')':'A la primera, sin reiniciar',s3]];
@@ -2126,7 +2128,7 @@ function loseFall(why){
     <div class="btnrow"><button type="button" data-a="undo">↶ Atrás</button><button type="button" class="primary" data-a="restart">Reiniciar</button></div>`,{restart:()=>restart(),undo:()=>{closeModal();over=false;playing=true;falling=null;undo();}});
 }
 function winLevel(){
-  over=true; playing=false; MUS.stop(true); STATS.win();
+  over=true; playing=false; MUS.stop(true); STATS.win(); setTimeout(achCheck,50);
   if(cur<0&&VAR.on){ sfx('win'); varWin(); return; }
   if(cur<0&&VP){ sfx('win'); varPlayWin(); return; }
   if(cur<0){ sfx('win'); ED.wonKey=edKey(TEST); edSave();
@@ -3439,6 +3441,40 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden) STATS.flu
 addEventListener('pagehide',()=>STATS.flush());
 addEventListener('appinstalled',()=>STATS.ev('install'));
 STATS.ev('session');
+
+
+/* =====================================================================
+   Achievements («Logros»): a seal per mechanic (clear its variants) plus a few general goals. Derived from the save; newly earned ones pop a toast.
+   ===================================================================== */
+function achList(){
+  const vd=Object.entries(save.vdone||{}), byK={}; let three=0;
+  vd.forEach(([key,v])=>{ const k=key.split('|').pop(); byK[k]=(byK[k]||0)+1; if(v.stars>=3) three++; });
+  const gemsAll=gemsTotal(), stars=LEVELS.reduce((a,_,i)=>a+((doneOf(i)||{}).stars||0),0), floors=LEVELS.filter((_,i)=>doneOf(i)).length;
+  const A=[];
+  Object.keys(MECHV).forEach(k=>{ const tot=LEVELS.reduce((a,_,i)=>a+varsOf(i).filter(v=>v.k===k).length,0); if(tot) A.push({id:'sello_'+k,icon:MECHV[k][0],name:'Sello: '+MECHV[k][1],desc:'Supera 3 variantes con esta mecánica',cur:Math.min(3,byK[k]||0),max:3}); });
+  A.push({id:'var10',icon:'🚪',name:'Curioso',desc:'Supera 10 variantes',cur:Math.min(10,vd.length),max:10});
+  A.push({id:'var40',icon:'🗝️',name:'Coleccionista de puertas',desc:'Supera 40 variantes',cur:Math.min(40,vd.length),max:40});
+  A.push({id:'three10',icon:'🌟',name:'Perfeccionista',desc:'Consigue ★★★ en 10 variantes',cur:Math.min(10,three),max:10});
+  A.push({id:'floors50',icon:'🪜',name:'Bajando',desc:'Supera 50 plantas',cur:Math.min(50,floors),max:50});
+  A.push({id:'floors150',icon:'🏗️',name:'Hasta el fondo (casi)',desc:'Supera 150 plantas',cur:Math.min(150,floors),max:150});
+  A.push({id:'stars200',icon:'⭐',name:'Estrellado',desc:'Reúne 200 estrellas',cur:Math.min(200,stars),max:200});
+  A.push({id:'streak7',icon:'🔥',name:'Constante',desc:'Una racha de 7 días',cur:Math.min(7,save.best|0),max:7});
+  A.push({id:'streak30',icon:'🌋',name:'Imparable',desc:'Una racha de 30 días',cur:Math.min(30,save.best|0),max:30});
+  A.push({id:'gems25',icon:'💎',name:'Urraca',desc:'Reúne 25 gemas',cur:Math.min(25,gemsAll),max:25});
+  return A;
+}
+function achCheck(){
+  const had=new Set(save.ach||[]), now=achList().filter(a=>a.cur>=a.max&&!had.has(a.id)); if(!now.length) return;
+  save.ach=[...had,...now.map(a=>a.id)]; persist();
+  now.slice(0,2).forEach((a,n)=>setTimeout(()=>{ sfx('star2'); toast('🏅 '+tx('Logro')+': '+tx(a.name)); },1400+n*2600));
+}
+function openAch(){
+  const A=achList(), got=A.filter(a=>a.cur>=a.max).length;
+  modal('<h2>🏅 '+tx('Logros')+'</h2><p class="sub">'+got+' / '+A.length+'</p><div class="achList">'+A.map(a=>{ const ok=a.cur>=a.max;
+    return '<div class="ach'+(ok?' ok':'')+'"><span class="ai">'+a.icon+'</span><span class="at"><b>'+escH(tx(a.name))+'</b><small>'+escH(tx(a.desc))+'</small><i><u style="width:'+Math.round(100*a.cur/a.max)+'%"></u></i></span><span class="an">'+(ok?'✓':a.cur+'/'+a.max)+'</span></div>'; }).join('')
+    +'</div><div class="btnrow"><button type="button" class="primary" data-a="close">Cerrar</button></div>',{close:()=>{}});
+}
+$('bAch').addEventListener('click',openAch);
 
 const PRIVACY_URL='privacidad.html';
 function openInfo(){
