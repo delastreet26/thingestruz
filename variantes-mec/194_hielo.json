@@ -1,0 +1,1 @@
+{"base":{"len":16,"aha":58},"good":[{"def":{"name":"Dos soplos","tip":"Cada ventilador se gira empujándolo. El hielo hace el resto.","map":["S.=..","IV=I.","#.==.",".==V.","=...E","...=."],"fan":["R2*","L2*"]},"len":21,"aha":89,"azar":0,"effort":85.3}]}

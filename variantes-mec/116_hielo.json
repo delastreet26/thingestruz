@@ -1,0 +1,1 @@
+{"base":{"len":19,"aha":87},"good":[{"def":{"name":"Esquinas dobles","tip":"Dos baldosas dobles lejos una de otra y un portal en medio. Calcula cuántas veces pasas por cada una.","map":[".=..=.","S.=.#=","=.P...","2....2","P...E."]},"len":25,"aha":90,"azar":0,"effort":313.7}]}

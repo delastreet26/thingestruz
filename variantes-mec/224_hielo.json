@@ -1,0 +1,1 @@
+{"base":{"len":24,"aha":71},"good":[{"def":{"name":"Viento con interruptor","tip":"Una palanca para el ventilador: calcula el momento.","map":["...##E","...V..","=..K..","..=#..","..S#..","......"],"fan":["Lx"],"lever":["2"]},"len":28,"aha":81,"azar":0,"effort":36.1}]}

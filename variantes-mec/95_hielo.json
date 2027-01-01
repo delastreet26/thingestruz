@@ -1,0 +1,1 @@
+{"base":{"len":21,"aha":66},"good":[{"def":{"name":"Escudo con ruedas","tip":"Un ventilador corta el aire de otro. Pon uno delante del que no te deja pasar.","map":["==.=#==","=.S..=.","V=.##.=","...=..#","=.=V.==","...=.E#"],"fan":["D2","U2w"]},"len":25,"aha":67,"azar":0,"effort":7}]}
