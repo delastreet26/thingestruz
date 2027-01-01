@@ -155,6 +155,9 @@ button.chip.snd.off::after{content:'';position:absolute;left:8px;right:8px;top:5
 .node.done{background:var(--u2)}
 .node.cur{background:var(--coral);color:#1b0d06;animation:pulse 1.2s ease-in-out infinite}
 .node.locked{background:var(--u7);color:var(--u6);opacity:1}
+.infoRow{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13px;margin:8px 0}.infoRow input{width:22px;height:22px;flex:none;margin-top:2px}
+.updBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:80;background:#1d1636;border:3px solid #f6c94c;border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;font-size:14px}.updBar button{background:#f6c94c;color:#221;border:0;border-radius:8px;padding:8px 12px;font-weight:700}
+#fbKind{width:100%;padding:8px;border-radius:8px;margin:6px 0;background:var(--u2);color:inherit;border:2px solid #0b0817}
 .vlk{position:absolute;top:40px;height:2px;z-index:1;border-radius:1px}
 .vlk.lock{background:#4a4375}.vlk.open{background:linear-gradient(90deg,#f6c94c,#f6c94c 70%,#8a6d2a);box-shadow:0 0 6px rgba(246,201,76,.45)}.vlk.done{background:#3fcf9f}
 .vdot{position:absolute;top:37px;width:8px;height:8px;margin-left:-4px;border-radius:50%;z-index:2}
@@ -283,6 +286,7 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
         <div class="chip">💎 <b id="cGems">0</b></div>
         <button class="chip" id="bLang" type="button" aria-label="Idioma">🌐 <span id="langCode" data-notr></span></button>
         <button class="chip" id="bSave" type="button" aria-label="Copia de tu partida">💾 Partida</button>
+        <button class="chip" id="bInfo" type="button" aria-label="Información y privacidad">ℹ️ Info</button>
         <button class="chip installChip" id="bInstall" type="button" aria-label="Añadir a la pantalla de inicio">📲 Icono</button>
         <button class="chip" id="bEdit" type="button" aria-label="Crear niveles">✏️ Crear</button>
         <button class="chip" id="bTheme" type="button" aria-label="Cambiar colores" hidden>🎨 Colores</button>
@@ -1894,7 +1898,7 @@ function startLevel(i){
   setTip(def.tip||'');
   $('bMap').textContent=i<0&&!VP?'Editar':'Mapa';
   show('game'); layout(); hud();
-  playing=true;
+  playing=true; STATS.start();
   const intro=i<0?null:newMechanic(i);
   if(intro) showIntro(intro);
 }
@@ -1935,11 +1939,12 @@ function act(d){
   reveal(); hud();
 }
 function undo(){
+  STATS.ev('undo',STATS.lvl());
   if(!hist.length||over||falling) return;
   S=hist.pop(); moves=Math.max(0,moves-1); undos++; anim=null; ghosts=[]; iceAnim={}; fanAnim={}; crumbles=[]; queue=[];
   sfx('undo'); hud();
 }
-function restart(){ startLevel(cur); sfx('undo'); }
+function restart(){ STATS.ev('restart',STATS.lvl()); startLevel(cur); sfx('undo'); }
 
 /* input */
 let p0=null;
@@ -1991,7 +1996,7 @@ $('bMusic').onclick=()=>{ audioInit(); save.music=!save.music;
 $('bSfx').onclick=()=>{ audioInit(); save.sound=!save.sound; toast(save.sound?'Efectos activados':'Efectos desactivados'); persist(); sndLabel(); };
 sndLabel();
 $('bRestart').onclick=restart;
-$('bMap').onclick=()=>{playing=false; if(cur<0&&!VP){ if(VAR.on){ varMenu(); return; } openEditor();return;} show('map');renderMap();};
+$('bMap').onclick=()=>{ STATS.quit(); playing=false; if(cur<0&&!VP){ if(VAR.on){ varMenu(); return; } openEditor();return;} show('map');renderMap();};
 
 /* events → effects */
 const now=()=>performance.now();
@@ -2115,7 +2120,7 @@ function loseFall(why){
     <div class="btnrow"><button type="button" data-a="undo">↶ Atrás</button><button type="button" class="primary" data-a="restart">Reiniciar</button></div>`,{restart:()=>restart(),undo:()=>{closeModal();over=false;playing=true;falling=null;undo();}});
 }
 function winLevel(){
-  over=true; playing=false; MUS.stop(true);
+  over=true; playing=false; MUS.stop(true); STATS.win();
   if(cur<0&&VAR.on){ sfx('win'); varWin(); return; }
   if(cur<0&&VP){ sfx('win'); varPlayWin(); return; }
   if(cur<0){ sfx('win'); ED.wonKey=edKey(TEST); edSave();
@@ -3331,13 +3336,13 @@ function showHint(){
   setTip('💡 Pensando…');
   setTimeout(()=>{
     const d=nextHint(S);
-    if(d>=0){ hintsUsed++; hintShow={d,p:S.p,k:hist.length}; setTip('💡 Siguiente paso: '+['⬆️ arriba','➡️ derecha','⬇️ abajo','⬅️ izquierda'][d]); sfx('star0'); $('bHint').classList.remove('nudge'); return; }
+    if(d>=0){ hintsUsed++; STATS.ev('hint',STATS.lvl()); hintShow={d,p:S.p,k:hist.length}; setTip('💡 Siguiente paso: '+['⬆️ arriba','➡️ derecha','⬇️ abajo','⬅️ izquierda'][d]); sfx('star0'); $('bHint').classList.remove('nudge'); return; }
     // dead end: how far back is there still a way out?
     const P0=solPath(); let back=-1;
     for(let j=hist.length-1;j>=0&&back<0;j--){ const st=hist[j];
       if(P0.sol&&P0.m.has(stKey(st))) back=hist.length-j;
       else if(hist.length-j<=12){ const r=bfsFrom(st,false,40000); if(r&&r!=='cap') back=hist.length-j; } }
-    hintsUsed++;
+    hintsUsed++; STATS.ev('hint',STATS.lvl());
     if(back>0){ setTip('💡 Desde aquí ya no hay salida. Deshaz '+back+' '+(back===1?'paso':'pasos')+' con «Atrás».',true); $('bUndo').classList.add('nudge'); setTimeout(()=>$('bUndo').classList.remove('nudge'),4000); }
     else { setTip('💡 Por aquí ya no hay salida. Reinicia la planta y prueba otro orden.',true); $('bRestart').classList.add('nudge'); setTimeout(()=>$('bRestart').classList.remove('nudge'),4000); }
   },40); }
@@ -3403,6 +3408,52 @@ const NET={
     }catch(err){ return false; } finally{ this.sending=false; } }
 };
 NET.init();
+
+/* =====================================================================
+   Behind the scenes: anonymous stats, error reports, feedback, version.
+   Everything stays off until NET.API_URL is set. No IP, no e-mail, no name; the session id lives only in memory.
+   ===================================================================== */
+const GAME_VERSION='1.0.0';
+const STATS={
+  sid:Math.random().toString(36).slice(2,10), q:[], errs:0, key:'', t0:0, timer:0,
+  on(){ return !!NET.API_URL&&save.stats!==false; },
+  ev(ev,lvl,n,n2){ if(!this.on()) return; this.q.push({ev,lvl:lvl||'',n:n|0,n2:n2|0}); if(this.q.length>=20) this.flush(); else { clearTimeout(this.timer); this.timer=setTimeout(()=>this.flush(),15000); } },
+  flush(){ if(!this.q.length||!this.on()) return; const e=this.q.splice(0,50);
+    try{ fetch(NET.API_URL+'/events',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({v:GAME_VERSION,l:LANG,s:this.sid,e}),keepalive:true}).catch(()=>{}); }catch(err){} },
+  lvl(){ if(cur>=0) return LEVELS[cur].name; return VP?LEVELS[VP.i].name+'|'+VP.k:''; },
+  start(){ const k=this.lvl(); if(!k) return; this.t0=performance.now(); if(k===this.key) return; this.key=k; this.ev(VP?'variant_start':'level_start',k); },
+  win(){ const k=this.lvl(); if(!k) return; this.ev(VP?'variant_win':'level_win',k,moves,Math.round(tPlay/1000)); this.key=''; },
+  quit(){ const k=this.lvl(); if(!k||over||!moves) return; this.ev('level_quit',k,moves,Math.round((performance.now()-this.t0)/1000)); this.key=''; },
+  error(msg,src){ if(!NET.API_URL||save.stats===false||this.errs>=3) return; this.errs++;
+    try{ fetch(NET.API_URL+'/error',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({v:GAME_VERSION,msg:String(msg).slice(0,300),src:String(src||'').slice(0,200)}),keepalive:true}).catch(()=>{}); }catch(e){} }
+};
+addEventListener('error',e=>STATS.error(e.message,(e.filename||'').split('/').pop()+':'+e.lineno));
+addEventListener('unhandledrejection',e=>STATS.error('promesa: '+((e.reason&&e.reason.message)||e.reason),''));
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) STATS.flush(); });
+addEventListener('pagehide',()=>STATS.flush());
+addEventListener('appinstalled',()=>STATS.ev('install'));
+STATS.ev('session');
+
+const PRIVACY_URL='privacidad.html';
+function openInfo(){
+  const can=!!NET.API_URL;
+  modal(`<h2>ℹ️ Información</h2>
+    <p class="sub">Thingestruz! · versión <span data-notr>${GAME_VERSION}</span></p>
+    <label class="infoRow"><input type="checkbox" id="stOn" ${save.stats===false?'':'checked'}><span>Enviar estadísticas anónimas (qué plantas se atascan, errores). Sin nombre, sin correo, sin IP.</span></label>
+    <p class="sub"><a href="${PRIVACY_URL}" target="_blank" rel="noopener">Política de privacidad</a></p>
+    ${can?`<p class="sub" style="margin-top:8px">¿Una idea, un fallo o una planta que no te gusta? Cuéntanoslo:</p>
+    <select id="fbKind"><option value="idea">Idea</option><option value="fallo">Fallo</option><option value="nivel">Una planta</option><option value="otro">Otro</option></select>
+    <textarea class="share" id="fbMsg" maxlength="1000" style="height:80px;user-select:text;-webkit-user-select:text" placeholder="Escribe aquí (no pongas datos personales)"></textarea>
+    <div class="btnrow"><button type="button" class="gold" id="fbSend">Enviar comentario</button></div>`:''}
+    <div class="btnrow"><button type="button" class="primary" data-a="close">Cerrar</button></div>`,{close:()=>{}});
+  $('stOn').onchange=e=>{ save.stats=e.target.checked; persist(); toast(e.target.checked?tx('Estadísticas anónimas activadas'):tx('Estadísticas anónimas desactivadas')); };
+  const fb=$('fbSend'); if(fb) fb.onclick=async()=>{ const m=$('fbMsg').value.trim(); if(m.length<3){ toast(tx('Escribe algo primero')); return; }
+    try{ const r=await fetch(NET.API_URL+'/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({v:GAME_VERSION,lvl:STATS.lvl(),kind:$('fbKind').value,msg:m})}); if(!r.ok) throw 0; $('fbMsg').value=''; toast(tx('¡Gracias! Lo hemos recibido')); }
+    catch(e){ toast(tx('No se pudo enviar. Inténtalo más tarde')); } };
+}
+$('bInfo').addEventListener('click',openInfo);
+function showUpdateBanner(){ if(document.getElementById('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='updBar';
+  b.innerHTML='<span>'+tx('Hay una versión nueva')+'</span><button type="button">'+tx('Actualizar')+'</button>'; b.querySelector('button').onclick=()=>location.reload(); document.body.appendChild(b); }
 
 function openRank(){
   const sc=myScore();
@@ -3508,6 +3559,7 @@ const INST={evt:null,
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); INST.evt=e; });
 addEventListener('appinstalled',()=>{ INST.evt=null; save.installed=true; persist(); instUI(); toast('¡Listo! Ya tienes Thingestruz en tu pantalla de inicio.'); });
 if('serviceWorker' in navigator&&!INST.framed()&&(location.protocol==='https:'||location.hostname==='localhost')){
+  const had=!!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had) showUpdateBanner(); });
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
 function instUI(){ const b=$('bInstall'); if(b) b.hidden=INST.standalone()||!!save.installed&&!INST.evt; }
 function openInstall(){
