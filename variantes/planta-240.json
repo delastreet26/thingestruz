@@ -1,0 +1,41 @@
+{
+ "n": 240,
+ "name": "La balsa y el rayo",
+ "tip": "Una balsa para cruzar y un rayo que hay que apagar antes.",
+ "original": {
+  "map": [
+   ".....",
+   ".SZ~.",
+   "K...b",
+   "....~",
+   "..E~.",
+   ".....",
+   "....."
+  ],
+  "len": 31,
+  "aha": 67,
+  "effort": 7.4
+ },
+ "b": [],
+ "c": [],
+ "m": [
+  {
+   "r": 1,
+   "map": [
+    ".....",
+    ".SZ~.",
+    "K...b",
+    "..2.~",
+    "..E~.",
+    ".....",
+    "....."
+   ],
+   "len": 33,
+   "aha": 90,
+   "effort": 590.7,
+   "trampas": 14,
+   "azar": 0,
+   "sol": "320111122312222303233010301012132"
+  }
+ ]
+}

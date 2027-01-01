@@ -1,0 +1,21 @@
+{
+ "n": 294,
+ "name": "Deshielo con imán",
+ "tip": "El clásico «Deshielo», ahora con un imán y una baldosa azul.",
+ "original": {
+  "map": [
+   "F..I..",
+   "......",
+   "EX..a.",
+   "##S...",
+   "#$.2I.",
+   "@$..~."
+  ],
+  "len": 31,
+  "aha": 90,
+  "effort": 560
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

@@ -1,0 +1,39 @@
+{
+ "n": 258,
+ "name": "Imán y cerradura",
+ "tip": "Un candado corta el campo hasta que lo abres.",
+ "original": {
+  "map": [
+   ".Sa.L",
+   ".....",
+   "..e..",
+   "..C..",
+   ".....",
+   "..@E."
+  ],
+  "len": 26,
+  "aha": 90,
+  "effort": 134.5
+ },
+ "b": [],
+ "c": [
+  {
+   "r": 1,
+   "map": [
+    "..a.L",
+    ".S...",
+    "..e..",
+    "..C..",
+    ".....",
+    "..@E."
+   ],
+   "len": 27,
+   "aha": 90,
+   "effort": 570.6,
+   "trampas": 13,
+   "azar": 0,
+   "sol": "210033222220012100001222223"
+  }
+ ],
+ "m": []
+}

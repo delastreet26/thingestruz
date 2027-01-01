@@ -1,0 +1,20 @@
+{
+ "n": 292,
+ "name": "Archivo muerto con interruptor",
+ "tip": "El clásico «Archivo muerto», ahora con un interruptor, una compuerta y una baldosa doble.",
+ "original": {
+  "map": [
+   "$...E",
+   "$.oL.",
+   "#.2..",
+   "G2C..",
+   "S...#"
+  ],
+  "len": 22,
+  "aha": 89,
+  "effort": 129.6
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

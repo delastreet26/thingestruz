@@ -1,0 +1,22 @@
+{
+ "n": 260,
+ "name": "Tirachinas",
+ "tip": "Una baldosa roja pegada al imán relanza a quien aterriza en ella.",
+ "original": {
+  "map": [
+   "..@..",
+   "..e..",
+   ".a...",
+   ".....",
+   "...a.",
+   "a.X..",
+   "SX#.E"
+  ],
+  "len": 28,
+  "aha": 90,
+  "effort": 97.3
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

@@ -1,0 +1,53 @@
+{
+ "n": 222,
+ "name": "Palancas cruzadas",
+ "tip": "Un rayo obedece a las dos palancas a la vez; el otro, solo a una.",
+ "original": {
+  "map": [
+   "##...",
+   "Z....",
+   "K.S..",
+   ".....",
+   "EZ..K"
+  ],
+  "len": 20,
+  "aha": 76,
+  "effort": 24.6
+ },
+ "b": [],
+ "c": [],
+ "m": [
+  {
+   "r": 1,
+   "map": [
+    "#.=..",
+    "Z....",
+    "K.S..",
+    ".....",
+    "EZ..K"
+   ],
+   "len": 21,
+   "aha": 83,
+   "effort": 44.8,
+   "trampas": 11,
+   "azar": 0.17,
+   "sol": "330103112321223230332"
+  },
+  {
+   "r": 1,
+   "map": [
+    "##.=.",
+    "Z....",
+    "K.S..",
+    ".....",
+    "EZ..K"
+   ],
+   "len": 19,
+   "aha": 76,
+   "effort": 23.9,
+   "trampas": 9,
+   "azar": 0.17,
+   "sol": "3301012321223230332"
+  }
+ ]
+}

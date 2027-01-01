@@ -1,0 +1,39 @@
+{
+ "n": 279,
+ "name": "Imán, cerradura y doble",
+ "tip": "Una baldosa doble se suma a la llave y al candado.",
+ "original": {
+  "map": [
+   ".Sa.L",
+   "2....",
+   "..e..",
+   "..C..",
+   ".....",
+   "..@E."
+  ],
+  "len": 29,
+  "aha": 90,
+  "effort": 601.1
+ },
+ "b": [],
+ "c": [
+  {
+   "r": 1,
+   "map": [
+    ".E..L",
+    "2....",
+    "..e..",
+    "..C.S",
+    ".....",
+    "a.@.."
+   ],
+   "len": 27,
+   "aha": 90,
+   "effort": 710.7,
+   "trampas": 14,
+   "azar": 0,
+   "sol": "223030101003233302222200013"
+  }
+ ],
+ "m": []
+}

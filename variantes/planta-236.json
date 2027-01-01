@@ -1,0 +1,39 @@
+{
+ "n": 236,
+ "name": "Dos rayos y un bloque",
+ "tip": "Cada palanca apaga un rayo y el bloque de hielo cierra el agua.",
+ "original": {
+  "map": [
+   "...#Z",
+   "EI..#",
+   "K...~",
+   "K....",
+   "..#..",
+   "S...Z"
+  ],
+  "len": 22,
+  "aha": 53,
+  "effort": 5.4
+ },
+ "b": [],
+ "c": [],
+ "m": [
+  {
+   "r": 1,
+   "map": [
+    ".~.#Z",
+    "EI.##",
+    "K....",
+    "K....",
+    "..#.=",
+    "S...Z"
+   ],
+   "len": 22,
+   "aha": 72,
+   "effort": 15.7,
+   "trampas": 9,
+   "azar": 0.17,
+   "sol": "0012110010332303010332"
+  }
+ ]
+}

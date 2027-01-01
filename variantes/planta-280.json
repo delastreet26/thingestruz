@@ -1,0 +1,57 @@
+{
+ "n": 280,
+ "name": "Dos imanes y compuerta",
+ "tip": "Un interruptor abre la compuerta: ¿cuándo te conviene pisarlo?",
+ "original": {
+  "map": [
+   "...@E",
+   ".e...",
+   "...G.",
+   ".a.o.",
+   "..S..",
+   "..#.@"
+  ],
+  "len": 24,
+  "aha": 88,
+  "effort": 929
+ },
+ "b": [],
+ "c": [
+  {
+   "r": 1,
+   "map": [
+    "...@E",
+    ".e...",
+    "...G.",
+    ".a.o.",
+    ".....",
+    ".S#.@"
+   ],
+   "len": 24,
+   "aha": 90,
+   "effort": 309.5,
+   "trampas": 11,
+   "azar": 0,
+   "sol": "301101033230003211010000"
+  }
+ ],
+ "m": [
+  {
+   "r": 1,
+   "map": [
+    "...@E",
+    "=e...",
+    "...G.",
+    ".a.o.",
+    "..S..",
+    "..#.@"
+   ],
+   "len": 23,
+   "aha": 88,
+   "effort": 1050.4,
+   "trampas": 9,
+   "azar": 0.17,
+   "sol": "32300103032122101003010"
+  }
+ ]
+}

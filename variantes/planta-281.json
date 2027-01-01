@@ -1,0 +1,21 @@
+{
+ "n": 281,
+ "name": "Inundación con imán",
+ "tip": "El clásico «Inundación», ahora con un imán y una baldosa azul.",
+ "original": {
+  "map": [
+   "...a.",
+   "I$$E.",
+   "~@..S",
+   ".L...",
+   ".....",
+   "..C.."
+  ],
+  "len": 28,
+  "aha": 82,
+  "effort": 41.5
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

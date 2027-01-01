@@ -1,0 +1,20 @@
+{
+ "n": 275,
+ "name": "Cámara frigorífica con imán",
+ "tip": "El clásico «Cámara frigorífica», ahora con un imán y una baldosa roja.",
+ "original": {
+  "map": [
+   "e=.$EF",
+   "===$@I",
+   ".=....",
+   "..S.I.",
+   "......"
+  ],
+  "len": 24,
+  "aha": 86,
+  "effort": 65.7
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}

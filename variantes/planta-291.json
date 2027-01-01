@@ -1,0 +1,56 @@
+{
+ "n": 291,
+ "name": "La llave olvidada con interruptor",
+ "tip": "El clásico «La llave olvidada», ahora con un interruptor, una compuerta y una baldosa doble.",
+ "original": {
+  "map": [
+   ".C..",
+   "..2G",
+   ".So.",
+   "..L.",
+   "....",
+   "#E##"
+  ],
+  "len": 21,
+  "aha": 90,
+  "effort": 109.4
+ },
+ "b": [],
+ "c": [],
+ "m": [
+  {
+   "r": 1,
+   "map": [
+    ".C..",
+    "=.2G",
+    ".So.",
+    "..L.",
+    "....",
+    "#E##"
+   ],
+   "len": 20,
+   "aha": 90,
+   "effort": 137.2,
+   "trampas": 10,
+   "azar": 0,
+   "sol": "30121200122223033212"
+  },
+  {
+   "r": 1,
+   "map": [
+    "....",
+    "..2G",
+    "CSo.",
+    "..L=",
+    "....",
+    "#E##"
+   ],
+   "len": 20,
+   "aha": 90,
+   "effort": 122.5,
+   "trampas": 10,
+   "azar": 0,
+   "sol": "30012120012223033212"
+  }
+ ]
+}

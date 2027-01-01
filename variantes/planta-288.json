@@ -1,0 +1,35 @@
+{
+ "n": 288,
+ "name": "Brisa con interruptor",
+ "tip": "El clásico «Brisa», ahora con un interruptor, una compuerta y una baldosa doble.",
+ "original": {
+  "map": [
+   "V.G.E",
+   ".....",
+   "2....",
+   "..S.o"
+  ],
+  "len": 17,
+  "aha": 79,
+  "effort": 36.2
+ },
+ "b": [],
+ "c": [
+  {
+   "r": 1,
+   "map": [
+    "V.GE.",
+    ".2...",
+    ".....",
+    "..S.o"
+   ],
+   "len": 18,
+   "aha": 79,
+   "effort": 38.9,
+   "trampas": 8,
+   "azar": 0.17,
+   "sol": "330010221121003303"
+  }
+ ],
+ "m": []
+}

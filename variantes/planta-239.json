@@ -1,0 +1,39 @@
+{
+ "n": 239,
+ "name": "Cerradura y viento",
+ "tip": "El viento se enciende o se apaga con dos palancas, y la llave decide el orden.",
+ "original": {
+  "map": [
+   "C.L.#",
+   ".....",
+   "K.S..",
+   "E.K..",
+   ".V...",
+   "....."
+  ],
+  "len": 27,
+  "aha": 61,
+  "effort": 15.1
+ },
+ "b": [],
+ "c": [
+  {
+   "r": 1,
+   "map": [
+    "C.L.#",
+    ".....",
+    "KES..",
+    "..K..",
+    ".V...",
+    "....."
+   ],
+   "len": 26,
+   "aha": 73,
+   "effort": 14.9,
+   "trampas": 10,
+   "azar": 0,
+   "sol": "20330111212321223032330010"
+  }
+ ],
+ "m": []
+}

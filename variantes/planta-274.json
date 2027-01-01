@@ -1,0 +1,66 @@
+{
+ "n": 274,
+ "name": "Vuelta obligada con imán",
+ "tip": "El clásico «Vuelta obligada», ahora con un imán y baldosas de polaridad.",
+ "original": {
+  "map": [
+   "S..a..",
+   ".P.e..",
+   "...a2P",
+   "..@#.E"
+  ],
+  "len": 20,
+  "aha": 84,
+  "effort": 59.8
+ },
+ "b": [],
+ "c": [
+  {
+   "r": 1,
+   "map": [
+    "...a.S",
+    ".P.e..",
+    "...a2P",
+    "..@#.E"
+   ],
+   "len": 18,
+   "aha": 84,
+   "effort": 80.8,
+   "trampas": 8,
+   "azar": 0.33,
+   "sol": "333032030112200012"
+  },
+  {
+   "r": 1,
+   "map": [
+    "...a..",
+    ".P.2..",
+    "...aeP",
+    "..@#SE"
+   ],
+   "len": 19,
+   "aha": 80,
+   "effort": 47.5,
+   "trampas": 7,
+   "azar": 0,
+   "sol": "0300301101222300012"
+  }
+ ],
+ "m": [
+  {
+   "r": 1,
+   "map": [
+    "S..a..",
+    ".P.e.=",
+    "...a2P",
+    "..@#.E"
+   ],
+   "len": 19,
+   "aha": 85,
+   "effort": 63.5,
+   "trampas": 9,
+   "azar": 0,
+   "sol": "2221003321220330032"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "n": 235,
+ "name": "Dos vagonetas",
+ "tip": "Dos vías y dos vagonetas: elige bien cuál tomar primero.",
+ "original": {
+  "map": [
+   ".U....",
+   ".r....",
+   "Sr...#",
+   ".u.UE.",
+   "#..r..",
+   "...r..",
+   "...u.."
+  ],
+  "len": 35,
+  "aha": 90,
+  "effort": 149.4
+ },
+ "b": [],
+ "c": [],
+ "m": [
+  {
+   "r": 1,
+   "map": [
+    ".U....",
+    ".r....",
+    "Sr...#",
+    ".u.UE.",
+    "#..r..",
+    "..=r..",
+    "...u.."
+   ],
+   "len": 34,
+   "aha": 90,
+   "effort": 107.4,
+   "trampas": 12,
+   "azar": 0,
+   "sol": "0013113223211000010112323211030103"
+  }
+ ]
+}
