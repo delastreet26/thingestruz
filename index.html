@@ -766,7 +766,7 @@ const REQ=new Set([T.FLOOR,T.FIRE,T.LOCK,T.CHEST,T.SWITCH,T.GATE,T.ARROW,T.POLB,
 const ARROWS={'^':0,'>':1,'v':2,'<':3};
 function parseLevel(def){
   const rows=def.map, H=rows.length, W=Math.max(...rows.map(r=>r.length));
-  const type=new Uint8Array(W*H), r=new Uint8Array(W*H), grp=new Uint8Array(W*H), adir=new Int8Array(W*H).fill(-1), ice=[], em=[], fn=[], pp=[], pq=[], jn=[], fg=[], lg=[], lvl=[], btl=[], stl=[], mgl=[];
+  const type=new Uint8Array(W*H), r=new Uint8Array(W*H), grp=new Uint8Array(W*H), adir=new Int8Array(W*H).fill(-1), ice=[], em=[], fn=[], pp=[], pq=[], jn=[], fg=[], fgs=[], lg=[], lvl=[], btl=[], stl=[], mgl=[];
   let start=-1, exit=-1, gemsTotal=0;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     const ch=rows[y][x]||'#', i=y*W+x;
@@ -818,6 +818,8 @@ function parseLevel(def){
       case 'g': type[i]=T.VOID; r[i]=1; gemsTotal++; fg.push(i); break;
       case 'h': type[i]=T.ICEFLOOR; r[i]=1; gemsTotal++; fg.push(i); break;
       case 'R': type[i]=T.RAIL; r[i]=1; gemsTotal++; fg.push(i); break;
+      case 'w': type[i]=T.WATER; r[i]=1; gemsTotal++; fg.push(i); break;   // gem floating over water: you get it by crossing on a raft
+      case 'H': type[i]=T.ICEFLOOR; r[i]=1; gemsTotal++; fgs.push(i); break; // hidden gem on the ice: only yours if you STOP on that tile
       case '^': case '>': case 'v': case '<': type[i]=T.ARROW; r[i]=1; adir[i]=ARROWS[ch]; break;
     }
   }
@@ -845,7 +847,7 @@ function parseLevel(def){
   const stcol={}; stl.forEach((i,k)=>{ const q=+((def.stn||[])[k]||0); if(q>=1&&q<=3) stcol[i]=q; });
   const btcol={}; btl.forEach((i,k)=>{ const q=+((def.btn||[])[k]||0); if(q>=1&&q<=3) btcol[i]=q; });
   const bst={}; for(const i of btl){ if(btcol[i]){ const j=stl.find(x=>stcol[x]===btcol[i]); if(j!==undefined) bst[i]=j; } else for(let d=0;d<4;d++){ const j=at(i,d); if(j>=0&&(type[j]===T.CART||type[j]===T.DOCK)){bst[i]=j;break;} } }
-  const Lv={W,H,start,exit,mags:mgl,lvbit,grp,adir,ems,fans,gemsTotal,fg:fg.length?fg:null,def,twin,ppair,sep:sep.size?sep:null,below,lift,jspec,rn,bst,stcol,btcol,init:{p:start,type,r,ice,keys:0,sw:false,ph:0,gems:0,win:false}};
+  const Lv={W,H,start,exit,mags:mgl,lvbit,grp,adir,ems,fans,gemsTotal,fg:fg.length?fg:null,fgs:fgs.length?fgs:null,def,twin,ppair,sep:sep.size?sep:null,below,lift,jspec,rn,bst,stcol,btcol,init:{p:start,type,r,ice,keys:0,sw:false,ph:0,gems:0,win:false}};
   // wheeled fans move, so every state carries where each fan stands (fp) and the tile under each wheeled fan (fu: [type,r]).
   // A wheeled fan starts on an unstepped floor tile, like an ice block.
   if(fans.some(f=>f.wh)){ Lv.init.fp=fans.map(f=>f.i); Lv.init.fu=fans.map(f=>f.wh?[T.FLOOR,1]:null); }
@@ -976,7 +978,7 @@ function carry(L,n,ev){
 }
 // floating gems: every tile the player passes over this move (walking, sliding, flying, by cart, through portals)
 function collectFloating(L,n,ev){
-  const seen=new Set(), take=c=>{ if(c>=0&&!seen.has(c)&&L.fg.indexOf(c)>=0&&n.r[c]>0){ seen.add(c); n.r[c]=0; n.gems++; ev.push({k:'gem',i:c,air:true}); } };
+  const seen=new Set(), take=c=>{ if(c>=0&&!seen.has(c)&&(L.fg||[]).indexOf(c)>=0&&n.r[c]>0){ seen.add(c); n.r[c]=0; n.gems++; ev.push({k:'gem',i:c,air:true}); } };
   const line=(a,b)=>{ if(a<0||b<0) return; const W=L.W, ax=a%W, ay=(a/W)|0, bx=b%W, by=(b/W)|0;
     if(ax!==bx&&ay!==by){ take(b); return; } const sx=Math.sign(bx-ax), sy=Math.sign(by-ay); let x=ax, y=ay;
     for(let g=0;g<200&&(x!==bx||y!==by);g++){ x+=sx; y+=sy; take(y*W+x); } };
@@ -986,6 +988,7 @@ function collectFloating(L,n,ev){
     if(e.lift) continue;
     if(e.via&&e.via.length>=2&&!e.drop){ line(e.from,e.via[0]); take(e.via[1]); line(e.via[1],e.to); }
     else line(e.from,e.to); }
+  if(L.fgs&&!n.dead&&L.fgs.indexOf(n.p)>=0&&n.r[n.p]>0){ n.r[n.p]=0; n.gems++; ev.push({k:'gem',i:n.p}); }
 }
 function zapped(L,s,i){if(!L.ems.length) return false; for(const b of beams(L,s)) if(b.cells.indexOf(i)>=0) return true; return false;}
 // where the cart that waits at station st goes: along the rails, the lever setting each junction.
@@ -1023,7 +1026,7 @@ function canEnter(L,s,i){
 function tryMove(L,s,d){
   tryMove.via=null; const r=tryMove0(L,s,d);
   if(r&&tryMove.via&&tryMove.via.length){ const e=r.ev.find(e=>e.k==='step'); if(e) e.via=tryMove.via.slice(0,2); }
-  if(r&&L.fg&&!r.s.dead) collectFloating(L,r.s,r.ev);
+  if(r&&(L.fg||L.fgs)&&!r.s.dead) collectFloating(L,r.s,r.ev);
   return r;
 }
 function tryMove0(L,s,d){
@@ -1798,7 +1801,7 @@ function renderMap(){
    ===================================================================== */
 let VP=null; // variant being played: {i,k,key,sol}
 const VAR_DESC={b:'Más difícil, mismas piezas',c:'Giro: otra entrada o salida',m:'Una pieza nueva'};
-const MECHV={doble:['2️⃣','doble baldosa','2'],hielo:['❄️','hielo','='],bloque:['🧊','bloque y fuego','I'],puente:['🌉','puente de hielo','~'],balsa:['🛶','balsa','b'],llave:['🔑','llave','C'],interruptor:['🔴','interruptor','o'],palanca:['⚡','palanca y rayo','K'],viento:['🌬️','viento','V'],portal:['🌀','portales','P'],flechas:['➡️','flechas','>'],iman:['🧲','imán','@'],pilar:['🏛️','pilar','X']};
+const MECHV={doble:['2️⃣','doble baldosa','2'],hielo:['❄️','hielo','='],bloque:['🧊','bloque y fuego','I'],puente:['🌉','puente de hielo','~'],balsa:['🛶','balsa','b'],llave:['🔑','llave','C'],interruptor:['🔴','interruptor','o'],palanca:['⚡','palanca y rayo','K'],viento:['🌬️','viento','V'],portal:['🌀','portales','P'],espejo:['🪞','espejo y rayo','M'],flechas:['➡️','flechas','>'],iman:['🧲','imán','@'],pilar:['🏛️','pilar','X']};
 const isMechV=k=>!!MECHV[k];
 const varsOf=i=>(LEVELS[i]&&VARIANTS[LEVELS[i].name])||[];
 // a mechanic's variants appear once you have cleared the floor that introduces that mechanic
@@ -2277,7 +2280,7 @@ let TEST=null, TEST_BIOME=0;
 const ED_STORE='torre-taller-v1';
 const ED_TOOLS=[
   {c:'.',n:'Suelo',e:''},{c:'2',n:'Doble',e:'2'},{c:'#',n:'Agujero',e:''},{c:'S',n:'Inicio',e:'🙂'},{c:'E',n:'Meta',e:'🚪'},
-  {c:'X',n:'Pilar',e:'🗿'},{c:'t',n:'Árbol',e:'🌲'},{c:'$',n:'Escondida',e:'💎'},{c:'h',n:'En hielo',e:'💎'},{c:'R',n:'En la vía',e:'💎'},{c:'I',n:'Hielo',e:'🧊'},{c:'=',n:'Pista',e:'❄️'},{c:'F',n:'Fuego',e:'🔥'},
+  {c:'X',n:'Pilar',e:'🗿'},{c:'t',n:'Árbol',e:'🌲'},{c:'$',n:'Escondida',e:'💎'},{c:'h',n:'En hielo',e:'💎'},{c:'R',n:'En la vía',e:'💎'},{c:'w',n:'En el agua',e:'💎'},{c:'H',n:'Oculta en hielo',e:'💎'},{c:'I',n:'Hielo',e:'🧊'},{c:'=',n:'Pista',e:'❄️'},{c:'F',n:'Fuego',e:'🔥'},
   {c:'@',n:'Imán',e:'🧲'},{c:'a',n:'Azul (atrae)',e:'🔵'},{c:'e',n:'Roja (repele)',e:'🔴'},
   {c:'~',n:'Agua',e:'🌊'},{c:'b',n:'Balsa',e:'🛶'},{c:'C',n:'Cofre',e:'🗝️'},{c:'L',n:'Candado',e:'🔒'},{c:'o',n:'Interruptor',e:'🔘'},{c:'G',n:'Compuerta',e:'🚧'},
   {c:'K',n:'Palanca',e:'🕹️',lv:1,grp:[['c0','Clásica'],['c1','Nº 1'],['c2','Nº 2'],['c3','Nº 3'],['c4','Nº 4']],grpLabel:'Palanca:'},{c:'Z',n:'Rayo',e:'⚡',dir:1,grp:[['0','A'],['1','B'],['2','Siempre'],['p','1 en reposo'],['P','1 tirada'],['q','2 en reposo'],['Q','2 tirada'],['x','1 y 2 iguales'],['X','1 y 2 distintas']]},
@@ -2289,9 +2292,9 @@ const ED_TOOLS=[
   {c:'M',n:'Espejo ╱',e:'╱'},{c:'N',n:'Espejo ╲',e:'╲'},
   {c:'J',n:'Aguja',e:'🔀',dir:1,grp:[['T','Izq/dcha'],['R','Recta/dcha'],['L','Recta/izq']],grpLabel:'Ramas (A/B):'},
 ];
-const ED_CATS=[['base','Básico','.2#SEXA'],['gemas','Gemas','$hR'],['hielo','Hielo y agua','I=F~bt'],['imanes','Imanes','@ae'],['llaves','Llaves','CLoG'],['luz','Electricidad','KZMN'],['viento','Viento','VW'],['vias','Vías','UBurJK'],['saltos','Portales y pisos','PQTYy']];
+const ED_CATS=[['base','Básico','.2#SEXA'],['gemas','Gemas','$hRwH'],['hielo','Hielo y agua','I=F~bt'],['imanes','Imanes','@ae'],['llaves','Llaves','CLoG'],['luz','Electricidad','KZMN'],['viento','Viento','VW'],['vias','Vías','UBurJK'],['saltos','Portales y pisos','PQTYy']];
 const ED_TIPS={'.':'Hay que pisarla una vez.','2':'Hay que pisarla dos veces.','#':'Vacío: no se puede pisar.','S':'Donde empieza el personaje.','E':'La trampilla de salida: se abre al pisarlo todo.',
-  'X':'No se pisa. Para el hielo, el rayo y el viento.','$':'Gema escondida en un hueco (opcional): se coge pisándola.','g':'Gema flotando sobre el vacío: solo se coge pasando por encima con el viento.','h':'Gema sobre el suelo de hielo: se coge al resbalar por encima.','R':'Gema sobre la vía: se coge pasando en vagoneta.','A':'Solo se cruza en su sentido. Toca otra vez para girarla.',
+  'X':'No se pisa. Para el hielo, el rayo y el viento.','w':'Gema sobre el agua (opcional): se coge cruzando por encima en una balsa.','H':'Gema oculta en el suelo de hielo (opcional): solo es tuya si te PARAS justo en esa casilla.','$':'Gema escondida en un hueco (opcional): se coge pisándola.','g':'Gema flotando sobre el vacío: solo se coge pasando por encima con el viento.','h':'Gema sobre el suelo de hielo: se coge al resbalar por encima.','R':'Gema sobre la vía: se coge pasando en vagoneta.','A':'Solo se cruza en su sentido. Toca otra vez para girarla.',
   't':'Árbol: camina contra él y cae hacia el otro lado. Hace de puente si detrás hay agua (1.ª casilla) y agua u orilla (2.ª).',
   '@':'Bloque imán: no se pisa. Su fila y su columna son su campo (se ven como puntitos).','a':'Baldosa azul: al pisarla quedas atraído: si estás en la fila o columna de un imán, vuelas hasta él. Chocar te deja neutral.','e':'Baldosa roja: al pisarla quedas repelido: si estás en la fila o columna de un imán, sales disparado hacia el otro extremo. Chocar te deja neutral.',
   'b':'Balsa: sube desde la orilla y navega por el agua con ella. Si bajas a tierra, se queda donde está. No hace falta pisarla.',
@@ -2301,7 +2304,7 @@ const ED_TIPS={'.':'Hay que pisarla una vez.','2':'Hay que pisarla dos veces.','
   'V':'Sopla en línea recta y te arrastra. «Con rayo»: solo sopla si le da un rayo. «Giratorio»: el jugador lo gira.','W':'Ventilador que el jugador empuja. También empuja vagonetas vacías.',
   'U':'Estación con vagoneta. Camina contra ella para subir.','B':'Pegado a una estación: manda la vagoneta vacía.','u':'Estación vacía: final de vía.','r':'Vía: une estaciones, pasa sobre el vacío.','J':'Aguja: la palanca elige la rama A o B.',
   'P':'Portal morado: van de dos en dos.','Q':'Portal naranja: van de dos en dos.','T':'Escotilla: caes al piso de abajo.','Y':'Ascensor con la cabina en este piso.','y':'Hueco del ascensor: la cabina está en el otro piso.'};
-const ED_BG={'@':'#6c6687','a':'#4b8cff','e':'#ff5a6a','t':'#8ccf5a','g':'#0b0817','h':'#bfe9ff','R':'#3a2a1c','.':'#d9c3a0','2':'#ffb84d','#':'#0b0817','$':'#2a2148','=':'#bfe9ff','~':'#4f8fe0','b':'#8a5a2e','X':'#6c6687','T':'#8a8f99','Y':'#a9b3c2','y':'#2a2436','U':'#8a7d70','u':'#8a7d70','r':'#3a2a1c','J':'#3a2a1c','-':'#231b40'};
+const ED_BG={'w':'#4f8fe0','H':'#bfe9ff','@':'#6c6687','a':'#4b8cff','e':'#ff5a6a','t':'#8ccf5a','g':'#0b0817','h':'#bfe9ff','R':'#3a2a1c','.':'#d9c3a0','2':'#ffb84d','#':'#0b0817','$':'#2a2148','=':'#bfe9ff','~':'#4f8fe0','b':'#8a5a2e','X':'#6c6687','T':'#8a8f99','Y':'#a9b3c2','y':'#2a2436','U':'#8a7d70','u':'#8a7d70','r':'#3a2a1c','J':'#3a2a1c','-':'#231b40'};
 const ARW='↑→↓←', ARCH='^>v<', GRPL={'0':'A','1':'B','2':'∞','B':'⚡','p':'1↑','P':'1↓','q':'2↑','Q':'2↓','x':'1=2','X':'1≠2','T':'┳','R':'├','L':'┤'};
 // junction arms from the editor: the stem side (d) and the shape; branch A runs with the lever at A, branch B at B
 function jArms(d,g){ const tr=(d+2)%4, rt=(tr+1)%4, lf=(tr+3)%4; return g==='R'?[d,tr,rt]:g==='L'?[d,tr,lf]:[d,lf,rt]; }
@@ -2600,7 +2603,7 @@ $('edSolve').onclick=()=>{ const err=edCheck(); if(err){edMsg(err,'bad');return;
     rows.push(r.sols===1?'<div class="ok">✓ Solución única. ¡Así me gustan!</div>':`<div class="warn">• Tiene ${r.sols>=1000?'más de mil':r.sols} soluciones. Si quieres que sea más ingenioso, cierra los caminos alternativos.</div>`);
     rows.push(`<div>👣 Solución más corta: <b>${r.path.length} pasos</b> · par para las estrellas: ${def2.par}</div>`);
     try{ const sh=edShortest(def,200000); if(sh&&sh.count) rows.push(sh.count===1?'<div class="ok">✓ Un único camino de longitud mínima.</div>':`<div class="warn">• Hay <b>${sh.count}</b> caminos igual de cortos (${sh.len} pasos). Con uno solo el nivel es más limpio: cierra los equivalentes.</div>`); }catch(e){}
-    const nGem=(defG.map.join('').match(/[$ghR]/g)||[]).length;
+    const nGem=(defG.map.join('').match(/[$ghRwH]/g)||[]).length;
     if(nGem){ const gL=edBfs(defG,250000,true); let free=0;
       try{ const L2=parseLevel(defG); let st=L2.init; for(const ch of r.path){ const q=tryMove(L2,st,ARW.indexOf(ch)); if(!q) break; st=q.s; } free=st.gems; }catch(e){}
       if(gL==='cap') rows.push('<div class="warn">💎 Demasiado grande para comprobar las gemas aquí.</div>');
@@ -2608,7 +2611,7 @@ $('edSolve').onclick=()=>{ const err=edCheck(); if(err){edMsg(err,'bad');return;
       else rows.push(`<div class="${free?'warn':'ok'}">💎 Con ${nGem===1?'la gema':'las '+nGem+' gemas'}: ${gL} pasos (+${gL-r.path.length}).${free?' Ojo: el camino normal ya coge '+free+', sale gratis.':' Hay que buscarla: ¡bien!'}</div>`); }
     edReport('<h3>INFORME</h3>'+rows.join('')+'<div id="edMore" class="warn">Comprobando cada pieza…</div>');
     // pieces that are not needed + difficulty, one step at a time so the phone does not freeze
-    const all=def.map.join(''), chars=[...new Set(all.replace(/[.#SE\-ruy$ghR]/g,'').replace(/[\^><v]/g,'A'))].filter(c=>!ED_INST_NEUT[c]); // rays, levers, fans, mirrors, buttons, magnets and polarity tiles are checked one by one below
+    const all=def.map.join(''), chars=[...new Set(all.replace(/[.#SE\-ruy$ghRwH]/g,'').replace(/[\^><v]/g,'A'))].filter(c=>!ED_INST_NEUT[c]); // rays, levers, fans, mirrors, buttons, magnets and polarity tiles are checked one by one below
     const spare=[]; let k=0;
     const step=()=>{ if(k<chars.length){ const c=chars[k++]; const n=edBfs(edStrip(def,c),150000);
         if(typeof n==='number'){ spare.push(ED_NAMES[c]||c); }
@@ -2744,7 +2747,7 @@ function startMoveDemo(){
 }
 const MECH=[
   {k:'move',demo:true,test:()=>true,title:'Cómo se juega',text:MOVE_TEXT,icon:()=>{slab(0,0,B.top,B.hi,B.side,B.sideD);drawPlayer(0,-2,2,0,false);}},
-  {k:'g',test:m=>/[ghR]/.test(m),title:'Gemas flotantes',text:'Esta gema flota sobre la pista de hielo. No hace falta para pasar la planta: para cogerla tienes que pasar por encima resbalando, y eso suele obligar a dar un rodeo. Con las gemas compras ropa para tu Thingestruz.',icon:()=>{drawGem(0,0,0);}},
+  {k:'g',test:m=>/[ghRwH]/.test(m),title:'Gemas flotantes',text:'Esta gema flota sobre la pista de hielo. No hace falta para pasar la planta: para cogerla tienes que pasar por encima resbalando, y eso suele obligar a dar un rodeo. Con las gemas compras ropa para tu Thingestruz.',icon:()=>{drawGem(0,0,0);}},
   {k:'$',test:m=>m.includes('$'),title:'Gemas escondidas',text:'Algunos huecos oscuros esconden una gema: fíjate en los destellos. No es obligatorio cogerlas, pero dan la tercera estrella.',icon:()=>{drawSecret(0,0,0,0,true);drawGem(0,0,0);}},
   {k:'2',test:m=>m.includes('2'),title:'Baldosa doble',text:'Aguanta dos pisadas. Tienes que pasar por ella dos veces.',icon:()=>{slab(0,0,B.dbl,B.hi,B.side,B.sideD);P(5,6,2,2,B.sideD);P(9,6,2,2,B.sideD);}},
   {k:'arrow',test:m=>/[\^<>v]/.test(m),title:'Flechas',text:'Una baldosa con flecha solo se cruza en esa dirección: entras y sales hacia donde apunta.',icon:()=>{slab(0,0,B.top,B.hi,B.side,B.sideD);drawArrow(0,0,1,'#e8764f');}},
@@ -2891,7 +2894,7 @@ function draw(t){
       o.globalAlpha=1; }
   }
   // floating gems: bobbing over the void, the ice or the rails, with a little shadow
-  if(L.fg) for(const i of L.fg){ if(!(S.r[i]>0)) continue; const [gx,gy]=cxy(i), X=gx*CELL, Y=gy*CELL, b=Math.round(Math.sin(t/260+i)*1.5);
+  for(const i of [...(L.fg||[]),...(L.fgs||[])]){ if(!(S.r[i]>0)) continue; const [gx,gy]=cxy(i), X=gx*CELL, Y=gy*CELL, b=Math.round(Math.sin(t/260+i)*1.5);
     o.globalAlpha=.35; P(X+5,Y+13,6,1,'#000'); o.globalAlpha=.18+.12*Math.sin(t/200+i); P(X+3,Y+1+b,10,10,'#5ef2c5'); o.globalAlpha=1;
     drawGem(X,Y-2+b,t); if(Math.floor(t/180+i)%7===0){ P(X+12,Y+1+b,1,1,'#ffffff'); P(X+2,Y+9+b,1,1,'#ffffff'); } }
   // next to a cart: dots show where it would take you now (red end = off the track or into a beam)

@@ -3,14 +3,14 @@
 //   node mechvar.js N mecánica [segundos]  ->  /tmp/mv/N_mecánica.json
 const fs = require('fs'), path = require('path');
 const core = require('./core.js'); const { parseLevel } = core;
-const { nshort } = require('./genr.js'); const { insight } = require('./insight.js'); const { auditInst } = require('./instaudit.js');
+const { nshort } = require('./genr.js'); const { insight, shortest } = require('./insight.js'); const { mechUsed, NEUTRAL } = require('./mechaudit.js'); const { auditInst } = require('./instaudit.js');
 const html = fs.readFileSync(path.resolve(__dirname, '../index.html'), 'utf8');
 const LEVELS = eval(html.match(/const LEVELS = (\[[\s\S]*?\]);\n\/\/ LOGIC CORE/)[1]);
 const R = n => Math.random() * n | 0, pick = a => a[R(a.length)], DIRS = ['U', 'R', 'D', 'L'];
 const MECH = {
   doble: { p: ['2'], n: [1, 3] }, hielo: { p: ['='], n: [2, 5] }, bloque: { p: ['I', 'F'], each: 1 }, puente: { p: ['I'], water: 1, n: [1, 2] }, balsa: { p: ['b'], water: 1, n: [1, 1] },
   llave: { p: ['C', 'L'], each: 1 }, interruptor: { p: ['o', 'G'], each: 1 }, palanca: { p: ['K', 'Z'], each: 1, ray: 1 }, viento: { p: ['V'], each: 1, fan: 1 },
-  portal: { p: ['P', 'P'], each: 1 }, flechas: { p: ['>', '<', '^', 'v'], n: [2, 4] }, iman: { p: ['@', 'a'], each: 1, more: ['a', 'e'] }, pilar: { p: ['X'], n: [1, 3] },
+  portal: { p: ['P', 'P'], each: 1 }, espejo: { p: ['Z', 'M', 'K'], each: 1, ray: 1, mirror: 1 }, flechas: { p: ['>', '<', '^', 'v'], n: [2, 4] }, iman: { p: ['@', 'a'], each: 1, more: ['a', 'e'] }, pilar: { p: ['X'], n: [1, 3] },
   imanes2: { p: ['@', 'a', 'a'], each: 1 }, llaves2: { p: ['C', 'L', 'C', 'L'], each: 1 }, portales2: { p: ['P', 'P', 'P', 'P'], each: 1 },
 };
 const has = (d, cs) => cs.some(c => d.map.join('').includes(c));
@@ -25,6 +25,7 @@ function make(base, m) {
   if (m.water) { const y = R(H), x0 = R(W - 1), w = 2 + R(2); for (let x = x0; x < Math.min(W, x0 + w); x++) if (g[y][x] === '.') g[y][x] = '~'; }
   const list = []; if (m.each) list.push(...m.p); else { const n = m.n[0] + R(m.n[1] - m.n[0] + 1); for (let i = 0; i < n; i++) list.push(pick(m.p)); }
   for (const c of list) { const f = free(); if (!f) return null; g[f[1]][f[0]] = c; }
+  if (m.mirror) g.forEach(r => r.forEach((c, x) => { if (c === 'M' && Math.random() < .5) r[x] = 'N'; }));
   const def = Object.assign({}, base, { map: g.map(r => r.join('')) }); delete def.par;
   if (m.ray) { if (base.em) return null; def.em = []; g.forEach(r => r.forEach(c => { if (c === 'Z') def.em.push(pick(DIRS) + (Math.random() < .7 ? '0' : '2')); })); }
   if (m.fan) { if (base.fan) return null; def.fan = []; g.forEach(r => r.forEach(c => { if (c === 'V') def.fan.push(pick(DIRS) + '2'); })); }
@@ -44,6 +45,7 @@ while (Date.now() - t0 < SEC * 1000) {
   if (ns.len < (RELAX ? b0.len + 4 : Math.max(b0.len + 5, Math.round(b0.len * 1.5))) || ns.len > Math.max(36, b0.len * 3)) continue;
   if (auditInst(d).length) continue;
   const ins = insight(d); if (!ins || ins.randomWin > 35 || ins.aha < (RELAX ? Math.min(bi.aha, 80) : Math.max(bi.aha, 20)) || ins.effortRatio < (RELAX ? bi.effortRatio * 0.3 : bi.effortRatio)) continue;
+  if (NEUTRAL[mech] && !mechUsed(d, mech, shortest(d).join(''))) continue; // la mecánica tiene que usarse de verdad (y los imanes volar ≥2 casillas)
   good.push({ def: d, len: ns.len, aha: ins.aha, azar: ins.randomWin, effort: ins.effortRatio, trampas: ins.trapSteps });
   good.sort((p, q) => q.aha - p.aha || q.effort - p.effort); good.length = Math.min(good.length, 4);
 }

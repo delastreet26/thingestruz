@@ -228,6 +228,8 @@ D = {
 "¿Nos ayudas a mejorar?":"Help us improve?","Si aceptas, guardamos en tu móvil un código aleatorio y anónimo para saber cuánta gente juega cada día, qué plantas se atascan y si vuelves. Sin nombre, sin correo, sin IP. Puedes cambiarlo cuando quieras en «ℹ️ Info».":"If you accept, we keep a random anonymous code on your phone to know how many people play each day, which floors get stuck and whether you come back. No name, no e-mail, no IP. You can change it any time in “ℹ️ Info”.","No, gracias":"No thanks","Sí, ayudo":"Yes, I'll help","Enviar estadísticas anónimas (qué plantas se atascan, errores). Sin nombre, sin correo, sin IP.":"Send anonymous stats (which floors get stuck, errors, whether you come back). No name, no e-mail, no IP.",
 "✏️ Editar":"✏️ Edit",
 "Tu revisión":"Your review","👍 Bien":"👍 Good","✏️ Retocar":"✏️ Tweak","✖ Quitar":"✖ Remove","Revisión copiada: pégamela en el chat":"Review copied: paste it in the chat","📋 Copiar revisión de variantes":"📋 Copy variant review",
+"Con espejo y rayo":"With mirror and beam","Sello: espejo y rayo":"Seal: mirror and beam",
+"En el agua":"On the water","Oculta en hielo":"Hidden on ice","Gema sobre el agua (opcional): se coge cruzando por encima en una balsa.":"Gem over the water (optional): you get it by crossing over it on a raft.","Gema oculta en el suelo de hielo (opcional): solo es tuya si te PARAS justo en esa casilla.":"Gem hidden in the ice floor (optional): it's yours only if you STOP right on that tile.",
 # ---- misc ----
 "Cargando…":"Loading…",
 }
