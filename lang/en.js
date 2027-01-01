@@ -677,6 +677,7 @@ window.TZ_PACK={d:{
 "Si aceptas, guardamos en tu móvil un código aleatorio y anónimo para saber cuánta gente juega cada día, qué plantas se atascan y si vuelves. Sin nombre, sin correo, sin IP. Puedes cambiarlo cuando quieras en «ℹ️ Info».": "If you accept, we keep a random anonymous code on your phone to know how many people play each day, which floors get stuck and whether you come back. No name, no e-mail, no IP. You can change it any time in “ℹ️ Info”.",
 "No, gracias": "No thanks",
 "Sí, ayudo": "Yes, I'll help",
+"✏️ Editar": "✏️ Edit",
 "Cargando…": "Loading…",
 "Primer paso": "First Step",
 "Desliza el dedo por cualquier parte de la pantalla: el muñeco irá hacia allí. Pisa todas las baldosas y baja.": "Swipe anywhere on the screen and your character goes that way. Step on every tile and go down.",
