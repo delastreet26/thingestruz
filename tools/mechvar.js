@@ -40,9 +40,10 @@ while (Date.now() - t0 < SEC * 1000) {
   if (typeof core.zapped === 'function' && core.zapped(L, L.init, L.start)) continue;
   if (d.map.length > 9 || d.map[0].length > 8) continue;
   const ns = nshort(d, 50000); if (!ns || ns.count !== 1) continue;
-  if (ns.len < Math.max(b0.len + 5, Math.round(b0.len * 1.5)) || ns.len > Math.max(36, b0.len * 3)) continue;
+  const RELAX = !!process.env.RELAX; // jefes: ya son muy difíciles; basta con más pasos y el mismo nivel de «ajá»
+  if (ns.len < (RELAX ? b0.len + 4 : Math.max(b0.len + 5, Math.round(b0.len * 1.5))) || ns.len > Math.max(36, b0.len * 3)) continue;
   if (auditInst(d).length) continue;
-  const ins = insight(d); if (!ins || ins.randomWin > 35 || ins.aha < Math.max(bi.aha, 20) || ins.effortRatio < bi.effortRatio) continue;
+  const ins = insight(d); if (!ins || ins.randomWin > 35 || ins.aha < (RELAX ? Math.min(bi.aha, 80) : Math.max(bi.aha, 20)) || ins.effortRatio < (RELAX ? bi.effortRatio * 0.3 : bi.effortRatio)) continue;
   good.push({ def: d, len: ns.len, aha: ins.aha, azar: ins.randomWin, effort: ins.effortRatio, trampas: ins.trapSteps });
   good.sort((p, q) => q.aha - p.aha || q.effort - p.effort); good.length = Math.min(good.length, 4);
 }
