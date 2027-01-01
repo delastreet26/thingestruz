@@ -1,0 +1,1 @@
+{"base":{"len":20,"aha":77,"effort":24.6},"good":[{"def":{"name":"Palancas cruzadas","tip":"Un rayo obedece a las dos palancas a la vez; el otro, solo a una.","map":["......",".##~~~",".Z.I..",".K.S..","......",".EZ.IK","......","......"],"em":["Rx","Rq"],"lever":["1","2"]},"len":40,"aha":90,"azar":0,"effort":227.9,"trampas":13}]}
