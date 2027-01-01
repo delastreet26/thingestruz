@@ -1,0 +1,1 @@
+{"base":{"len":17,"aha":59,"effort":13.4},"good":[{"def":{"name":"Puerta giratoria","tip":"Mira por dónde sale el portal antes de entrar: si al otro lado hay una baldosa rota, caes.","map":[".S..#..","....#..",".G.P#P.","o...#.E"]},"len":21,"aha":61,"azar":0.33,"effort":6.5,"trampas":7}]}

@@ -1,0 +1,1 @@
+{"base":{"len":19,"aha":44,"effort":1.1},"good":[{"def":{"name":"Espejo","tip":"Un espejo desvía el rayo. Camina contra él para girarlo… y piensa antes qué mitad del pasillo quieres libre.","map":["S...=.","..==..","Z##N..","#.=...","E=..#.","......"],"em":["R2"]},"len":27,"aha":74,"azar":0,"effort":15.3,"trampas":10}]}
