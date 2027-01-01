@@ -237,6 +237,8 @@ D = {
 
 def _fl(s): return s
 RULES = [
+ (r"^Has superado la planta (-?\d+)$", "You cleared floor $1"),
+ (r"^Conoces la mecánica \(planta (-?\d+)\)$", "You know the mechanic (floor $1)"),
  (r"^Thingestruz! · versión (.+)$", "Thingestruz! · version $1"),
  (r"^Pide: (\d+) 💎$", "Needs: $1 💎"),
  (r"^Pide: una racha de (\d+) días$", "Needs: a streak of $1 days"),

@@ -1,0 +1,12 @@
+1 espejo
+1 flechas
+2 portal
+2 viento
+2 flechas
+2 espejo
+4 doble
+4 balsa
+4 palanca
+4 viento
+4 portal
+4 flechas

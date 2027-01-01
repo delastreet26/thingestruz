@@ -1088,6 +1088,8 @@ window.TZ_PACK={d:{
 "Doble reflejo": "Double Reflection",
 "El espejo manda el rayo: cuidado con dónde estás cuando lo giras, y con dónde te deja el viento.": "The mirror sends the beam: careful where you are when you turn it, and where the wind leaves you."
 },r:[
+[new RegExp("^Has superado la planta (-?\\d+)$"),"You cleared floor $1"],
+[new RegExp("^Conoces la mecánica \\(planta (-?\\d+)\\)$"),"You know the mechanic (floor $1)"],
 [new RegExp("^Thingestruz! · versión (.+)$"),"Thingestruz! · version $1"],
 [new RegExp("^Pide: (\\d+) 💎$"),"Needs: $1 💎"],
 [new RegExp("^Pide: una racha de (\\d+) días$"),"Needs: a streak of $1 days"],

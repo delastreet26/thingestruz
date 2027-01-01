@@ -49,5 +49,5 @@ while (Date.now() - t0 < SEC * 1000) {
   good.push({ def: d, len: ns.len, aha: ins.aha, azar: ins.randomWin, effort: ins.effortRatio, trampas: ins.trapSteps });
   good.sort((p, q) => q.aha - p.aha || q.effort - p.effort); good.length = Math.min(good.length, 4);
 }
-fs.mkdirSync('/tmp/mv', { recursive: true }); if (good.length) fs.writeFileSync('/tmp/mv/' + N + '_' + mech + '.json', JSON.stringify({ base: { len: b0.len, aha: bi.aha, effort: bi.effortRatio }, good }));
+const OUT = process.env.OUTDIR || '/tmp/mv'; fs.mkdirSync(OUT, { recursive: true }); if (good.length) fs.writeFileSync(OUT + '/' + N + '_' + mech + '.json', JSON.stringify({ base: { len: b0.len, aha: bi.aha, effort: bi.effortRatio }, good }));
 console.log(N, base.name.padEnd(18), mech.padEnd(11), 'intentos', tries, 'buenos', good.length, good[0] ? ('orig ' + b0.len + '→' + good[0].len + ' pasos, ajá ' + bi.aha + '→' + good[0].aha + ', azar ' + good[0].azar + '%') : '');

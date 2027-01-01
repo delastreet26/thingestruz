@@ -6,7 +6,7 @@ const p = path.resolve(__dirname, '../index.html'); let html = fs.readFileSync(p
 const LEVELS = eval(html.match(/const LEVELS = (\[[\s\S]*?\]);\n\/\/ LOGIC CORE/)[1]);
 const V = JSON.parse(html.match(/const VARIANTS=(\{.*?\});\n/)[1]); const MAX = +process.env.MAX || 6; let add = 0;
 const by = {};
-for (const f of fs.readdirSync('/tmp/mv').filter(f => f.endsWith('.json') && !(process.env.SKIP || '').split(',').some(s => s && f.endsWith('_' + s + '.json')))) { const [n, m] = f.slice(0, -5).split('_'); const d = JSON.parse(fs.readFileSync('/tmp/mv/' + f, 'utf8')); (by[n] = by[n] || []).push({ m, c: d.good[0] }); }
+for (const f of fs.readdirSync(process.env.MVDIR || '/tmp/mv').filter(f => f.endsWith('.json') && !(process.env.SKIP || '').split(',').some(s => s && f.endsWith('_' + s + '.json')))) { const [n, m] = f.slice(0, -5).split('_'); const d = JSON.parse(fs.readFileSync((process.env.MVDIR || '/tmp/mv') + '/' + f, 'utf8')); (by[n] = by[n] || []).push({ m, c: d.good[0] }); }
 for (const n of Object.keys(by)) {
   const base = LEVELS[n - 1]; const list = by[n].sort((a, b) => b.c.aha - a.c.aha).slice(0, MAX);
   for (const { m, c } of list) {
