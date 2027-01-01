@@ -1,0 +1,14 @@
+# Worker de Thingestruz! (ranking, estadísticas anónimas, errores y comentarios).  Guía completa en README.md
+name = "thingestruz-api"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "thingestruz"
+database_id = "PON_AQUI_EL_ID_QUE_TE_DA_wrangler_d1_create"
+
+[vars]
+# dirección desde la que se permite llamar al Worker (el juego)
+ALLOWED_ORIGIN = "https://delastreet26.github.io"
+# Secreto de administración (NO va aquí):  wrangler secret put ADMIN_TOKEN
