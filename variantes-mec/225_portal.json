@@ -1,0 +1,1 @@
+{"base":{"len":22,"aha":52,"effort":2},"good":[{"def":{"name":"Botón de color","tip":"El botón azul maneja la estación azul, aunque esté lejos de la vía.","map":["#..P..#","U..S...","r..#...","r.E.P..","r.B....","u.#...."],"btn":["1"],"stn":["0","1"]},"len":31,"aha":68,"azar":0,"effort":7.8,"trampas":12}]}
