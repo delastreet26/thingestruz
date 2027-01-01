@@ -21,6 +21,12 @@ const fs = require('fs'); const { DatabaseSync } = require('node:sqlite');
   r = await call('GET', '/admin/summary?days=7', null, { Authorization: 'Bearer secreto' }); ok(r.s === 200 && r.j.levels[0].lvl === 'Huecos' && r.j.levels[0].victorias === 1 && r.j.hints[0].pistas === 1 && r.j.feedback.length === 1 && r.j.ranking.n === 2, 'resumen ' + JSON.stringify(r.j).slice(0, 300));
   r = await call('POST', '/events', { e: [] }, { Origin: 'https://malo.example' }); ok(r.h.get('Access-Control-Allow-Origin') === 'https://delastreet26.github.io', 'CORS bloquea otros orígenes');
   r = await handle(new Request('https://api.test/events', { method: 'POST', body: 'x'.repeat(30000) }), env); ok(r.status === 413, 'tamaño');
+  r = await call('POST', '/events', { v: '1.0', l: 'es', s: 's2', a: 'anon1234abcd', e: [{ ev: 'session' }, { ev: 'install' }] });
+  sql.prepare("INSERT INTO events(ts,day,ev,lvl,n,n2,ver,lang,sid,aid) VALUES(?,?,?,?,?,?,?,?,?,?)").run(1, new Date(Date.now() - 864e5).toISOString().slice(0, 10), 'session', '', 0, 0, '1.0', 'es', 'x', 'anon1234abcd'); // el mismo móvil ayer: era su primera visita
+  sql.prepare("INSERT INTO events(ts,day,ev,lvl,n,n2,ver,lang,sid,aid) VALUES(?,?,?,?,?,?,?,?,?,?)").run(1, new Date(Date.now() - 864e5).toISOString().slice(0, 10), 'session', '', 0, 0, '1.0', 'es', 'y', 'otro9999zzzz');
+  r = await call('GET', '/admin/summary?days=7', null, { Authorization: 'Bearer secreto' });
+  ok(r.j.dau.some(d => d.activos >= 1) && r.j.instalados === 1, 'activos e instalados ' + JSON.stringify(r.j.dau));
+  const ayer = r.j.retention.find(x => x.nuevos === 2); ok(ayer && ayer.vuelven_d1 === 1, 'retención D1 ' + JSON.stringify(r.j.retention));
   for (let i = 0; i < 12; i++) r = await handle(new Request('https://api.test/feedback', { method: 'POST', headers: { 'CF-Connecting-IP': '9.9.9.9' }, body: JSON.stringify({ msg: 'hola hola' }) }), env); ok(r.status === 429, 'límite de ritmo');
   console.log(bad ? 'FALLOS ' + bad : 'worker: todo correcto');
 })();

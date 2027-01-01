@@ -3424,15 +3424,16 @@ NET.init();
 const GAME_VERSION='1.0.0';
 const STATS={
   sid:Math.random().toString(36).slice(2,10), q:[], errs:0, key:'', t0:0, timer:0,
-  on(){ return !!NET.API_URL&&save.stats!==false; },
+  on(){ return !!NET.API_URL&&save.stats===true; },
+  aid(){ if(save.stats!==true) return ''; if(!save.aid){ save.aid=Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,10); persist(); } return save.aid; },
   ev(ev,lvl,n,n2){ if(!this.on()) return; this.q.push({ev,lvl:lvl||'',n:n|0,n2:n2|0}); if(this.q.length>=20) this.flush(); else { clearTimeout(this.timer); this.timer=setTimeout(()=>this.flush(),15000); } },
   flush(){ if(!this.q.length||!this.on()) return; const e=this.q.splice(0,50);
-    try{ fetch(NET.API_URL+'/events',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({v:GAME_VERSION,l:LANG,s:this.sid,e}),keepalive:true}).catch(()=>{}); }catch(err){} },
+    try{ fetch(NET.API_URL+'/events',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({v:GAME_VERSION,l:LANG,s:this.sid,a:this.aid(),e}),keepalive:true}).catch(()=>{}); }catch(err){} },
   lvl(){ if(cur>=0) return LEVELS[cur].name; return VP?LEVELS[VP.i].name+'|'+VP.k:''; },
   start(){ const k=this.lvl(); if(!k) return; this.t0=performance.now(); if(k===this.key) return; this.key=k; this.ev(VP?'variant_start':'level_start',k); },
   win(){ const k=this.lvl(); if(!k) return; this.ev(VP?'variant_win':'level_win',k,moves,Math.round(tPlay/1000)); this.key=''; },
   quit(){ const k=this.lvl(); if(!k||over||!moves) return; this.ev('level_quit',k,moves,Math.round((performance.now()-this.t0)/1000)); this.key=''; },
-  error(msg,src){ if(!NET.API_URL||save.stats===false||this.errs>=3) return; this.errs++;
+  error(msg,src){ if(!NET.API_URL||save.stats!==true||this.errs>=3) return; this.errs++;
     try{ fetch(NET.API_URL+'/error',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({v:GAME_VERSION,msg:String(msg).slice(0,300),src:String(src||'').slice(0,200)}),keepalive:true}).catch(()=>{}); }catch(e){} }
 };
 addEventListener('error',e=>STATS.error(e.message,(e.filename||'').split('/').pop()+':'+e.lineno));
@@ -3441,6 +3442,19 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden) STATS.flu
 addEventListener('pagehide',()=>STATS.flush());
 addEventListener('appinstalled',()=>STATS.ev('install'));
 STATS.ev('session');
+function askConsent(){
+  if(!NET.API_URL||save.stats!==undefined||save.consentAsked) return;
+  save.consentAsked=true; persist();
+  modal(`<h2>📊 ${tx('¿Nos ayudas a mejorar?')}</h2>
+    <p class="sub">${tx('Si aceptas, guardamos en tu móvil un código aleatorio y anónimo para saber cuánta gente juega cada día, qué plantas se atascan y si vuelves. Sin nombre, sin correo, sin IP. Puedes cambiarlo cuando quieras en «ℹ️ Info».')}</p>
+    <p class="sub"><a href="${PRIVACY_URL}" target="_blank" rel="noopener">${tx('Política de privacidad')}</a></p>
+    <div class="btnrow"><button type="button" data-a="no">${tx('No, gracias')}</button><button type="button" class="primary" data-a="yes">${tx('Sí, ayudo')}</button></div>`,
+    {yes:()=>{ save.stats=true; persist(); STATS.ev('session'); },no:()=>{ save.stats=false; persist(); }});
+}
+setTimeout(()=>{ if($('modal').hidden&&!$('mapScreen').hidden) askConsent(); },2500);
+// optional cookie-less visitor counter (Cloudflare Web Analytics): only loads with consent, and only when a token is set
+const CF_BEACON='';
+if(CF_BEACON&&save.stats===true){ const sc=document.createElement('script'); sc.defer=true; sc.src='https://static.cloudflareinsights.com/beacon.min.js'; sc.setAttribute('data-cf-beacon',JSON.stringify({token:CF_BEACON})); document.head.appendChild(sc); }
 
 
 /* =====================================================================
@@ -3481,14 +3495,14 @@ function openInfo(){
   const can=!!NET.API_URL;
   modal(`<h2>ℹ️ Información</h2>
     <p class="sub">Thingestruz! · versión <span data-notr>${GAME_VERSION}</span></p>
-    <label class="infoRow"><input type="checkbox" id="stOn" ${save.stats===false?'':'checked'}><span>Enviar estadísticas anónimas (qué plantas se atascan, errores). Sin nombre, sin correo, sin IP.</span></label>
+    <label class="infoRow"><input type="checkbox" id="stOn" ${save.stats===true?'checked':''}><span>Enviar estadísticas anónimas (qué plantas se atascan, errores). Sin nombre, sin correo, sin IP.</span></label>
     <p class="sub"><a href="${PRIVACY_URL}" target="_blank" rel="noopener">Política de privacidad</a></p>
     ${can?`<p class="sub" style="margin-top:8px">¿Una idea, un fallo o una planta que no te gusta? Cuéntanoslo:</p>
     <select id="fbKind"><option value="idea">Idea</option><option value="fallo">Fallo</option><option value="nivel">Una planta</option><option value="otro">Otro</option></select>
     <textarea class="share" id="fbMsg" maxlength="1000" style="height:80px;user-select:text;-webkit-user-select:text" placeholder="Escribe aquí (no pongas datos personales)"></textarea>
     <div class="btnrow"><button type="button" class="gold" id="fbSend">Enviar comentario</button></div>`:''}
     <div class="btnrow"><button type="button" class="primary" data-a="close">Cerrar</button></div>`,{close:()=>{}});
-  $('stOn').onchange=e=>{ save.stats=e.target.checked; persist(); toast(e.target.checked?tx('Estadísticas anónimas activadas'):tx('Estadísticas anónimas desactivadas')); };
+  $('stOn').onchange=e=>{ save.stats=e.target.checked; if(!e.target.checked) delete save.aid; persist(); if(e.target.checked) STATS.ev('session'); toast(e.target.checked?tx('Estadísticas anónimas activadas'):tx('Estadísticas anónimas desactivadas')); };
   const fb=$('fbSend'); if(fb) fb.onclick=async()=>{ const m=$('fbMsg').value.trim(); if(m.length<3){ toast(tx('Escribe algo primero')); return; }
     try{ const r=await fetch(NET.API_URL+'/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({v:GAME_VERSION,lvl:STATS.lvl(),kind:$('fbKind').value,msg:m})}); if(!r.ok) throw 0; $('fbMsg').value=''; toast(tx('¡Gracias! Lo hemos recibido')); }
     catch(e){ toast(tx('No se pudo enviar. Inténtalo más tarde')); } };

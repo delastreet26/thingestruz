@@ -44,8 +44,8 @@ export async function handle(req, env) {
     }
     if (req.method === 'POST' && path === '/events') {
       if (limited('e' + ip, 60, 60000)) return json({ error: 'rate' }, 429, H);
-      const b = await body(req, 20000), list = Array.isArray(b.e) ? b.e.slice(0, 50) : [], ver = clean(b.v, 12), lang = clean(b.l, 5), sid = clean(b.s, 16), now = Date.now(), st = [];
-      for (const e of list) { if (!e || !EVENTS.has(e.ev)) continue; st.push(env.DB.prepare('INSERT INTO events(ts,day,ev,lvl,n,n2,ver,lang,sid) VALUES(?,?,?,?,?,?,?,?,?)').bind(now, day(now), e.ev, clean(e.lvl, 60), int(e.n, 0, 1e7), int(e.n2, 0, 1e7), ver, lang, sid)); }
+      const b = await body(req, 20000), list = Array.isArray(b.e) ? b.e.slice(0, 50) : [], ver = clean(b.v, 12), lang = clean(b.l, 5), sid = clean(b.s, 16), aid = clean(b.a, 20), now = Date.now(), st = [];
+      for (const e of list) { if (!e || !EVENTS.has(e.ev)) continue; st.push(env.DB.prepare('INSERT INTO events(ts,day,ev,lvl,n,n2,ver,lang,sid,aid) VALUES(?,?,?,?,?,?,?,?,?,?)').bind(now, day(now), e.ev, clean(e.lvl, 60), int(e.n, 0, 1e7), int(e.n2, 0, 1e7), ver, lang, sid, aid)); }
       if (st.length) await env.DB.batch(st);
       return json({ ok: true, n: st.length }, 200, H);
     }
@@ -65,7 +65,7 @@ export async function handle(req, env) {
       const tok = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
       if (!env.ADMIN_TOKEN || tok !== env.ADMIN_TOKEN) { if (limited('a' + ip, 10, 60000)) return json({ error: 'rate' }, 429, H); return json({ error: 'auth' }, 401, H); }
       const days = int(url.searchParams.get('days') || 14, 1, 90), since = day(Date.now() - days * 864e5), q = (sql, ...a) => env.DB.prepare(sql).bind(...a).all().then(r => r.results);
-      const [perDay, levels, hints, variants, errors, feedback, vers, langs, board] = await Promise.all([
+      const [perDay, levels, hints, variants, errors, feedback, vers, langs, board, dau, retention, installs] = await Promise.all([
         q("SELECT day, COUNT(DISTINCT sid) AS jugadores, SUM(ev='level_win') AS victorias, SUM(ev='level_start') AS empezadas FROM events WHERE day>=? GROUP BY day ORDER BY day", since),
         q("SELECT lvl, SUM(ev='level_start') AS empezadas, SUM(ev='level_win') AS victorias, SUM(ev='level_quit') AS abandonos, ROUND(AVG(CASE WHEN ev='level_win' THEN n END),1) AS pasos_medios, ROUND(AVG(CASE WHEN ev='level_win' THEN n2 END),0) AS seg_medios FROM events WHERE day>=? AND ev IN ('level_start','level_win','level_quit') AND lvl<>'' GROUP BY lvl HAVING empezadas>=3 ORDER BY (1.0*SUM(ev='level_win')/MAX(1,SUM(ev='level_start'))) ASC LIMIT 40", since),
         q("SELECT lvl, COUNT(*) AS pistas FROM events WHERE day>=? AND ev='hint' GROUP BY lvl ORDER BY pistas DESC LIMIT 15", since),
@@ -74,8 +74,11 @@ export async function handle(req, env) {
         q('SELECT ts,ver,lvl,kind,msg FROM feedback ORDER BY id DESC LIMIT 50'),
         q('SELECT ver, COUNT(DISTINCT sid) AS sesiones FROM events WHERE day>=? GROUP BY ver ORDER BY sesiones DESC', since),
         q('SELECT lang, COUNT(DISTINCT sid) AS sesiones FROM events WHERE day>=? GROUP BY lang ORDER BY sesiones DESC', since),
-        q('SELECT COUNT(*) AS n, MAX(floor) AS max_planta FROM ranking')]);
-      return json({ desde: since, perDay, levels, hints, variants, errors, feedback, vers, langs, ranking: board[0] }, 200, H);
+        q('SELECT COUNT(*) AS n, MAX(floor) AS max_planta FROM ranking'),
+        q("SELECT day, COUNT(DISTINCT aid) AS activos FROM events WHERE day>=? AND aid<>'' GROUP BY day ORDER BY day", since),
+        q("WITH first AS (SELECT aid, MIN(day) AS d0 FROM events WHERE aid<>'' GROUP BY aid) SELECT f.d0 AS dia, COUNT(*) AS nuevos, SUM(EXISTS(SELECT 1 FROM events e WHERE e.aid=f.aid AND e.day=date(f.d0,'+1 day'))) AS vuelven_d1, SUM(EXISTS(SELECT 1 FROM events e WHERE e.aid=f.aid AND e.day=date(f.d0,'+7 day'))) AS vuelven_d7 FROM first f WHERE f.d0>=? GROUP BY f.d0 ORDER BY f.d0", since),
+        q("SELECT COUNT(DISTINCT aid) AS instalados FROM events WHERE ev='install' AND aid<>''")]);
+      return json({ desde: since, perDay, levels, hints, variants, errors, feedback, vers, langs, ranking: board[0], dau, retention, instalados: installs[0].instalados }, 200, H);
     }
     return json({ error: 'not_found' }, 404, H);
   } catch (e) { return json({ error: e && e.message === 'big' ? 'too_big' : 'bad_request' }, e && e.message === 'big' ? 413 : 400, H); }

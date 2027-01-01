@@ -25,8 +25,11 @@ CREATE TABLE IF NOT EXISTS events (
   n2    INTEGER NOT NULL DEFAULT 0,
   ver   TEXT NOT NULL DEFAULT '',    -- versión del juego
   lang  TEXT NOT NULL DEFAULT '',
-  sid   TEXT NOT NULL DEFAULT ''
+  sid   TEXT NOT NULL DEFAULT '',
+  aid   TEXT NOT NULL DEFAULT ''     -- código aleatorio y anónimo del móvil; SOLO si el jugador aceptó las estadísticas
 );
+-- Si la tabla ya existía:  ALTER TABLE events ADD COLUMN aid TEXT NOT NULL DEFAULT '';
+CREATE INDEX IF NOT EXISTS events_aid ON events(aid, day);
 CREATE INDEX IF NOT EXISTS events_day ON events(day, ev);
 CREATE INDEX IF NOT EXISTS events_lvl ON events(lvl, ev);
 
