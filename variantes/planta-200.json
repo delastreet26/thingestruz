@@ -1,0 +1,35 @@
+{
+ "n": 200,
+ "name": "Dos portales, una llave",
+ "tip": "Cada portal cambia de sitio lo que parece cerca.",
+ "original": {
+  "map": [
+   "....CP",
+   "P.....",
+   "EQSL..",
+   ".....Q"
+  ],
+  "len": 19,
+  "aha": 85,
+  "effort": 64.7
+ },
+ "b": [],
+ "c": [],
+ "m": [
+  {
+   "r": 1,
+   "map": [
+    "..2.CP",
+    "P.....",
+    "EQSL..",
+    ".....Q"
+   ],
+   "len": 20,
+   "aha": 86,
+   "effort": 77.8,
+   "trampas": 9,
+   "azar": 0.17,
+   "sol": "30100111323323223330"
+  }
+ ]
+}

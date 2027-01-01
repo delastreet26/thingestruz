@@ -1,0 +1,20 @@
+{
+ "n": 206,
+ "name": "Candado lejano",
+ "tip": "El candado y la llave nunca están donde esperas.",
+ "original": {
+  "map": [
+   "......",
+   "...L..",
+   "...S..",
+   "E..P.C",
+   "....#P"
+  ],
+  "len": 26,
+  "aha": 90,
+  "effort": 115.6
+ },
+ "b": [],
+ "c": [],
+ "m": []
+}
