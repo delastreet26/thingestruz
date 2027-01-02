@@ -1,0 +1,1 @@
+{"base":{"len":6,"aha":-6},"good":[{"def":{"name":"Primer paso","tip":"Desliza el dedo por cualquier parte de la pantalla: el muñeco irá hacia allí. Pisa todas las baldosas y baja.","map":["#..K","#S.#","...Z",".E##","..#M"],"em":["D0"]},"len":11,"aha":18,"azar":11.33,"effort":1.5}]}

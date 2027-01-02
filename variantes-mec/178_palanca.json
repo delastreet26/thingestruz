@@ -1,0 +1,1 @@
+{"base":{"len":14,"aha":38},"good":[{"def":{"name":"Balsa","tip":"La balsa solo navega mientras estás encima. Cuando bajas, se queda esperando.","map":["..~...#",".S#....","b..#.#E",".....#Z","K##..~#"],"em":["U0"]},"len":23,"aha":60,"azar":0,"effort":16.9}]}

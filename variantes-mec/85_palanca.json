@@ -1,0 +1,1 @@
+{"base":{"len":17,"aha":50},"good":[{"def":{"name":"Pulsador helado","tip":"Que el bloque pulse el botón por ti. Luego aún te servirá.","map":["h.K....","=S=====",".=X====",".=.=.==","Z===X.=",".=====o",".EGI===","......."],"em":["U0"]},"len":26,"aha":70,"azar":0.17,"effort":10}]}
