@@ -1755,7 +1755,7 @@ function renderMap(){
   $('cStars').textContent=stars; $('cGems').textContent=gemWallet(); $('cStreak').textContent=streakNow();
   const tin=$('towerIn'); [...tin.querySelectorAll('.band')].forEach(n=>n.remove());
   const X=[50,22,50,78]; // the main zigzag stays centred; variants hang to the right, a small sideways scroll away
-  tin.style.setProperty('--vw',$('tower').clientWidth+'px'); tin.style.minWidth=($('tower').clientWidth+Math.max(0,Math.max(0,...LEVELS.map((_,k)=>doneOf(k)?visVars(k).length:0))*46+30))+'px';
+  tin.style.setProperty('--vw',$('tower').clientWidth+'px'); tin.style.minWidth=($('tower').clientWidth+Math.max(0,Math.max(0,...LEVELS.map((_,k)=>(doneOf(k)||save.creator)?visVars(k).length:0))*46+30))+'px';
   const openN=openByDay(); let curIdx=-1;
   for(let i=0;i<LEVELS.length;i++) if(isOpen(i)&&!doneOf(i)){curIdx=i;break;}
   let band=null;
@@ -1784,7 +1784,7 @@ function renderMap(){
       const c=document.createElement('canvas');c.width=c.height=16;c.className='me';miniSprite(c,()=>drawPlayer(0,0,2,0,false));b.appendChild(c);
     }
     row.appendChild(b); band.appendChild(row);
-    if(d&&open&&visVars(i).length) addVarBranch(row,i,X[i%4]);
+    if((d||save.creator)&&open&&visVars(i).length) addVarBranch(row,i,X[i%4]);
   }
   requestAnimationFrame(drawPath);
   updateFoot();
@@ -1808,7 +1808,7 @@ const isMechV=k=>!!MECHV[k];
 const varsOf=i=>(LEVELS[i]&&VARIANTS[LEVELS[i].name])||[];
 // a mechanic's variants appear once you have cleared the floor that introduces that mechanic
 const mechIntro=k=>{ const ch=MECHV[k][2]; if(ch==='~') return LEVELS.findIndex(l=>l.map.join('').includes('~')&&l.map.join('').includes('I')); return LEVELS.findIndex(l=>l.map.join('').includes(ch)); };
-const visVars=i=>varsOf(i).filter(v=>!isMechV(v.k)||(()=>{ const n=mechIntro(v.k); return n>=0&&!!doneOf(n); })());
+const visVars=i=>save.creator?varsOf(i):varsOf(i).filter(v=>!isMechV(v.k)||(()=>{ const n=mechIntro(v.k); return n>=0&&!!doneOf(n); })());
 const varKey=(i,k)=>LEVELS[i].name+'|'+k;
 function varRule(i,k){ if(isMechV(k)) return {t:'stars'}; if(k==='b') return {t:'gems',n:Math.min(8,2+Math.floor(i/6))}; if(k==='c') return {t:'stars'}; return {t:'streak',n:i<8?3:i<100?5:7}; }
 function varStatus(i,k){
@@ -1816,6 +1816,7 @@ function varStatus(i,k){
   if(r.t==='gems'){ met=!!(save.vbuy||{})[key]; label=r.n+' 💎'; prog=Math.min(1,gemWallet()/r.n); have='(tienes '+gemWallet()+')'; }
   else if(r.t==='stars'){ const d=doneOf(i), st=d?d.stars|0:0; met=st>=3; label='★★★'; prog=st/3; have='(tienes '+'★'.repeat(st)+'☆'.repeat(3-st)+')'; }
   else { const b=Math.max(save.best|0,streakNow()); met=b>=r.n; label=r.n+' días'; prog=Math.min(1,b/r.n); have='(tu mejor racha: '+b+')'; }
+  if(save.creator) met=true; // creator mode: every variant is open, to test them all
   return {key,r,done,met,prog,label,have,afford:r.t==='gems'&&!met&&gemWallet()>=r.n,state:done?'done':met?'open':'lock'};
 }
 function addVarBranch(row,i,nx){
@@ -1855,9 +1856,12 @@ function varCard(i,k){ setTimeout(()=>attachReview(varKey(i,k)),0);
 const REV=[['','—'],['ok','👍 Bien'],['fix','✏️ Retocar'],['del','✖ Quitar']];
 function attachReview(key){ // creator only: mark a variant while you test it; «Copiar revisión» in Info hands the list to Claude
   if(!save.creator) return; save.vrev=save.vrev||{}; const card=$('card'); if(!card||card.querySelector('.revRow')) return;
-  const row=document.createElement('div'); row.className='revRow'; row.innerHTML='<small>'+tx('Tu revisión')+'</small>'+REV.slice(1).map(r=>'<button type="button" data-r="'+r[0]+'">'+tx(r[1])+'</button>').join('');
-  const mark=()=>row.querySelectorAll('button').forEach(b=>b.classList.toggle('on',save.vrev[key]===b.dataset.r));
-  row.querySelectorAll('button').forEach(b=>{ b.onclick=e=>{ e.stopPropagation(); save.vrev[key]=(save.vrev[key]===b.dataset.r)?'':b.dataset.r; if(!save.vrev[key]) delete save.vrev[key]; persist(); mark(); }; }); mark(); card.appendChild(row); }
+  const row=document.createElement('div'); row.className='revRow'; row.innerHTML='<small>'+tx('Tu revisión')+'</small>'+REV.slice(1).map(r=>'<button type="button" data-r="'+r[0]+'">'+tx(r[1])+'</button>').join('')+'<button type="button" class="rvNext">'+tx('Siguiente ▶')+'</button>';
+  const mark=()=>row.querySelectorAll('button[data-r]').forEach(b=>b.classList.toggle('on',save.vrev[key]===b.dataset.r));
+  row.querySelector('.rvNext').onclick=e=>{ e.stopPropagation(); const [nm,kk]=key.split('|'), i0=LEVELS.findIndex(l=>l.name===nm), nx=nextVariantAfter(i0,kk); if(!nx){ toast(tx('No hay más variantes')); return; } closeModal(); startVariant(nx.i,nx.k); };
+  row.querySelectorAll('button[data-r]').forEach(b=>{ b.onclick=e=>{ e.stopPropagation(); save.vrev[key]=(save.vrev[key]===b.dataset.r)?'':b.dataset.r; if(!save.vrev[key]) delete save.vrev[key]; persist(); mark(); }; }); mark(); card.appendChild(row); }
+function nextVariantAfter(i,k){ // global order: floor by floor, in the order they are listed
+  for(let a=i;a<LEVELS.length;a++){ const vs=varsOf(a); let from=0; if(a===i){ from=vs.findIndex(v=>v.k===k)+1; } if(vs[from]) return {i:a,k:vs[from].k}; } return null; }
 function copyReview(){ const L=Object.entries(save.vrev||{}).map(([k,v])=>k+' → '+({ok:'bien',fix:'retocar',del:'quitar'}[v]||v)); const t=L.length?L.join('\n'):'(sin marcas)';
   try{ navigator.clipboard.writeText(t).then(()=>toast(tx('Revisión copiada: pégamela en el chat')),()=>toast(t)); }catch(e){ toast(t); } }
 function startVariant(i,k){

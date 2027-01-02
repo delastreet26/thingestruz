@@ -231,6 +231,7 @@ D = {
 "Con espejo y rayo":"With mirror and beam","Sello: espejo y rayo":"Seal: mirror and beam",
 "En el agua":"On the water","Oculta en hielo":"Hidden on ice","Gema sobre el agua (opcional): se coge cruzando por encima en una balsa.":"Gem over the water (optional): you get it by crossing over it on a raft.","Gema oculta en el suelo de hielo (opcional): solo es tuya si te PARAS justo en esa casilla.":"Gem hidden in the ice floor (optional): it's yours only if you STOP right on that tile.",
 "Hielo sobre pista":"Block on ice floor","Bloque de hielo colocado sobre la pista de hielo: al empujarlo se desliza y deja la pista debajo.":"Ice block standing on the ice floor: pushing it slides it away and leaves the ice floor underneath.",
+"Siguiente ▶":"Next ▶","No hay más variantes":"No more variants",
 # ---- misc ----
 "Cargando…":"Loading…",
 }
