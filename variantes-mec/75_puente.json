@@ -1,0 +1,1 @@
+{"base":{"len":13,"aha":27},"good":[{"def":{"name":"Rayo en la pista","tip":"Si resbalas contra el rayo, te electrocutas. Apágalo con la palanca antes de cruzar su fila.","map":["S=.==h~","==X.===",".======","=~..X==","==I===Z","E=====K"],"em":["R0"]},"len":18,"aha":57,"azar":0.33,"effort":2.7}]}

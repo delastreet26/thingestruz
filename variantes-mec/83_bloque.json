@@ -1,0 +1,1 @@
+{"base":{"len":14,"aha":44},"good":[{"def":{"name":"Dos bloques en la pista","tip":"Uno para cruzar ya. El otro tiene trabajo antes de ser puente.","map":["#S=I.X=~","#==..~=X","=#===Io=","=~.=.==F","h==.~=..",".E.=.I==","~#.=.~.G"]},"len":26,"aha":47,"azar":0.17,"effort":2.8}]}

@@ -1,0 +1,1 @@
+{"base":{"len":18,"aha":56},"good":[{"def":{"name":"Cuarto de vuelta","tip":"Cada empujón gira el ventilador un cuarto. Decide a dónde tiene que soplar cada vez, y ten en cuenta que dos bloques se estorban.","map":["ISVF..","~.F...","#I...~","I..#.E","#~..I#"],"fan":["U2*"]},"len":22,"aha":69,"azar":0,"effort":39.5}]}
