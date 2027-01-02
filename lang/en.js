@@ -694,6 +694,8 @@ window.TZ_PACK={d:{
 "Bloque de hielo colocado sobre la pista de hielo: al empujarlo se desliza y deja la pista debajo.": "Ice block standing on the ice floor: pushing it slides it away and leaves the ice floor underneath.",
 "Siguiente ▶": "Next ▶",
 "No hay más variantes": "No more variants",
+"No hay solución guardada": "No stored solution",
+"Mirando la solución…": "Watching the solution…",
 "Cargando…": "Loading…",
 "Primer paso": "First Step",
 "Desliza el dedo por cualquier parte de la pantalla: el muñeco irá hacia allí. Pisa todas las baldosas y baja.": "Swipe anywhere on the screen and your character goes that way. Step on every tile and go down.",

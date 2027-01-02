@@ -168,6 +168,7 @@ button.chip.snd.off::after{content:'';position:absolute;left:8px;right:8px;top:5
 .vsq.lock{background:#3b3560;color:#8f88b8;box-shadow:inset 0 2px 0 #4c4578,inset 0 -3px 0 #241f3d,0 0 0 2px #120d24}
 .vsq.open{background:#f6c94c;color:#3a2605;box-shadow:inset 0 2px 0 #ffe79a,inset 0 -3px 0 #b8892a,0 0 0 2px #120d24,0 0 12px rgba(246,201,76,.35)}
 .vsq.done{background:#4fe0b0;color:#0b3a2c;box-shadow:inset 0 2px 0 #9af3d4,inset 0 -3px 0 #2a9a77,0 0 0 2px #120d24}
+.vsq .rv{position:absolute;left:-6px;bottom:-7px;width:15px;height:15px;border-radius:50%;font:700 10px/15px system-ui;text-align:center;color:#06281f;background:#5ef2c5;box-shadow:0 0 0 2px #120d24}.vsq .rv.fix{background:#f6c94c;color:#3a2605}.vsq .rv.del{background:#ff6a7a;color:#2a0610}
 .vsq .mi{font-size:15px;line-height:1}
 .vsq .k{position:absolute;right:-5px;top:-7px;font-size:9px;filter:drop-shadow(0 1px 0 #120d24)}
 .vrq{position:absolute;top:62px;width:56px;margin-left:-28px;text-align:center;font-family:var(--body);font-weight:600;font-size:9px;letter-spacing:.3px;color:#8f88b8;z-index:3;white-space:nowrap;pointer-events:none}
@@ -200,7 +201,7 @@ button.chip.snd.off::after{content:'';position:absolute;left:8px;right:8px;top:5
 .tip{font-size:14px;line-height:1.4;text-align:center;min-height:40px;display:flex;align-items:center;justify-content:center;color:var(--fg);padding:0 6px}
 .tip.warn{color:var(--gold)}
 .ctrls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.ctrls.five{grid-template-columns:repeat(4,1fr) 46px;gap:5px}.ctrls.five button{font-size:12.5px}
+.ctrls.five{grid-template-columns:repeat(4,1fr) 46px;gap:5px}.ctrls.six{grid-template-columns:1fr 1fr 1fr 42px 42px 1fr;gap:4px}.ctrls.six button{font-size:12px;padding-inline:2px}.ctrls.five button{font-size:12.5px}
 .ctrls button{padding:12px 2px;font-size:13.5px;white-space:nowrap}
 button.hintBtn{background:var(--u8);color:var(--gold)}
 button.editLvBtn{background:#2a3a66;color:#bcd0ff;padding-inline:8px}
@@ -329,6 +330,7 @@ textarea.share{width:100%;box-sizing:border-box;height:150px;font:13px/1.35 ui-m
       <button id="bRestart" type="button">⟳ Reiniciar</button>
       <button id="bHint" type="button" class="hintBtn" aria-label="Pista">💡 Pista</button>
       <button id="bEditLv" type="button" class="editLvBtn" aria-label="Editar esta planta" hidden>✏️</button>
+      <button id="bWatch" type="button" class="editLvBtn" aria-label="Ver la solución" hidden>👀</button>
       <button id="bMap" type="button">Mapa</button>
     </div>
   </div>
@@ -1819,6 +1821,7 @@ function varStatus(i,k){
   if(save.creator) met=true; // creator mode: every variant is open, to test them all
   return {key,r,done,met,prog,label,have,afford:r.t==='gems'&&!met&&gemWallet()>=r.n,state:done?'done':met?'open':'lock'};
 }
+function revBadge(key,v){ const r=(save.vrev||{})[key]||(v.edit?'ok':''); return r?'<span class="rv '+r+'">'+({ok:'✓',fix:'✎',del:'✕'}[r]||'')+'</span>':''; }
 function addVarBranch(row,i,nx){
   const vs=visVars(i), st=vs.map(v=>varStatus(i,v.k));
   const gst=st.some(q=>q.state==='open')?'open':st.every(q=>q.state==='done')?'done':'lock';
@@ -1828,7 +1831,7 @@ function addVarBranch(row,i,nx){
   const dot=document.createElement('div'); dot.className='vdot '+gst; dot.style.left='calc('+nx+'% + 33px)'; row.appendChild(dot);
   vs.forEach((v,j)=>{ const q=st[j], x='calc('+start+' + '+(j*46)+'px)';
     const b=document.createElement('button'); b.type='button'; b.className='vsq '+q.state; b.style.left=x; b.setAttribute('aria-label','Variante '+v.k+' de la planta '+floorLabel(i));
-    b.innerHTML=(isMechV(v.k)?'<span class="mi">'+MECHV[v.k][0]+'</span>':v.k)+(q.state==='lock'?'<span class="k">🔒</span>':q.state==='done'?'<span class="k">★</span>':''); b.onclick=()=>varCard(i,v.k); row.appendChild(b);
+    b.innerHTML=(isMechV(v.k)?'<span class="mi">'+MECHV[v.k][0]+'</span>':v.k)+(q.state==='lock'?'<span class="k">🔒</span>':q.state==='done'?'<span class="k">★</span>':'')+(save.creator?revBadge(q.key,v):''); b.onclick=()=>varCard(i,v.k); row.appendChild(b);
     const t=document.createElement('div'); t.className='vrq '+(q.state==='done'?'done':q.state==='open'?'open':q.afford?'afford':''); t.style.left=x;
     t.textContent=q.state==='done'?'★'.repeat(q.done.stars)+'☆'.repeat(3-q.done.stars):q.label; row.appendChild(t); });
 }
@@ -1871,7 +1874,7 @@ function startVariant(i,k){
   TEST=def; TEST_BIOME=Math.min(BIOMES.length-1,Math.floor(i/10)); attemptsLevel=-99; startLevel(-1);
 }
 function varPlayWin(){
-  setTimeout(()=>attachReview(VP.key),60);
+  { const vk=VP.key; setTimeout(()=>attachReview(vk),60); }
   const {i,k,key}=VP, s2=undos===0, s3=L.gemsTotal?S.gems===L.gemsTotal:attempts===1;
   const stars=Math.min(hintsUsed?2:3,1+(s2?1:0)+(s3?1:0)), prev=(save.vdone||{})[key];
   setTimeout(achCheck,80); save.vdone=save.vdone||{}; save.vdone[key]={stars:Math.max(prev?prev.stars:0,stars),best:prev&&prev.best!=null?Math.min(prev.best,moves):moves};
@@ -1948,7 +1951,7 @@ function editThisLevel(){
   edMsg('Abierta «'+nm+'» para editar. Pruébala con ▶ y, si funciona, copia el texto del nivel y pégamelo en el chat: yo la actualizo en el juego.','ok');
 }
 function hud(){
-  { const eb=$('bEditLv'); if(eb){ eb.hidden=!(save.creator&&(cur>=0||VP)); eb.parentElement.classList.toggle('five',!eb.hidden); } }
+  { const eb=$('bEditLv'); if(eb){ eb.hidden=!(save.creator&&(cur>=0||VP)); const wb=$('bWatch'); wb.hidden=eb.hidden; eb.parentElement.classList.toggle('six',!eb.hidden); } }
   $('left').textContent=remaining(S);
   $('gems').textContent=S.gems+'/'+L.gemsTotal; $('gemChip').hidden=L.gemsTotal===0;
   $('keys').textContent=S.keys; $('keyChip').hidden=!(cur<0?TEST:LEVELS[cur]).map.some(r=>r.includes('C'));
@@ -2039,6 +2042,7 @@ $('bSfx').onclick=()=>{ audioInit(); save.sound=!save.sound; toast(save.sound?'E
 sndLabel();
 $('bRestart').onclick=restart;
 $('bEditLv').onclick=editThisLevel;
+$('bWatch').onclick=watchSolution;
 $('bMap').onclick=()=>{ STATS.quit(); playing=false; if(cur<0&&!VP){ if(VAR.on){ varMenu(); return; } openEditor();return;} show('map');renderMap();};
 
 /* events → effects */
@@ -2642,10 +2646,14 @@ $('edSolve').onclick=()=>{ const err=edCheck(); if(err){edMsg(err,'bad');return;
   },30); };
 // watch the shortest solution played by itself
 let edAuto=null;
+let edAutoAny=false;
+function watchSolution(){ // creator: replay the stored solution automatically (👀)
+  let path=''; if(VP) path=VP.sol; else if(cur>=0) path=(typeof SOLS!=='undefined'&&SOLS[LEVELS[cur].name])||''; if(!path){ toast(tx('No hay solución guardada')); return; }
+  const arrows=[...path].map(c=>/\d/.test(c)?ARW[+c]:ARW['URDL'.indexOf(c)]).join(''); if(VP) startVariant(VP.i,VP.k); else startLevel(cur); edAutoAny=true; setTip('👀 '+tx('Mirando la solución…')); setTimeout(()=>autoPlay(arrows),700); }
 function autoPlay(path){ clearInterval(edAuto); const moves=[...path].map(ch=>ARW.indexOf(ch)).filter(d=>d>=0); let k=0;
-  edAuto=setInterval(()=>{ if(cur>=0||over||$('gameScreen').hidden){ clearInterval(edAuto); return; }
+  edAuto=setInterval(()=>{ if((cur>=0&&!edAutoAny)||over||$('gameScreen').hidden){ clearInterval(edAuto); return; }
     if(anim||falling||!$('modal').hidden) return; if(k>=moves.length){ clearInterval(edAuto); return; } playing=true; act(moves[k++]); },140); }
-$('edWatch').onclick=()=>{ const err=edCheck(); if(err){edMsg(err,'bad');return;}
+$('edWatch').onclick=()=>{ edAutoAny=false; const err=edCheck(); if(err){edMsg(err,'bad');return;}
   const def=edToDef(); const go=path=>{ TEST=def; TEST_BIOME=ED.biome||0; startLevel(-1); setTip('👀 Mirando la solución más corta…'); setTimeout(()=>autoPlay(path),700); };
   if(ED.solve&&ED.solve.key===edKey(def)&&ED.lastPath) return go(ED.lastPath);
   edMsg('Buscando la solución…'); setTimeout(()=>{ let r; try{ r=edAnalyze(def,250000); }catch(e){ edMsg('Error: '+e.message,'bad'); return; }
