@@ -1,0 +1,1 @@
+{"base":{"len":19,"aha":29},"good":[{"def":{"name":"Transbordador de aire","tip":"El viento cruza el río aunque tú no puedas. Apunta bien antes de subirte.","map":[".2..2.","S===.=",".X==V=","=.====","===X==","~~~~~~","E=====","......"],"fan":["D2*"],"brake":1},"len":28,"aha":88,"azar":0,"effort":80.1}]}
