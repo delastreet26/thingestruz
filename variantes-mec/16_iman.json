@@ -1,0 +1,1 @@
+{"base":{"len":16,"aha":64},"good":[{"def":{"name":"Bloque y llama","tip":"Empuja el bloque contra el fuego para apagarlo.","map":["#...@#","#....E","....=#",".#.=..",".a..S.","##F.I."]},"len":24,"aha":75,"azar":0,"effort":194.5}]}

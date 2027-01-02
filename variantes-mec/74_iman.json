@@ -1,0 +1,1 @@
+{"base":{"len":18,"aha":41},"good":[{"def":{"name":"Sentido del hielo","tip":"Una flecha solo te frena si resbalas hacia donde apunta. Si no, es una pared.","map":["=.===X=","=S==..=",".<=..X=","==##^=.","===.==.","=..=..=","=E=.a==","=..=#.@"]},"len":26,"aha":59,"azar":0,"effort":11.8}]}
